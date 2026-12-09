@@ -27,6 +27,11 @@ defmodule ElixirTorrentWebUIWeb.Endpoint do
     only: ElixirTorrentWebUIWeb.static_paths(),
     raise_on_missing_only: code_reloading?
 
+  # Tidewave MCP server for coding agents; development only.
+  if Mix.env() == :dev do
+    plug Tidewave
+  end
+
   # Code reloading can be explicitly enabled under the
   # :code_reloader configuration of your endpoint.
   if code_reloading? do
