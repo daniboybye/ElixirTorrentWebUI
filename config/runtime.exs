@@ -22,6 +22,8 @@ if System.get_env("PHX_SERVER") do
   config :elixir_torrent_web_ui, ElixirTorrentWebUIWeb.Endpoint, server: true
 end
 
+config :elixir_torrent_web_ui, loopback_only: desktop?
+
 port = String.to_integer(System.get_env("PORT", "4000"))
 
 http_ip =
@@ -58,7 +60,8 @@ if config_env() == :prod do
     ]
     |> then(fn opts ->
       if desktop? do
-        Keyword.put(opts, :check_origin, false)
+        # Any port: the launcher picks a free one.
+        Keyword.put(opts, :check_origin, ["//127.0.0.1", "//localhost", "//[::1]"])
       else
         opts
       end
