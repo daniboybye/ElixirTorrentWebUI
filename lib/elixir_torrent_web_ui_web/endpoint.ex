@@ -15,6 +15,9 @@ defmodule ElixirTorrentWebUIWeb.Endpoint do
     websocket: [connect_info: [session: @session_options]],
     longpoll: [connect_info: [session: @session_options]]
 
+  # First, so that nothing is served to another site's page.
+  plug ElixirTorrentWebUIWeb.Plugs.LoopbackOnly
+
   # Serve at "/" the static files from "priv/static" directory.
   #
   # When code reloading is disabled (e.g., in production),
