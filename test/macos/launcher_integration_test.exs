@@ -81,6 +81,8 @@ defmodule ElixirTorrentWebUI.MacOS.LauncherIntegrationTest do
             "AppKit",
             "-framework",
             "IOKit",
+            "-framework",
+            "WebKit",
             "-swift-version",
             "6",
             "-strict-memory-safety",

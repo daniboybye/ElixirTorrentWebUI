@@ -17,6 +17,8 @@ final class AppDelegate: NSObject {
     var dockRefreshTask: Task<Void, Never>?
     let sleepPreventer = SleepPreventer()
     private var openedFromURL = false
+    private let folderRequests = FolderRequestWatcher()
+    private lazy var webWindow = WebWindow(url: appURL)
     private lazy var server = ServerLifecycle(
         dataDirectory: dataDirectory,
         releaseBinary: Bundle.main.resourceURL!
@@ -35,6 +37,11 @@ final class AppDelegate: NSObject {
     }()
 
     private func bootstrap() async {
+        if Sandbox.isActive {
+            Sandbox.restoreFolderAccess()
+            folderRequests.start()
+        }
+
         _ = await ensureServerReady()
 
         startDockTorrentRefresh()
@@ -204,6 +211,7 @@ extension AppDelegate: NSApplicationDelegate {
     func applicationShouldTerminate(_: NSApplication) -> NSApplication.TerminateReply {
         dockRefreshTask?.cancel()
         sleepPreventer.releaseForShutdown()
+        folderRequests.cancel()
 
         Task {
             await server.shutdown(port: port)
@@ -217,7 +225,11 @@ extension AppDelegate: NSApplicationDelegate {
 
 private extension AppDelegate {
     func openBrowser() {
-        NSWorkspace.shared.open(appURL)
+        if Sandbox.isActive {
+            webWindow.show()
+        } else {
+            NSWorkspace.shared.open(appURL)
+        }
     }
 
     func showAlert(_ message: String) {

@@ -76,6 +76,7 @@ swiftc "$ROOT"/priv/macos/src/*.swift \
   -o "$APP/Contents/MacOS/${EXECUTABLE_NAME}" \
   -framework AppKit \
   -framework IOKit \
+  -framework WebKit \
   -swift-version 6 \
   -strict-memory-safety \
   -O

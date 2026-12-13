@@ -167,9 +167,17 @@ defmodule ElixirTorrentWebUI.OsIntegration do
 
   @doc false
   @spec pick_folder_command(os_type(), env_fun()) :: command()
-  def pick_folder_command({:unix, :darwin}, _env) do
-    script = ~s'POSIX path of (choose folder with prompt "Choose download folder")'
-    {:ok, "osascript", ["-e", script]}
+  def pick_folder_command({:unix, :darwin}, env) do
+    # In the App Sandbox the panel has to belong to the app itself, otherwise
+    # the folder grant goes to `osascript` and the engine cannot write there.
+    case {env.("ELIXIR_TORRENT_SANDBOX"), env.(@launcher_env)} do
+      {"1", launcher} when is_binary(launcher) and launcher != "" ->
+        {:ok, launcher, ["--pick-folder"]}
+
+      _ ->
+        script = ~s'POSIX path of (choose folder with prompt "Choose download folder")'
+        {:ok, "osascript", ["-e", script]}
+    end
   end
 
   def pick_folder_command({:win32, _}, env) do

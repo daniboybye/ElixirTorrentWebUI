@@ -24,6 +24,10 @@ end
 
 config :elixir_torrent_web_ui, loopback_only: desktop?
 
+# The macOS App Sandbox does not allow `sendfile(2)`.
+config :elixir_torrent_web_ui,
+  buffered_send_file: System.get_env("ELIXIR_TORRENT_SANDBOX") == "1"
+
 port = String.to_integer(System.get_env("PORT", "4000"))
 
 http_ip =
