@@ -100,7 +100,7 @@ defmodule ElixirTorrentWebUI.MixProject do
   #     ELIXIR_TORRENT_PATH=../ElixirTorrent mix phx.server
   defp elixir_torrent_dep do
     case engine_path() do
-      nil -> {:elixir_torrent, "~> 0.8.0"}
+      nil -> {:elixir_torrent, "~> 0.8.2"}
       path -> {:elixir_torrent, path: path}
     end
   end
