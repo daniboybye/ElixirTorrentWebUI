@@ -112,6 +112,13 @@ defmodule ElixirTorrentWebUI.OsIntegrationTest do
       assert script =~ "choose folder"
     end
 
+    test "asks the app itself for the folder inside the macOS sandbox" do
+      env = %{"ELIXIR_TORRENT_SANDBOX" => "1", "ELIXIR_TORRENT_LAUNCHER" => "/App/Helper"}
+
+      assert OsIntegration.pick_folder_command({:unix, :darwin}, &Map.get(env, &1)) ==
+               {:ok, "/App/Helper", ["--pick-folder"]}
+    end
+
     test "delegates to the launcher on Windows" do
       env = %{"ELIXIR_TORRENT_LAUNCHER" => "C:\\Apps\\Launcher.exe"}
 

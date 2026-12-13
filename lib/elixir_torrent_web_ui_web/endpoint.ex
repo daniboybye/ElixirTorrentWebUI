@@ -18,6 +18,9 @@ defmodule ElixirTorrentWebUIWeb.Endpoint do
   # First, so that nothing is served to another site's page.
   plug ElixirTorrentWebUIWeb.Plugs.LoopbackOnly
 
+  # Before anything that sends a file.
+  plug ElixirTorrentWebUIWeb.Plugs.BufferedSendFile
+
   # Serve at "/" the static files from "priv/static" directory.
   #
   # When code reloading is disabled (e.g., in production),

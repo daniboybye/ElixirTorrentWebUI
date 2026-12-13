@@ -14,7 +14,10 @@ actor ServerLifecycle {
     }
 
     func isPortListening(_ port: Int) -> Bool {
-        !listenerPIDs(on: port).isEmpty
+        if Sandbox.isActive {
+            return Sandbox.isListening(port: port)
+        }
+        return !listenerPIDs(on: port).isEmpty
     }
 
     func start(port: Int) -> Bool {
@@ -66,9 +69,17 @@ actor ServerLifecycle {
     }
 
     func shutdown(port: Int) async {
+        // Sandbox: no `lsof`, no signalling foreign processes and no
+        // distributed Erlang. `bin/… start` execs into the BEAM, which stops
+        // the applications cleanly on SIGTERM.
+        if Sandbox.isActive {
+            await terminateOwnedProcess(grace: 10)
+            return
+        }
+
         stopRelease(port: port)
         await waitUntilPortClosed(port, timeout: 10)
-        await terminateOwnedProcess()
+        await terminateOwnedProcess(grace: 3)
         await killListenersOnPort(port)
     }
 
@@ -103,18 +114,21 @@ actor ServerLifecycle {
         }
     }
 
-    private func terminateOwnedProcess() async {
+    private func terminateOwnedProcess(grace: TimeInterval) async {
         guard let process = ownedProcess, process.isRunning else { return }
 
         process.terminate()
-        let deadline = Date().addingTimeInterval(3)
+        let deadline = Date().addingTimeInterval(grace)
 
         while process.isRunning && Date() < deadline {
             try? await Task.sleep(nanoseconds: 100_000_000)
         }
 
         if process.isRunning {
+            launcherLog("Server ignored SIGTERM for \(Int(grace))s; killing it")
             kill(process.processIdentifier, SIGKILL)
+        } else {
+            launcherLog("Server process exited with status \(process.terminationStatus)")
         }
     }
 
@@ -164,6 +178,14 @@ actor ServerLifecycle {
         // Finder/Explorer.
         if let launcher = Bundle.main.executablePath {
             environment["ELIXIR_TORRENT_LAUNCHER"] = launcher
+        }
+
+        if Sandbox.isActive {
+            environment["ELIXIR_TORRENT_SANDBOX"] = "1"
+            environment["ELIXIR_TORRENT_LAUNCHER"] = Sandbox.helperPath
+            // The bundle is read-only and there is no epmd in the sandbox.
+            environment["RELEASE_TMP"] = dataDirectory.appendingPathComponent("tmp").path
+            environment["RELEASE_DISTRIBUTION"] = "none"
         }
 
         return environment

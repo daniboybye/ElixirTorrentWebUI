@@ -11,6 +11,12 @@ enum LauncherCLI: Sendable {
         guard arguments.count >= 2 else { return nil }
 
         switch arguments[1] {
+        case "--pick-folder":
+            // Only used by the sandboxed build on macOS.
+            guard let path = Sandbox.requestFolderFromApp(timeoutSeconds: 600) else { return 2 }
+            print(path)
+            return 0
+
         case "--check-defaults":
             let payload = DefaultHandlerCoordinator.currentStatus().jsonPayload()
             print(payload)
