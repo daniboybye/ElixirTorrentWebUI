@@ -43,25 +43,9 @@ if [[ -d "$ROOT/priv/macos/AppIcon.icon" && ! -f "$ROOT/priv/macos/Assets.car" ]
   fi
 fi
 
-echo "==> Building release (prod, desktop)…"
-export ELIXIR_TORRENT_DESKTOP_BUILD=1
-export MIX_ENV=prod
-
-if [[ "$LOCKFILE" == "mix.lock" ]]; then
-  echo "==> Engine: elixir_torrent from Hex (mix.lock)"
-  mix deps.get --only prod --check-locked
-else
-  echo "==> Engine: local checkout (${LOCKFILE})"
-  mix deps.get --only prod
-fi
-MIX_ENV=prod mix compile
-mix phx.digest.clean --all
-mix assets.deploy
-
-RELEASE="$ROOT/_build/prod/rel/elixir_torrent_web_ui"
-
-rm -rf "$RELEASE"
-mix release --overwrite
+# shellcheck source=priv/scripts/macos/common.sh
+source "$ROOT/priv/scripts/macos/common.sh"
+build_release
 
 echo "==> Assembling ${APP_DISPLAY_NAME}.app…"
 rm -rf "$DIST"
@@ -71,20 +55,9 @@ cp "$ROOT/priv/macos/Info.plist" "$APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${VERSION}" "$APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${VERSION}" "$APP/Contents/Info.plist"
 
-# One source for the deployment target: what Info.plist promises.
-MIN_MACOS="$(/usr/libexec/PlistBuddy -c "Print :LSMinimumSystemVersion" "$ROOT/priv/macos/Info.plist")"
-
 echo "==> Compiling native Dock launcher…"
-swiftc "$ROOT"/priv/macos/src/*.swift \
-  -o "$APP/Contents/MacOS/${EXECUTABLE_NAME}" \
-  -target "${ARCH}-apple-macos${MIN_MACOS}" \
-  -framework AppKit \
-  -framework IOKit \
-  -framework WebKit \
-  -swift-version 6 \
-  -strict-memory-safety \
-  -O
-chmod +x "$APP/Contents/MacOS/${EXECUTABLE_NAME}"
+MIN_MACOS="$(/usr/libexec/PlistBuddy -c "Print :LSMinimumSystemVersion" "$ROOT/priv/macos/Info.plist")"
+compile_launcher "$APP/Contents/MacOS/${EXECUTABLE_NAME}" "$MIN_MACOS" "$ROOT"/priv/macos/src/*.swift
 
 cp -R "$RELEASE" "$APP/Contents/Resources/rel"
 
@@ -100,8 +73,16 @@ if [[ -f "$ROOT/priv/macos/Assets.car" ]]; then
   cp "$ROOT/priv/macos/Assets.car" "$APP/Contents/Resources/Assets.car"
 fi
 
-echo "==> Sealing app bundle…"
 CODESIGN_IDENTITY="${MACOS_CODESIGN_IDENTITY:--}"
+vendor_dylibs "$APP/Contents/Resources/rel" "$CODESIGN_IDENTITY"
+
+# The bundled Erlang and OpenSSL may need a newer macOS than the launcher does,
+# depending on where they were built. Promise only what actually runs.
+REQUIRED_MACOS="$(required_macos "$APP")"
+/usr/libexec/PlistBuddy -c "Set :LSMinimumSystemVersion ${REQUIRED_MACOS}" "$APP/Contents/Info.plist"
+echo "==> Minimum macOS: ${REQUIRED_MACOS}"
+
+echo "==> Sealing app bundle…"
 codesign --force --deep --sign "$CODESIGN_IDENTITY" "$APP"
 codesign --verify --deep --strict "$APP"
 

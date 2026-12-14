@@ -61,6 +61,21 @@ defmodule ElixirTorrentWebUI.MacOS.LauncherIntegrationTest do
     assert is_boolean(m)
   end
 
+  test "the Mac App Store variant of the launcher compiles" do
+    sources = Path.wildcard("priv/macos/{src,app_store}/*.swift")
+
+    {output, status} =
+      System.cmd(
+        "swiftc",
+        ["-typecheck", "-D", "APP_STORE", "-swift-version", "6", "-strict-memory-safety"] ++
+          sources,
+        env: CommandEnvironment.scrubbed(),
+        stderr_to_stdout: true
+      )
+
+    assert status == 0, output
+  end
+
   defp compile_launcher! do
     binary =
       Path.join(
@@ -81,8 +96,6 @@ defmodule ElixirTorrentWebUI.MacOS.LauncherIntegrationTest do
             "AppKit",
             "-framework",
             "IOKit",
-            "-framework",
-            "WebKit",
             "-swift-version",
             "6",
             "-strict-memory-safety",

@@ -2,6 +2,7 @@
 # Swift code in this repo — everything else is Elixir/Phoenix.
 included:
   - priv/macos/src
+  - priv/macos/app_store
 
 opt_in_rules:
   # Catches exactly the kind of `let x: URL = URL(...)` noise removed from

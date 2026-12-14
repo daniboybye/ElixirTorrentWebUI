@@ -179,7 +179,8 @@ defmodule ElixirTorrentWebUI.MixProject do
         "sobelow --skip --strict --private --exit --threshold medium"
       ],
       "mac.icon": ["cmd python3 priv/scripts/macos/generate-app-icon.py"],
-      "mac.dmg": ["cmd priv/scripts/macos/build-macos-dmg.sh"]
+      "mac.dmg": ["cmd priv/scripts/macos/build-macos-dmg.sh"],
+      "mac.app_store": ["cmd priv/scripts/macos/build-macos-app-store.sh"]
     ]
   end
 end

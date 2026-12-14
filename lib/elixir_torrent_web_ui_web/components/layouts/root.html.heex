@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content={get_csrf_token()} />
-    <.live_title default="ElixirTorrent Web" suffix="">
+    <.live_title default={ElixirTorrentWebUI.AppName.get()} suffix="">
       {assigns[:page_title]}
     </.live_title>
     <% icon_v = Application.spec(:elixir_torrent_web_ui, :vsn) %>

@@ -6,19 +6,28 @@ final class AppDelegate: NSObject {
     private static let loopbackHost = "127.0.0.1"
     private static let appSupportDirectoryName = "ElixirTorrentWebUI"
 
+    // The two apps can run side by side, so each has its own default port.
+    #if APP_STORE
+    private static let defaultPort = 4010
+    #else
+    private static let defaultPort = 4000
+    #endif
+
     private lazy var appDisplayName = {
         (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String)
             ?? (Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String)
             ?? "ElixirTorrent Web"
     }()
 
-    private let port = Int(ProcessInfo.processInfo.environment["PORT"] ?? "4000") ?? 4000
+    private let port = ProcessInfo.processInfo.environment["PORT"].flatMap(Int.init) ?? defaultPort
     var dockTorrents: [DockTorrent] = []
     var dockRefreshTask: Task<Void, Never>?
     let sleepPreventer = SleepPreventer()
     private var openedFromURL = false
+    #if APP_STORE
     private let folderRequests = FolderRequestWatcher()
     private lazy var webWindow = WebWindow(url: appURL)
+    #endif
     private lazy var server = ServerLifecycle(
         dataDirectory: dataDirectory,
         releaseBinary: Bundle.main.resourceURL!
@@ -37,10 +46,10 @@ final class AppDelegate: NSObject {
     }()
 
     private func bootstrap() async {
-        if Sandbox.isActive {
-            Sandbox.restoreFolderAccess()
-            folderRequests.start()
-        }
+        #if APP_STORE
+        Sandbox.restoreFolderAccess()
+        folderRequests.start()
+        #endif
 
         _ = await ensureServerReady()
 
@@ -211,7 +220,9 @@ extension AppDelegate: NSApplicationDelegate {
     func applicationShouldTerminate(_: NSApplication) -> NSApplication.TerminateReply {
         dockRefreshTask?.cancel()
         sleepPreventer.releaseForShutdown()
+        #if APP_STORE
         folderRequests.cancel()
+        #endif
 
         Task {
             await server.shutdown(port: port)
@@ -225,11 +236,11 @@ extension AppDelegate: NSApplicationDelegate {
 
 private extension AppDelegate {
     func openBrowser() {
-        if Sandbox.isActive {
-            webWindow.show()
-        } else {
-            NSWorkspace.shared.open(appURL)
-        }
+        #if APP_STORE
+        webWindow.show()
+        #else
+        NSWorkspace.shared.open(appURL)
+        #endif
     }
 
     func showAlert(_ message: String) {

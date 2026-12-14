@@ -13,9 +13,9 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate {
     }
 
     func show() {
-        let window = self.window ?? makeWindow()
-        self.window = window
-        window.makeKeyAndOrderFront(nil)
+        let shown = window ?? makeWindow()
+        window = shown
+        shown.makeKeyAndOrderFront(nil)
         NSApp.activate()
     }
 
@@ -27,58 +27,27 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate {
         webView.navigationDelegate = self
         webView.load(URLRequest(url: url))
 
-        let window = NSWindow(
+        let created = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: 1200, height: 800),
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered,
             defer: false
         )
-        window.title = "ElixirTorrent"
+        created.title = "ElixirTorrent"
         // The title bar takes the page's own colour, so the window buttons
         // read as part of the content.
-        window.titlebarAppearsTransparent = true
-        window.titlebarSeparatorStyle = .none
-        Self.centerTitle(in: window)
-        window.contentView = webView
-        backgroundObservation = webView.observe(\.underPageBackgroundColor, options: [.initial]) {
-            [weak window] webView, _ in
-            MainActor.assumeIsolated {
-                if let window {
-                    Self.paint(window, webView.underPageBackgroundColor)
-                }
-            }
+        created.titlebarAppearsTransparent = true
+        created.titlebarSeparatorStyle = .none
+        created.centerTitle()
+        created.contentView = webView
+        let background = \WKWebView.underPageBackgroundColor
+        backgroundObservation = webView.observe(background, options: .initial) { [weak created] page, _ in
+            MainActor.assumeIsolated { created?.paint(page.underPageBackgroundColor) }
         }
-        window.isReleasedWhenClosed = false
-        window.center()
-        window.setFrameAutosaveName("main")
-        return window
-    }
-
-    /// AppKit puts the title next to the window buttons and has no option to
-    /// centre it, so it is drawn by a label of our own.
-    private static func centerTitle(in window: NSWindow) {
-        guard let button = window.standardWindowButton(.closeButton), let titlebar = unsafe button.superview
-        else { return }
-
-        window.titleVisibility = .hidden
-        let label = NSTextField(labelWithString: window.title)
-        label.font = .titleBarFont(ofSize: 0)
-        label.translatesAutoresizingMaskIntoConstraints = false
-        titlebar.addSubview(label)
-        NSLayoutConstraint.activate([
-            label.centerXAnchor.constraint(equalTo: titlebar.centerXAnchor),
-            label.centerYAnchor.constraint(equalTo: button.centerYAnchor),
-        ])
-    }
-
-    /// Follows the page's theme, which the user can switch independently of
-    /// the system appearance; the title has to stay readable on it.
-    private static func paint(_ window: NSWindow, _ color: NSColor) {
-        window.backgroundColor = color
-
-        guard let rgb = color.usingColorSpace(.sRGB) else { return }
-        let brightness = 0.299 * rgb.redComponent + 0.587 * rgb.greenComponent + 0.114 * rgb.blueComponent
-        window.appearance = NSAppearance(named: brightness < 0.5 ? .darkAqua : .aqua)
+        created.isReleasedWhenClosed = false
+        created.center()
+        created.setFrameAutosaveName("main")
+        return created
     }
 
     /// Without a main menu the standard editing shortcuts do not reach the page.
@@ -111,7 +80,7 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate {
         _: WKWebView,
         runOpenPanelWith parameters: WKOpenPanelParameters,
         initiatedByFrame _: WKFrameInfo,
-        completionHandler: @escaping @MainActor @Sendable ([URL]?) -> Void
+        completionHandler: @MainActor @Sendable ([URL]?) -> Void
     ) {
         let panel = NSOpenPanel()
         panel.allowsMultipleSelection = parameters.allowsMultipleSelection
@@ -123,7 +92,7 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate {
         _: WKWebView,
         runJavaScriptConfirmPanelWithMessage message: String,
         initiatedByFrame _: WKFrameInfo,
-        completionHandler: @escaping @MainActor @Sendable (Bool) -> Void
+        completionHandler: @MainActor @Sendable (Bool) -> Void
     ) {
         let alert = NSAlert()
         alert.messageText = message
@@ -147,5 +116,34 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate {
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         webView.load(URLRequest(url: url))
+    }
+}
+
+private extension NSWindow {
+    /// AppKit puts the title next to the window buttons and has no option to
+    /// centre it, so it is drawn by a label of our own.
+    func centerTitle() {
+        guard let button = standardWindowButton(.closeButton), let titlebar = unsafe button.superview
+        else { return }
+
+        titleVisibility = .hidden
+        let label = NSTextField(labelWithString: title)
+        label.font = .titleBarFont(ofSize: 0)
+        label.translatesAutoresizingMaskIntoConstraints = false
+        titlebar.addSubview(label)
+        NSLayoutConstraint.activate([
+            label.centerXAnchor.constraint(equalTo: titlebar.centerXAnchor),
+            label.centerYAnchor.constraint(equalTo: button.centerYAnchor)
+        ])
+    }
+
+    /// Follows the page's theme, which the user can switch independently of
+    /// the system appearance; the title has to stay readable on it.
+    func paint(_ color: NSColor) {
+        backgroundColor = color
+
+        guard let rgb = color.usingColorSpace(.sRGB) else { return }
+        let brightness = 0.299 * rgb.redComponent + 0.587 * rgb.greenComponent + 0.114 * rgb.blueComponent
+        appearance = NSAppearance(named: brightness < 0.5 ? .darkAqua : .aqua)
     }
 }

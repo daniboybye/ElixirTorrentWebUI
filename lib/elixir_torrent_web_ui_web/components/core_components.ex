@@ -455,7 +455,7 @@ defmodule ElixirTorrentWebUIWeb.CoreComponents do
     ~H"""
     <img
       src="/images/app-icon.png"
-      alt="ElixirTorrent Web"
+      alt={ElixirTorrentWebUI.AppName.get()}
       class={["select-none", @class]}
       {@rest}
     />
