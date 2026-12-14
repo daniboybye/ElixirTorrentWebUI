@@ -3,10 +3,11 @@ import WebKit
 
 /// Shows the web UI inside the app instead of handing it to a browser.
 @MainActor
-final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate {
+final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMessageHandlerWithReply {
     private let url: URL
     private var window: NSWindow?
     private var backgroundObservation: NSKeyValueObservation?
+    private weak var page: WKWebView?
 
     init(url: URL) {
         self.url = url
@@ -19,10 +20,75 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate {
         NSApp.activate()
     }
 
-    private func makeWindow() -> NSWindow {
-        installMenu()
+    @objc
+    func showAbout() {
+        AboutPanel.show()
+    }
 
-        let webView = WKWebView(frame: .zero, configuration: WKWebViewConfiguration())
+    @objc
+    func openSettings() {
+        click("#open-settings")
+    }
+
+    @objc
+    func addTorrent() {
+        click("#add-torrent-form input[type=file]")
+    }
+
+    @objc
+    func addMagnet() {
+        click("#paste-magnet-go")
+    }
+
+    /// `evaluateJavaScript` counts as a user gesture, so this also opens the
+    /// file dialog behind a file input.
+    private func click(_ selector: String) {
+        show()
+        page?.evaluateJavaScript("document.querySelector('\(selector)')?.click()")
+    }
+
+    private func configureScripts(_ controller: WKUserContentController) {
+        // "Paste magnet & Go" reads the clipboard. WebKit would put its own
+        // "Paste" confirmation in front of that, so the app reads it instead.
+        let clipboard = """
+        navigator.clipboard.readText = () => window.webkit.messageHandlers.clipboard.postMessage(null)
+        """
+        // A little more room below the transparent title bar.
+        let spacing = """
+        const style = document.createElement("style")
+        style.textContent = "main { padding-top: 2.5rem !important }"
+        document.head.appendChild(style)
+        """
+        controller.addScriptMessageHandler(self, contentWorld: .page, name: "clipboard")
+        controller.addUserScript(
+            WKUserScript(source: clipboard, injectionTime: .atDocumentStart, forMainFrameOnly: true)
+        )
+        controller.addUserScript(
+            WKUserScript(source: spacing, injectionTime: .atDocumentEnd, forMainFrameOnly: true)
+        )
+    }
+
+    func userContentController(
+        _: WKUserContentController,
+        didReceive message: WKScriptMessage,
+        replyHandler: @MainActor @Sendable (Any?, String?) -> Void
+    ) {
+        // Only our own page may read the clipboard.
+        guard message.frameInfo.securityOrigin.host == url.host else {
+            replyHandler(nil, "not allowed")
+            return
+        }
+        replyHandler(NSPasteboard.general.string(forType: .string) ?? "", nil)
+    }
+
+    private func makeWindow() -> NSWindow {
+        MainMenu.install(target: self, appName: "ElixirTorrent")
+
+        let configuration = WKWebViewConfiguration()
+        configureScripts(configuration.userContentController)
+
+        let webView = WKWebView(frame: .zero, configuration: configuration)
+        page = webView
         webView.uiDelegate = self
         webView.navigationDelegate = self
         webView.load(URLRequest(url: url))
@@ -48,31 +114,6 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate {
         created.center()
         created.setFrameAutosaveName("main")
         return created
-    }
-
-    /// Without a main menu the standard editing shortcuts do not reach the page.
-    private func installMenu() {
-        let main = NSMenu()
-
-        let app = NSMenu()
-        app.addItem(withTitle: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-
-        let edit = NSMenu(title: "Edit")
-        edit.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
-        edit.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
-        edit.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
-        edit.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
-
-        let windowMenu = NSMenu(title: "Window")
-        windowMenu.addItem(withTitle: "Close", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
-
-        for menu in [app, edit, windowMenu] {
-            let item = NSMenuItem()
-            item.submenu = menu
-            main.addItem(item)
-        }
-
-        NSApp.mainMenu = main
     }
 
     // File inputs (.torrent upload) do nothing in WKWebView without this.
