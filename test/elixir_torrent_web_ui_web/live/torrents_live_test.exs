@@ -18,6 +18,13 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLiveTest do
            )
   end
 
+  test "values worth copying stay selectable in the desktop app", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/")
+    render_click(element(view, "#open-settings"))
+
+    assert has_element?(view, "#settings-download-folder-path[data-selectable]")
+  end
+
   test "Esc cancels the open dialog, and nothing listens without one", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/")
     refute has_element?(view, "#dialog-escape")

@@ -59,18 +59,33 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
         let clipboard = """
         navigator.clipboard.readText = () => window.webkit.messageHandlers.clipboard.postMessage(null)
         """
-        // A little more room below the transparent title bar.
-        let spacing = """
+        // What makes the page feel like an app: more room below the transparent
+        // title bar, and only fields and `data-selectable` values can be
+        // selected. The browser version gets none of this.
+        let appStyle = """
         const style = document.createElement("style")
-        style.textContent = "main { padding-top: 2.5rem !important }"
+        style.textContent = `
+            main { padding-top: 2.5rem !important }
+            body { -webkit-user-select: none; user-select: none }
+            input, textarea, [contenteditable], [data-selectable], [data-selectable] * {
+                -webkit-user-select: text; user-select: text
+            }
+            a, img { -webkit-user-drag: none }
+        `
         document.head.appendChild(style)
+        // WebKit's menu (Reload, Back…) is only useful where there is text.
+        document.addEventListener("contextmenu", event => {
+            if (!event.target.closest("input, textarea, [contenteditable], [data-selectable]")) {
+                event.preventDefault()
+            }
+        })
         """
         controller.addScriptMessageHandler(self, contentWorld: .page, name: "clipboard")
         controller.addUserScript(
             WKUserScript(source: clipboard, injectionTime: .atDocumentStart, forMainFrameOnly: true)
         )
         controller.addUserScript(
-            WKUserScript(source: spacing, injectionTime: .atDocumentEnd, forMainFrameOnly: true)
+            WKUserScript(source: appStyle, injectionTime: .atDocumentEnd, forMainFrameOnly: true)
         )
     }
 

@@ -1015,7 +1015,11 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           aria-hidden="true"
         />
         <div class="min-w-0 flex-1">
-          <p class="truncate text-base font-medium text-base-content" title={@torrent.name}>
+          <p
+            class="truncate text-base font-medium text-base-content"
+            title={@torrent.name}
+            data-selectable
+          >
             {@torrent.name}
           </p>
           <p class={["text-sm font-medium", status_text_class(@torrent.status)]}>
@@ -1169,7 +1173,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
                 >
                   <div class="flex min-w-0 items-center gap-3">
                     <.torrent_file_leading file={file} torrent_id={@torrent.id} />
-                    <div class="min-w-0 flex-1">
+                    <div class="min-w-0 flex-1" data-selectable>
                       <p class="truncate font-medium text-base-content" title={file.path}>
                         {file.name}
                       </p>
@@ -1422,6 +1426,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           <div class="flex items-center gap-3 rounded-lg border border-base-300 bg-base-200/40 px-3 py-2.5">
             <p
               id="settings-download-folder-path"
+              data-selectable
               class="min-w-0 flex-1 truncate text-sm text-base-content/80"
               title={@download_folder}
             >
@@ -1595,6 +1600,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
 
             <div
               :if={@form.torrent_context}
+              data-selectable
               class="mt-3 rounded-md border border-base-300 bg-base-100 p-3 text-xs text-base-content/80"
             >
               <p class="font-semibold text-base-content">
@@ -1617,7 +1623,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
                   :if={@form.torrent_summary}
                   class="flex items-center justify-between gap-3 rounded-md border border-base-300 bg-base-100 p-3 text-xs"
                 >
-                  <div class="min-w-0">
+                  <div class="min-w-0" data-selectable>
                     <p
                       class="truncate font-medium text-base-content"
                       title={@form.torrent_summary.name}
@@ -1754,7 +1760,9 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
         <p class="mt-4 text-sm text-base-content/80">
           {gettext("Are you sure you want to remove the selected torrent?")}
         </p>
-        <p class="mt-3 break-words text-sm font-medium text-base-content">{@dialog.name}</p>
+        <p class="mt-3 break-words text-sm font-medium text-base-content" data-selectable>
+          {@dialog.name}
+        </p>
 
         <div class="mt-6 flex flex-wrap justify-end gap-3">
           <button
