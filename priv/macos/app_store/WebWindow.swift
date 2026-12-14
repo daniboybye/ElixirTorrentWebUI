@@ -3,8 +3,7 @@ import WebKit
 
 /// Shows the web UI inside the app instead of handing it to a browser.
 @MainActor
-final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMessageHandlerWithReply,
-    NSWindowDelegate {
+final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMessageHandlerWithReply {
     private let url: URL
     private var window: NSWindow?
     private var backgroundObservation: NSKeyValueObservation?
@@ -19,6 +18,7 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
         let shown = window ?? makeWindow()
         window = shown
         shown.makeKeyAndOrderFront(nil)
+        shown.placeButtons()
         NSApp.activate()
     }
 
@@ -60,13 +60,13 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
         let clipboard = """
         navigator.clipboard.readText = () => window.webkit.messageHandlers.clipboard.postMessage(null)
         """
-        // What makes the page feel like an app: its top spacing suits the tall
+        // What makes the page feel like an app: more room below the transparent
         // title bar, and only fields and `data-selectable` values can be
         // selected. The browser version gets none of this.
         let appStyle = """
         const style = document.createElement("style")
         style.textContent = `
-            main { padding-top: 1rem !important }
+            main { padding-top: 2.5rem !important }
             html, body { overscroll-behavior: none }
             body { -webkit-user-select: none; user-select: none }
             input, textarea, [contenteditable], [data-selectable], [data-selectable] * {
@@ -129,14 +129,8 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
         // read as part of the content.
         created.titlebarAppearsTransparent = true
         created.titlebarSeparatorStyle = .none
-        // An empty toolbar is what makes macOS draw the taller title bar, with
-        // the window buttons further in from the corner.
-        let toolbar = NSToolbar()
-        toolbar.allowsDisplayModeCustomization = false
-        created.toolbar = toolbar
-        created.toolbarStyle = .unified
-        created.delegate = self
-        created.centerTitle()
+        insetWindowButtons(of: created)
+        created.showTitleAfterButtons()
         created.contentView = webView
         let background = \WKWebView.underPageBackgroundColor
         backgroundObservation = webView.observe(background, options: .initial) { [weak created] page, _ in
@@ -148,12 +142,42 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
         return created
     }
 
-    // In full screen the empty toolbar would stay as a blank strip.
-    func window(
-        _: NSWindow,
-        willUseFullScreenPresentationOptions proposed: NSApplication.PresentationOptions
-    ) -> NSApplication.PresentationOptions {
-        proposed.union(.autoHideToolbar)
+    /// Moves the window buttons further in from the corner while the title bar
+    /// keeps its height. AppKit puts them back whenever it lays the bar out, so
+    /// each such move is answered.
+    private func insetWindowButtons(of window: NSWindow) {
+        for button in window.buttons {
+            button.postsFrameChangedNotifications = true
+            NotificationCenter.default.addObserver(
+                self,
+                selector: #selector(windowButtonMoved),
+                name: NSView.frameDidChangeNotification,
+                object: button
+            )
+        }
+        for name in [
+            NSWindow.didResizeNotification,
+            NSWindow.didBecomeKeyNotification,
+            NSWindow.didResignKeyNotification,
+            NSWindow.didExitFullScreenNotification
+        ] {
+            NotificationCenter.default.addObserver(
+                self,
+                selector: #selector(windowChanged),
+                name: name,
+                object: window
+            )
+        }
+    }
+
+    @objc
+    private func windowChanged(_ notification: Notification) {
+        (notification.object as? NSWindow)?.placeButtons()
+    }
+
+    @objc
+    private func windowButtonMoved(_ notification: Notification) {
+        (notification.object as? NSView)?.window?.placeButtons()
     }
 
     // File inputs (.torrent upload) do nothing in WKWebView without this.
@@ -212,11 +236,32 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
 }
 
 private extension NSWindow {
-    /// AppKit puts the title next to the window buttons and has no option to
-    /// centre it, so it is drawn by a label of our own.
-    func centerTitle() {
-        guard let button = standardWindowButton(.closeButton), let titlebar = unsafe button.superview
-        else { return }
+    var buttons: [NSButton] {
+        [.closeButton, .miniaturizeButton, .zoomButton].compactMap(standardWindowButton)
+    }
+
+    /// The first button's centre ends up 26 points from the left and the top.
+    func placeButtons() {
+        // In full screen the bar is the system's.
+        guard !styleMask.contains(.fullScreen) else { return }
+
+        for (index, button) in buttons.enumerated() {
+            guard let titlebar = unsafe button.superview else { continue }
+            let origin = NSPoint(
+                x: 26 - button.frame.width / 2 + 23 * CGFloat(index),
+                y: titlebar.frame.height - 26 - button.frame.height / 2
+            )
+            // Moving a button that is in place would notify forever.
+            if button.frame.origin != origin {
+                button.setFrameOrigin(origin)
+            }
+        }
+    }
+
+    /// AppKit lays its own title out for buttons where it put them, so the
+    /// title is a label of our own that follows them.
+    func showTitleAfterButtons() {
+        guard let button = buttons.last, let titlebar = unsafe button.superview else { return }
 
         titleVisibility = .hidden
         let label = NSTextField(labelWithString: title)
@@ -224,7 +269,7 @@ private extension NSWindow {
         label.translatesAutoresizingMaskIntoConstraints = false
         titlebar.addSubview(label)
         NSLayoutConstraint.activate([
-            label.centerXAnchor.constraint(equalTo: titlebar.centerXAnchor),
+            label.leadingAnchor.constraint(equalTo: button.trailingAnchor, constant: 12),
             label.centerYAnchor.constraint(equalTo: button.centerYAnchor)
         ])
     }
