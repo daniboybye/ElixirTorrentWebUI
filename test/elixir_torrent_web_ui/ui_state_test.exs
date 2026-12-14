@@ -37,6 +37,22 @@ defmodule ElixirTorrentWebUI.UiStateTest do
              |> String.ends_with?("/Users/daniel/Downloads")
     end
 
+    test "uses the real Downloads folder the sandboxed launcher passes" do
+      env = %{"HOME" => "/c/Data", "ELIXIR_TORRENT_DOWNLOADS" => "/Users/daniel/Downloads"}
+
+      assert UiState.default_download_folder({:unix, :darwin}, &Map.get(env, &1)) ==
+               "/Users/daniel/Downloads"
+    end
+
+    test "reads a saved container link as the real folder, and keeps any other choice" do
+      env = %{"HOME" => "/c/Data", "ELIXIR_TORRENT_DOWNLOADS" => "/Users/daniel/Downloads"}
+      link = Path.expand("/c/Data/Downloads")
+
+      assert UiState.real_download_folder(link, &Map.get(env, &1)) == "/Users/daniel/Downloads"
+      assert UiState.real_download_folder("/Volumes/x", &Map.get(env, &1)) == "/Volumes/x"
+      assert UiState.real_download_folder(link, &Map.get(%{"HOME" => "/c/Data"}, &1)) == link
+    end
+
     test "raises on Unix hosts when HOME is not set" do
       assert_raise RuntimeError, ~r/HOME is not set/, fn ->
         UiState.default_download_folder({:unix, :linux}, fn _ -> nil end)

@@ -182,6 +182,12 @@ actor ServerLifecycle {
 
         #if APP_STORE
             environment["ELIXIR_TORRENT_SANDBOX"] = "1"
+            // `HOME` is the container here; its `Downloads` links to the real one.
+            environment["ELIXIR_TORRENT_DOWNLOADS"] =
+                URL(fileURLWithPath: NSHomeDirectory())
+                .appendingPathComponent("Downloads")
+                .resolvingSymlinksInPath()
+                .path
             environment["ELIXIR_TORRENT_APP_NAME"] =
                 Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
             environment["ELIXIR_TORRENT_LAUNCHER"] = Sandbox.helperPath
