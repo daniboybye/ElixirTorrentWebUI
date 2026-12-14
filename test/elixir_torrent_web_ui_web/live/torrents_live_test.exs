@@ -25,6 +25,16 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLiveTest do
     assert has_element?(view, "#settings-download-folder-path[data-selectable]")
   end
 
+  # A centred tooltip on a button at the right edge widens the page, even while
+  # it is invisible, and the window scrolls sideways.
+  test "tooltips of the buttons at the right edge open inwards", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/")
+
+    for button <- ["#open-settings", "#open-report"] do
+      assert has_element?(view, ".tooltip.tooltip-end #{button}")
+    end
+  end
+
   test "Esc cancels the open dialog, and nothing listens without one", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/")
     refute has_element?(view, "#dialog-escape")
