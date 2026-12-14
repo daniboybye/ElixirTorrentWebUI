@@ -62,6 +62,22 @@ defmodule ElixirTorrentWebUI.UiState do
   end
 
   def default_download_folder(_os_type, env) do
+    env.("ELIXIR_TORRENT_DOWNLOADS") || home_downloads(env)
+  end
+
+  # In the macOS App Sandbox `HOME` is the app's container, whose `Downloads` is
+  # a link to the user's own; the launcher passes where that really is. A folder
+  # saved as the container's link is that same default, so it reads as such.
+  @doc false
+  @spec real_download_folder(Path.t(), (String.t() -> String.t() | nil)) :: Path.t()
+  def real_download_folder(folder, env) do
+    case env.("ELIXIR_TORRENT_DOWNLOADS") do
+      nil -> folder
+      real -> if folder == home_downloads(env), do: real, else: folder
+    end
+  end
+
+  defp home_downloads(env) do
     home =
       env.("HOME") ||
         raise "HOME is not set; cannot resolve default download folder"
@@ -158,6 +174,7 @@ defmodule ElixirTorrentWebUI.UiState do
       decoded
       |> Map.get("download_folder", default_download_folder())
       |> normalize_download_folder()
+      |> real_download_folder(&System.get_env/1)
 
     {:ok, theme, locale, download_folder, expanded}
   end
