@@ -6,9 +6,11 @@ name: Build macOS
 # Runs the full ExUnit suite on macOS (arm64) and produces the signed DMG
 # artifact that release.yml uploads to the GitHub Release.
 #
-# xcode-27 = Apple Silicon (M-series) macOS 27 image with Xcode 27 (Swift 6.4)
-# as the default toolchain — still a public-preview label, so move back to
-# the plain `macos-27` label once GitHub promotes it to GA. priv/macos/src/*.swift
+# xcode-27 = Apple Silicon (M-series) macOS 27 image — still a public-preview
+# label, so move back to the plain `macos-27` label once GitHub promotes it to
+# GA. Its default Xcode is older than 27.2, which is selected below. The launcher
+# keeps the deployment target of priv/macos/Info.plist whatever the SDK.
+# priv/macos/src/*.swift
 # is built in Swift 6 language mode (strict concurrency checking); the 6.4
 # compiler still accepts nothing newer than `-swift-version 6`. GitHub bills
 # macOS runners 10x vs Linux, so this workflow deliberately does not run on
@@ -16,6 +18,10 @@ name: Build macOS
 
 on:
   workflow_call:
+    outputs:
+      minimum_macos:
+        description: 'Oldest macOS the DMG app runs on'
+        value: ${{ jobs.build.outputs.minimum_macos }}
   workflow_dispatch:
 
 permissions:
@@ -30,6 +36,8 @@ jobs:
     name: Test and package (macOS arm64)
     runs-on: xcode-27
     timeout-minutes: 45
+    outputs:
+      minimum_macos: ${{ steps.minimum.outputs.macos }}
 
     env:
       MIX_ENV: dev
@@ -37,6 +45,9 @@ jobs:
     steps:
       - name: Check out WebUI
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Select Xcode 27.2
+        run: sudo xcode-select -s /Applications/Xcode_27.2.app
 
       - name: Show Swift toolchain
         run: |
@@ -113,6 +124,14 @@ jobs:
 
       - name: Build DMG (prod release + .app + signed DMG)
         run: mix mac.dmg
+
+      - name: Report the minimum macOS
+        # The build script sets it from what the bundled binaries need.
+        id: minimum
+        run: |
+          version="$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' 'dist/ElixirTorrent Web.app/Contents/Info.plist')"
+          echo "macos=$version" >> "$GITHUB_OUTPUT"
+          echo "Requires macOS $version or later" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Compute SHA-256 checksum
         working-directory: dist

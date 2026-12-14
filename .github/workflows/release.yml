@@ -64,11 +64,29 @@ jobs:
       - name: List downloaded files
         run: find artifacts -type f -print
 
+      # Every release says what it runs on, taken from the builds themselves.
+      - name: Write the minimum OS versions
+        env:
+          MACOS: ${{ needs.macos.outputs.minimum_macos }}
+          WINDOWS_BUILD: ${{ needs.windows.outputs.minimum_windows }}
+        run: |
+          if [[ -z "$MACOS" || -z "$WINDOWS_BUILD" ]]; then
+            echo "::error::A build did not report its minimum OS version"
+            exit 1
+          fi
+          {
+            echo "## Requirements"
+            echo
+            echo "- macOS $MACOS or later, Apple silicon"
+            echo "- Windows 11 x64 (build $WINDOWS_BUILD or later)"
+          } > requirements.md
+
       - name: Create or update GitHub Release
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
+          body_path: requirements.md
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: |

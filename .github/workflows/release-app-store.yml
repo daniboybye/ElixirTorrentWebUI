@@ -1,0 +1,152 @@
+name: Release to App Store
+
+# Builds "ElixirTorrent", the sandboxed Mac App Store app, and uploads it to
+# App Store Connect. Independent of release.yml, which ships the DMG and the
+# Windows ZIP from the same version tags.
+#
+# A tag uploads only once the repository variable MAS_RELEASE_ENABLED is
+# "true", so tags do not fail here before the signing secrets exist. A manual
+# run builds and validates, and uploads only when asked to.
+#
+# The secrets belong to the "app-store" environment; give that environment a
+# required reviewer:
+#   MAS_CERTIFICATES_P12_BASE64     Apple Distribution and Mac Installer
+#                                   Distribution certificates with their keys
+#   MAS_CERTIFICATES_PASSWORD       the password of that .p12
+#   MAS_PROVISIONING_PROFILE_BASE64 Mac App Store profile of com.elixirtorrent.app
+#   ASC_KEY_ID, ASC_ISSUER_ID       App Store Connect API key
+#   ASC_KEY_P8                      contents of the key's .p8 file
+
+on:
+  push:
+    tags:
+      - '[0-9]*.[0-9]*.[0-9]*'
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: 'Upload to App Store Connect (otherwise only build and validate)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-app-store
+  cancel-in-progress: false
+
+jobs:
+  app-store:
+    name: Build and upload (macOS arm64)
+    if: github.event_name == 'workflow_dispatch' || vars.MAS_RELEASE_ENABLED == 'true'
+    runs-on: xcode-27
+    environment: app-store
+    timeout-minutes: 60
+
+    env:
+      MIX_ENV: dev
+
+    steps:
+      - name: Check out WebUI
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The app targets macOS 27.2, whose SDK is not in the image's default Xcode.
+      - name: Select Xcode 27.2
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          xcodebuild -version
+
+      - name: Install Erlang and Elixir
+        uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
+        env:
+          # See build-macos.yml.
+          ImageOS: macos26
+        with:
+          version-file: .tool-versions
+          version-type: strict
+
+      - name: Install Hex and Rebar
+        run: |
+          mix local.hex --force
+          mix local.rebar --force
+
+      - name: Fetch dependencies
+        run: mix deps.get --check-locked
+
+      - name: Test
+        env:
+          MIX_ENV: test
+        run: |
+          mix compile --warnings-as-errors
+          perl -e 'alarm shift; exec @ARGV' 60 mix test
+          perl -e 'alarm shift; exec @ARGV' 60 mix test --only macos_integration
+
+      - name: Import certificates and provisioning profile
+        env:
+          CERTIFICATES: ${{ secrets.MAS_CERTIFICATES_P12_BASE64 }}
+          CERTIFICATES_PASSWORD: ${{ secrets.MAS_CERTIFICATES_PASSWORD }}
+          PROFILE: ${{ secrets.MAS_PROVISIONING_PROFILE_BASE64 }}
+        run: |
+          set -euo pipefail
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          keychain_password="$(openssl rand -hex 24)"
+          echo "$CERTIFICATES" | base64 --decode > "$RUNNER_TEMP/certificates.p12"
+          security create-keychain -p "$keychain_password" "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security unlock-keychain -p "$keychain_password" "$keychain"
+          security import "$RUNNER_TEMP/certificates.p12" -f pkcs12 -k "$keychain" \
+            -P "$CERTIFICATES_PASSWORD" -T /usr/bin/codesign -T /usr/bin/productbuild
+          rm "$RUNNER_TEMP/certificates.p12"
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$keychain_password" "$keychain" >/dev/null
+          security list-keychains -d user -s "$keychain" login.keychain-db
+
+          echo "$PROFILE" | base64 --decode > "$RUNNER_TEMP/app.provisionprofile"
+
+          application="$(security find-identity -v -p codesigning "$keychain" |
+            awk -F'"' '/Apple Distribution|3rd Party Mac Developer Application/ {print $2; exit}')"
+          installer="$(security find-identity -v "$keychain" |
+            awk -F'"' '/3rd Party Mac Developer Installer|Mac Installer Distribution/ {print $2; exit}')"
+          if [[ -z "$application" || -z "$installer" ]]; then
+            echo "::error::The .p12 must hold both the distribution and the installer certificate"
+            exit 1
+          fi
+          {
+            echo "MACOS_CODESIGN_IDENTITY=$application"
+            echo "MAS_INSTALLER_IDENTITY=$installer"
+            echo "MAS_PROVISIONING_PROFILE=$RUNNER_TEMP/app.provisionprofile"
+          } >> "$GITHUB_ENV"
+
+      - name: Build, sign and package
+        env:
+          # App Store Connect refuses a build number it has seen.
+          MAS_BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}
+        run: |
+          mix mac.app_store
+          version="$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' dist-app-store/ElixirTorrent.app/Contents/Info.plist)"
+          echo "Requires macOS $version or later (say so in the App Store description)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Validate and upload
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          UPLOAD: ${{ github.event_name == 'push' || inputs.upload }}
+        run: |
+          set -euo pipefail
+          key="$RUNNER_TEMP/AuthKey.p8"
+          (umask 077 && printf '%s\n' "$ASC_KEY_P8" > "$key")
+          auth=(--api-key "$ASC_KEY_ID" --api-issuer "$ASC_ISSUER_ID" --p8-file-path "$key")
+          package=dist-app-store/ElixirTorrent.pkg
+          xcrun altool --validate-app "$package" "${auth[@]}"
+          if [[ "$UPLOAD" == "true" ]]; then
+            xcrun altool --upload-app -f "$package" "${auth[@]}"
+          fi
+
+      - name: Remove signing material
+        if: always()
+        run: |
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" || true
+          rm -f "$RUNNER_TEMP/certificates.p12" "$RUNNER_TEMP/app.provisionprofile" "$RUNNER_TEMP/AuthKey.p8"

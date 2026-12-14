@@ -4,7 +4,11 @@
 # the launcher sources.
 #
 # MACOS_CODESIGN_IDENTITY picks the certificate; ad-hoc by default, which is
-# enough to run it here but not to submit it.
+# enough to run it here but not to submit it. For App Store Connect also set
+# (see .github/workflows/release-app-store.yml):
+#   MAS_PROVISIONING_PROFILE  path of the Mac App Store profile
+#   MAS_INSTALLER_IDENTITY    installer certificate; produces a signed .pkg
+#   MAS_BUILD_NUMBER          CFBundleVersion, higher on every upload
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
@@ -33,7 +37,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 PLIST="$APP/Contents/Info.plist"
 cp "$STORE/Info.plist" "$PLIST"
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${VERSION}" "$PLIST"
-/usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${VERSION}" "$PLIST"
+/usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${MAS_BUILD_NUMBER:-$VERSION}" "$PLIST"
 MIN_MACOS="$(/usr/libexec/PlistBuddy -c "Print :LSMinimumSystemVersion" "$PLIST")"
 
 echo "==> Compiling launcher…"
@@ -57,7 +61,8 @@ vendor_dylibs "$REL" "$IDENTITY"
 echo "==> Writing third-party licenses…"
 # Opened from the About window. The task only reads the release and the
 # dependencies' sources, so it runs in dev.
-OPENSSL_VERSION="$(brew list --versions openssl@3 2>/dev/null | awk '{print $2}' || true)"
+# Erlang is asked for its OpenSSL because it may link it statically.
+OPENSSL_VERSION="$(elixir -e '[{_, _, v}] = :crypto.info_lib(); IO.write(v)' | awk '{print $2}')"
 MIX_ENV=dev mix licenses.third_party "$RELEASE/lib" \
   "$APP/Contents/Resources/THIRD-PARTY-LICENSES.txt" $OPENSSL_VERSION
 
@@ -65,6 +70,36 @@ REQUIRED_MACOS="$(required_macos "$APP")"
 if [[ "$(printf '%s\n%s\n' "$MIN_MACOS" "$REQUIRED_MACOS" | sort -t. -k1,1n -k2,2n | tail -1)" != "$MIN_MACOS" ]]; then
   echo "error: a bundled binary needs macOS ${REQUIRED_MACOS}, Info.plist promises ${MIN_MACOS}" >&2
   exit 1
+fi
+
+APP_ENTITLEMENTS="$STORE/app.entitlements"
+if [[ -n "${MAS_PROVISIONING_PROFILE:-}" ]]; then
+  echo "==> Embedding the provisioning profile…"
+  cp "$MAS_PROVISIONING_PROFILE" "$APP/Contents/embedded.provisionprofile"
+  # A downloaded file's quarantine flag gets the upload refused.
+  xattr -cr "$APP"
+
+  WORK="$(mktemp -d)"
+  trap 'rm -rf "$WORK"' EXIT
+  security cms -D -i "$MAS_PROVISIONING_PROFILE" -o "$WORK/profile.plist"
+  profile_value() {
+    /usr/libexec/PlistBuddy -c "Print :Entitlements:$1" "$WORK/profile.plist"
+  }
+  APP_ID="$(profile_value com.apple.application-identifier)"
+  TEAM_ID="$(profile_value com.apple.developer.team-identifier)"
+  BUNDLE_ID="$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$PLIST")"
+  if [[ "$APP_ID" != "${TEAM_ID}.${BUNDLE_ID}" ]]; then
+    echo "error: the profile is for ${APP_ID}, not ${BUNDLE_ID}" >&2
+    exit 1
+  fi
+
+  # TestFlight needs the app to say which profile entry it is.
+  APP_ENTITLEMENTS="$WORK/app.entitlements"
+  cp "$STORE/app.entitlements" "$APP_ENTITLEMENTS"
+  /usr/libexec/PlistBuddy \
+    -c "Add :com.apple.application-identifier string ${APP_ID}" \
+    -c "Add :com.apple.developer.team-identifier string ${TEAM_ID}" \
+    "$APP_ENTITLEMENTS"
 fi
 
 echo "==> Signing…"
@@ -83,8 +118,14 @@ while IFS= read -r file; do
 done < <(mach_o_files "$REL")
 
 sign --entitlements "$STORE/child.entitlements" "$APP/Contents/MacOS/ElixirTorrentHelper"
-sign --entitlements "$STORE/app.entitlements" "$APP"
+sign --entitlements "$APP_ENTITLEMENTS" "$APP"
 codesign --verify --deep --strict "$APP"
+
+if [[ -n "${MAS_INSTALLER_IDENTITY:-}" ]]; then
+  echo "==> Packaging for App Store Connect…"
+  productbuild --component "$APP" /Applications --sign "$MAS_INSTALLER_IDENTITY" \
+    "$DIST/ElixirTorrent.pkg"
+fi
 
 echo "==> Done"
 echo "    App: $APP"

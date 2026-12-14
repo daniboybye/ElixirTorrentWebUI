@@ -18,6 +18,10 @@
   <string>ElixirTorrent</string>
   <key>CFBundleDisplayName</key>
   <string>ElixirTorrent</string>
+  <key>CFBundleSupportedPlatforms</key>
+  <array>
+    <string>MacOSX</string>
+  </array>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
