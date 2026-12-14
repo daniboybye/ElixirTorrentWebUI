@@ -8,6 +8,7 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
     private var window: NSWindow?
     private var backgroundObservation: NSKeyValueObservation?
     private weak var page: WKWebView?
+    private weak var titleLabel: NSTextField?
     private let about = AboutPanel()
 
     init(url: URL) {
@@ -130,7 +131,7 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
         created.titlebarAppearsTransparent = true
         created.titlebarSeparatorStyle = .none
         insetWindowButtons(of: created)
-        created.showTitleAfterButtons()
+        titleLabel = created.showTitleAfterButtons()
         created.contentView = webView
         let background = \WKWebView.underPageBackgroundColor
         backgroundObservation = webView.observe(background, options: .initial) { [weak created] page, _ in
@@ -159,6 +160,7 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
             NSWindow.didResizeNotification,
             NSWindow.didBecomeKeyNotification,
             NSWindow.didResignKeyNotification,
+            NSWindow.didEnterFullScreenNotification,
             NSWindow.didExitFullScreenNotification
         ] {
             NotificationCenter.default.addObserver(
@@ -172,7 +174,9 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
 
     @objc
     private func windowChanged(_ notification: Notification) {
-        (notification.object as? NSWindow)?.placeButtons()
+        guard let changed = notification.object as? NSWindow else { return }
+        changed.placeButtons()
+        titleLabel?.font = changed.titleFont
     }
 
     @objc
@@ -240,6 +244,11 @@ private extension NSWindow {
         [.closeButton, .miniaturizeButton, .zoomButton].compactMap(standardWindowButton)
     }
 
+    /// Larger than usual in a window; full screen keeps the system's size.
+    var titleFont: NSFont {
+        .titleBarFont(ofSize: styleMask.contains(.fullScreen) ? 0 : 16)
+    }
+
     /// The first button's centre ends up 26 points from the left and the top.
     func placeButtons() {
         // In full screen the bar is the system's.
@@ -260,18 +269,19 @@ private extension NSWindow {
 
     /// AppKit lays its own title out for buttons where it put them, so the
     /// title is a label of our own that follows them.
-    func showTitleAfterButtons() {
-        guard let button = buttons.last, let titlebar = unsafe button.superview else { return }
+    func showTitleAfterButtons() -> NSTextField? {
+        guard let button = buttons.last, let titlebar = unsafe button.superview else { return nil }
 
         titleVisibility = .hidden
         let label = NSTextField(labelWithString: title)
-        label.font = .titleBarFont(ofSize: 0)
+        label.font = titleFont
         label.translatesAutoresizingMaskIntoConstraints = false
         titlebar.addSubview(label)
         NSLayoutConstraint.activate([
             label.leadingAnchor.constraint(equalTo: button.trailingAnchor, constant: 12),
             label.centerYAnchor.constraint(equalTo: button.centerYAnchor)
         ])
+        return label
     }
 
     /// Follows the page's theme, which the user can switch independently of
