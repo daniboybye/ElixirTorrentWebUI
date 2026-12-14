@@ -2,16 +2,19 @@ import AppKit
 import Darwin
 import Foundation
 
-/// Watches the data directory for `--pick-folder` requests from the release.
+/// Watches the data directory for what the release asks the app to do: show the
+/// folder panel (`--pick-folder`) or set the default app (`--register-defaults`).
 @MainActor
-final class FolderRequestWatcher {
+final class AppRequestWatcher {
     private var source: DispatchSourceFileSystemObject?
     private var isPicking = false
 
     func start() {
         let directory = Sandbox.dataDirectory
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        try? FileManager.default.removeItem(at: directory.appendingPathComponent(Sandbox.requestName))
+        for name in [Sandbox.requestName, Sandbox.defaultsRequestName] {
+            try? FileManager.default.removeItem(at: directory.appendingPathComponent(name))
+        }
 
         let descriptor = unsafe open(directory.path, O_EVTONLY)
         guard descriptor >= 0 else {
@@ -34,6 +37,11 @@ final class FolderRequestWatcher {
 
     private func handleRequest() {
         let directory = Sandbox.dataDirectory
+        let defaults = directory.appendingPathComponent(Sandbox.defaultsRequestName)
+        if (try? FileManager.default.removeItem(at: defaults)) != nil {
+            DefaultAppsRegistration.run()
+        }
+
         let request = directory.appendingPathComponent(Sandbox.requestName)
         guard (try? FileManager.default.removeItem(at: request)) != nil else { return }
 
@@ -78,6 +86,7 @@ final class FolderRequestWatcher {
 enum Sandbox {
     static let requestName = "folder-request"
     static let responseName = "folder-response"
+    static let defaultsRequestName = "defaults-request"
     private static let bookmarksKey = "downloadFolderBookmarks"
 
     /// A sandboxed child may only be signed with `inherit`, so the release
@@ -133,6 +142,11 @@ enum Sandbox {
 
     /// `--pick-folder`: the panel must be shown by the app itself, so ask it
     /// through the data directory and print what the user chose.
+    static func requestDefaultsFromApp() -> Bool {
+        let request = dataDirectory.appendingPathComponent(defaultsRequestName)
+        return FileManager.default.createFile(atPath: request.path, contents: nil)
+    }
+
     static func requestFolderFromApp(timeoutSeconds: TimeInterval) -> String? {
         let responseURL = dataDirectory.appendingPathComponent(responseName)
         try? FileManager.default.removeItem(at: responseURL)

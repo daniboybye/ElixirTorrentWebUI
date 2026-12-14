@@ -8,6 +8,16 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLiveTest do
     {:ok, conn: build_conn()}
   end
 
+  test "the version block at the bottom left opens the project page", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/")
+
+    assert has_element?(
+             view,
+             ~s(a#app-footer[href="https://github.com/daniboybye/ElixirTorrentWebUI"][target="_blank"]),
+             "Daniel Urumov"
+           )
+  end
+
   test "renders lifetime totals and current aggregate rates in the top bar", %{conn: conn} do
     html =
       conn

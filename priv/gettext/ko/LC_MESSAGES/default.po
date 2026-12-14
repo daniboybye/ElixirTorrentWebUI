@@ -19,8 +19,8 @@ msgstr "토렌트 추가"
 msgid "Apply"
 msgstr "적용하다"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:91
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:103
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:94
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:106
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr "다시 연결을 시도하는 중"
@@ -48,12 +48,12 @@ msgstr "언어"
 msgid "Settings"
 msgstr "설정"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:98
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:101
 #, elixir-autogen, elixir-format
 msgid "Something went wrong!"
 msgstr "문제가 발생했습니다."
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:86
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:89
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
 msgstr "인터넷을 찾을 수 없습니다"
@@ -99,7 +99,7 @@ msgstr "연결 중"
 msgid "Could not open folder in Finder"
 msgstr "Finder에서 폴더를 열 수 없습니다."
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:56
 #, elixir-autogen, elixir-format
 msgid "Creator:"
 msgstr "창조자:"
@@ -131,7 +131,7 @@ msgstr "다운로드 중"
 msgid "Drop files here!"
 msgstr "여기에 파일을 드롭하세요!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:50
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
 msgstr "버전 %{version}"

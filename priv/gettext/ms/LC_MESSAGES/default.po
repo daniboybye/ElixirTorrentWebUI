@@ -19,8 +19,8 @@ msgstr "Tambah torrent"
 msgid "Apply"
 msgstr "Mohon"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:91
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:103
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:94
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:106
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr "Cuba untuk menyambung semula"
@@ -48,12 +48,12 @@ msgstr "Bahasa"
 msgid "Settings"
 msgstr "tetapan"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:98
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:101
 #, elixir-autogen, elixir-format
 msgid "Something went wrong!"
 msgstr "Sesuatu telah berlaku!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:86
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:89
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
 msgstr "Kami tidak dapat mencari internet"
@@ -99,7 +99,7 @@ msgstr "Menyambung"
 msgid "Could not open folder in Finder"
 msgstr "Tidak dapat membuka folder dalam Finder"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:56
 #, elixir-autogen, elixir-format
 msgid "Creator:"
 msgstr "Pencipta:"
@@ -131,7 +131,7 @@ msgstr "Memuat turun"
 msgid "Drop files here!"
 msgstr "Lepaskan fail di sini!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:50
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
 msgstr "Versi %{version}"

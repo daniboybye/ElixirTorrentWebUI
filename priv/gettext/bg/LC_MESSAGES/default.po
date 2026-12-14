@@ -19,8 +19,8 @@ msgstr "Добави торент"
 msgid "Apply"
 msgstr "Приложи"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:91
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:103
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:94
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:106
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr "Опит за повторно свързване"
@@ -48,12 +48,12 @@ msgstr "Език"
 msgid "Settings"
 msgstr "Настройки"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:98
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:101
 #, elixir-autogen, elixir-format
 msgid "Something went wrong!"
 msgstr "Нещо се обърка!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:86
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:89
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
 msgstr "Няма връзка с интернет"
@@ -99,7 +99,7 @@ msgstr "Свързване"
 msgid "Could not open folder in Finder"
 msgstr "Папката не може да бъде отворена в Finder"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:56
 #, elixir-autogen, elixir-format
 msgid "Creator:"
 msgstr "Създател:"
@@ -131,7 +131,7 @@ msgstr "Изтегля се"
 msgid "Drop files here!"
 msgstr "Пуснете файлове тук!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:50
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
 msgstr "Версия %{version}"

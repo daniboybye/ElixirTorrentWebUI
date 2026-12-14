@@ -19,8 +19,8 @@ msgstr "הוסף טורנט"
 msgid "Apply"
 msgstr "לִפְנוֹת"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:91
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:103
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:94
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:106
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr "מנסה להתחבר מחדש"
@@ -48,12 +48,12 @@ msgstr "שָׂפָה"
 msgid "Settings"
 msgstr "הגדרות"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:98
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:101
 #, elixir-autogen, elixir-format
 msgid "Something went wrong!"
 msgstr "משהו השתבש!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:86
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:89
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
 msgstr "אנחנו לא מוצאים את האינטרנט"
@@ -99,7 +99,7 @@ msgstr "מְקַשֵׁר"
 msgid "Could not open folder in Finder"
 msgstr "לא ניתן לפתוח את התיקיה ב-Finder"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:56
 #, elixir-autogen, elixir-format
 msgid "Creator:"
 msgstr "יוֹצֵר:"
@@ -131,7 +131,7 @@ msgstr "מוריד"
 msgid "Drop files here!"
 msgstr "זרוק קבצים כאן!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:50
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
 msgstr "גרסה %{version}"

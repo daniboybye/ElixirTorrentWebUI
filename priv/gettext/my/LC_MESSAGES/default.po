@@ -19,8 +19,8 @@ msgstr "torrent ထည့်ပါ။"
 msgid "Apply"
 msgstr "လျှောက်ထားပါ။"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:91
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:103
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:94
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:106
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr "ပြန်လည်ချိတ်ဆက်ရန် ကြိုးစားနေသည်။"
@@ -48,12 +48,12 @@ msgstr "ဘာသာစကား"
 msgid "Settings"
 msgstr "ဆက်တင်များ"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:98
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:101
 #, elixir-autogen, elixir-format
 msgid "Something went wrong!"
 msgstr "တစ်ခုခုမှားသွားသည်။"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:86
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:89
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
 msgstr "အင်တာနက် မတွေ့ဘူး။"
@@ -99,7 +99,7 @@ msgstr "ချိတ်ဆက်နေသည်။"
 msgid "Could not open folder in Finder"
 msgstr "Finder တွင် ဖိုင်တွဲကို ဖွင့်၍မရပါ"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:56
 #, elixir-autogen, elixir-format
 msgid "Creator:"
 msgstr "ဖန်တီးသူ-"
@@ -131,7 +131,7 @@ msgstr "ဒေါင်းလုဒ်လုပ်နေသည်။"
 msgid "Drop files here!"
 msgstr "ဖိုင်များကို ဤနေရာတွင် ချလိုက်ပါ။"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:50
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
 msgstr "ဗားရှင်း %{version}"

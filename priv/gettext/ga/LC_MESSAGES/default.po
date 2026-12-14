@@ -19,8 +19,8 @@ msgstr "Cuir torrent"
 msgid "Apply"
 msgstr "Cuir iarratas isteach"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:91
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:103
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:94
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:106
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr "Iarracht a athcheangal"
@@ -48,12 +48,12 @@ msgstr "Teanga"
 msgid "Settings"
 msgstr "Socruithe"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:98
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:101
 #, elixir-autogen, elixir-format
 msgid "Something went wrong!"
 msgstr "Chuaigh rud éigin mícheart!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:86
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:89
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
 msgstr "Ní féidir linn teacht ar an idirlíon"
@@ -99,7 +99,7 @@ msgstr "Ag nascadh"
 msgid "Could not open folder in Finder"
 msgstr "Níorbh fhéidir an fillteán a oscailt in Finder"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:56
 #, elixir-autogen, elixir-format
 msgid "Creator:"
 msgstr "Cruthaitheoir:"
@@ -131,7 +131,7 @@ msgstr "Ag íosluchtú"
 msgid "Drop files here!"
 msgstr "Buail comhaid anseo!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:50
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
 msgstr "Leagan %{version}"

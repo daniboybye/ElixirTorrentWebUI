@@ -19,8 +19,8 @@ msgstr "टोरेन्ट थप्नुहोस्"
 msgid "Apply"
 msgstr "आवेदन दिनुहोस्"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:91
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:103
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:94
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:106
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr "पुन: जडान गर्ने प्रयास गर्दै"
@@ -48,12 +48,12 @@ msgstr "भाषा"
 msgid "Settings"
 msgstr "सेटिङहरू"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:98
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:101
 #, elixir-autogen, elixir-format
 msgid "Something went wrong!"
 msgstr "केही गडबड भयो!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:86
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:89
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
 msgstr "हामीले इन्टरनेट फेला पार्न सक्दैनौं"
@@ -99,7 +99,7 @@ msgstr "जडान गर्दै"
 msgid "Could not open folder in Finder"
 msgstr "Finder मा फोल्डर खोल्न सकिएन"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:56
 #, elixir-autogen, elixir-format
 msgid "Creator:"
 msgstr "सिर्जनाकर्ता:"
@@ -131,7 +131,7 @@ msgstr "डाउनलोड गर्दै"
 msgid "Drop files here!"
 msgstr "फाइलहरू यहाँ छोड्नुहोस्!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:50
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
 msgstr "संस्करण %{version}"
