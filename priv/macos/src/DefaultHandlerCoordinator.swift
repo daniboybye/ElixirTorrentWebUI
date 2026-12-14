@@ -12,11 +12,13 @@ enum DefaultHandlerCoordinator: Sendable {
     struct Status: Sendable {
         let torrent: Bool
         let magnet: Bool
+        /// The App Sandbox may not change who opens a URL scheme.
+        var magnetSettable = true
 
-        var bothDefault: Bool { torrent && magnet }
+        var bothDefault: Bool { torrent && (magnet || !magnetSettable) }
 
         func jsonPayload() -> String {
-            "{\"torrent\":\(torrent ? "true" : "false"),\"magnet\":\(magnet ? "true" : "false")}"
+            "{\"torrent\":\(torrent),\"magnet\":\(magnet),\"magnet_settable\":\(magnetSettable)}"
         }
     }
 
@@ -33,7 +35,8 @@ enum DefaultHandlerCoordinator: Sendable {
         #if APP_STORE
         return Status(
             torrent: DefaultApps.opensTorrentFiles(target),
-            magnet: DefaultApps.opensMagnetLinks(target)
+            magnet: DefaultApps.opensMagnetLinks(target),
+            magnetSettable: false
         )
         #else
         return Status(
