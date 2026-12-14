@@ -8,6 +8,7 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
     private var window: NSWindow?
     private var backgroundObservation: NSKeyValueObservation?
     private weak var page: WKWebView?
+    private let about = AboutPanel()
 
     init(url: URL) {
         self.url = url
@@ -22,7 +23,7 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
 
     @objc
     func showAbout() {
-        AboutPanel.show()
+        about.show()
     }
 
     @objc
@@ -38,6 +39,11 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
     @objc
     func addMagnet() {
         click("#paste-magnet-go")
+    }
+
+    @objc
+    func reportProblem() {
+        click("#open-report")
     }
 
     /// `evaluateJavaScript` counts as a user gesture, so this also opens the

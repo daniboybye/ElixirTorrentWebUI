@@ -19,8 +19,8 @@ msgstr "Ongeza torrent"
 msgid "Apply"
 msgstr "Omba"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:91
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:103
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:94
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:106
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr "Kujaribu kuunganisha tena"
@@ -48,12 +48,12 @@ msgstr "Lugha"
 msgid "Settings"
 msgstr "Mipangilio"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:98
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:101
 #, elixir-autogen, elixir-format
 msgid "Something went wrong!"
 msgstr "Hitilafu fulani imetokea!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:86
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:89
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
 msgstr "Hatuwezi kupata mtandao"
@@ -99,7 +99,7 @@ msgstr "Inaunganisha"
 msgid "Could not open folder in Finder"
 msgstr "Haikuweza kufungua folda katika Finder"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:56
 #, elixir-autogen, elixir-format
 msgid "Creator:"
 msgstr "Muumbaji:"
@@ -131,7 +131,7 @@ msgstr "Inapakua"
 msgid "Drop files here!"
 msgstr "Dondosha faili hapa!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:50
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
 msgstr "Toleo %{version}"

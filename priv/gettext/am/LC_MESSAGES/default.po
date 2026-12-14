@@ -19,8 +19,8 @@ msgstr "ጅረት ጨምር"
 msgid "Apply"
 msgstr "ያመልክቱ"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:91
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:103
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:94
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:106
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr "እንደገና ለመገናኘት በመሞከር ላይ"
@@ -48,12 +48,12 @@ msgstr "ቋንቋ"
 msgid "Settings"
 msgstr "ቅንብሮች"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:98
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:101
 #, elixir-autogen, elixir-format
 msgid "Something went wrong!"
 msgstr "የሆነ ችግር ተፈጥሯል!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:86
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:89
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
 msgstr "ኢንተርኔት ማግኘት አልቻልንም።"
@@ -99,7 +99,7 @@ msgstr "በማገናኘት ላይ"
 msgid "Could not open folder in Finder"
 msgstr "በ Finder ውስጥ አቃፊ መክፈት አልተቻለም"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:56
 #, elixir-autogen, elixir-format
 msgid "Creator:"
 msgstr "ፈጣሪ፡"
@@ -131,7 +131,7 @@ msgstr "በማውረድ ላይ"
 msgid "Drop files here!"
 msgstr "ፋይሎችን እዚህ ጣል ያድርጉ!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:50
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
 msgstr "ስሪት %{version}"

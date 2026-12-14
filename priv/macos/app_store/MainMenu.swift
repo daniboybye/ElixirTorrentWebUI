@@ -33,6 +33,13 @@ enum MainMenu {
             item.submenu = menu
             main.addItem(item)
         }
+        let help = NSMenu(title: "Help")
+        add("Report a Problem…", #selector(WebWindow.reportProblem), "", to: help, target: target)
+        let helpItem = NSMenuItem()
+        helpItem.submenu = help
+        main.addItem(helpItem)
+        NSApp.helpMenu = help
+
         NSApp.mainMenu = main
     }
 
@@ -43,6 +50,9 @@ enum MainMenu {
         to menu: NSMenu,
         target: AnyObject? = nil
     ) {
-        menu.addItem(withTitle: title, action: action, keyEquivalent: key).target = target
+        let item = menu.addItem(withTitle: title, action: action, keyEquivalent: key)
+        item.target = target
+        // macOS adds a symbol to some items on its own, such as a gear to Settings.
+        item.preferredImageVisibility = .hidden
     }
 }

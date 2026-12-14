@@ -19,8 +19,8 @@ msgstr "டோரண்டைச் சேர்க்கவும்"
 msgid "Apply"
 msgstr "விண்ணப்பிக்கவும்"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:91
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:103
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:94
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:106
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr "மீண்டும் இணைக்க முயற்சிக்கிறது"
@@ -48,12 +48,12 @@ msgstr "மொழி"
 msgid "Settings"
 msgstr "அமைப்புகள்"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:98
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:101
 #, elixir-autogen, elixir-format
 msgid "Something went wrong!"
 msgstr "ஏதோ தவறாகிவிட்டது!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:86
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:89
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
 msgstr "இணையத்தைக் கண்டுபிடிக்க முடியவில்லை"
@@ -99,7 +99,7 @@ msgstr "இணைக்கிறது"
 msgid "Could not open folder in Finder"
 msgstr "Finder இல் கோப்புறையைத் திறக்க முடியவில்லை"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:56
 #, elixir-autogen, elixir-format
 msgid "Creator:"
 msgstr "உருவாக்கியவர்:"
@@ -131,7 +131,7 @@ msgstr "பதிவிறக்குகிறது"
 msgid "Drop files here!"
 msgstr "கோப்புகளை இங்கே விடுங்கள்!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:50
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
 msgstr "பதிப்பு %{version}"

@@ -22,8 +22,8 @@ msgstr "Shto torrent"
 msgid "Apply"
 msgstr "Aplikoni"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:91
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:103
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:94
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:106
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr "Përpjekja për t'u rilidhur"
@@ -51,12 +51,12 @@ msgstr "Gjuha"
 msgid "Settings"
 msgstr "Cilësimet"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:98
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:101
 #, elixir-autogen, elixir-format
 msgid "Something went wrong!"
 msgstr "Diçka shkoi keq!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:86
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:89
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
 msgstr "Ne nuk mund të gjejmë internetin"
@@ -102,7 +102,7 @@ msgstr "Duke u lidhur"
 msgid "Could not open folder in Finder"
 msgstr "Dosja nuk mund të hapej në Finder"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:56
 #, elixir-autogen, elixir-format
 msgid "Creator:"
 msgstr "Krijuesi:"
@@ -134,7 +134,7 @@ msgstr "Po shkarkohet"
 msgid "Drop files here!"
 msgstr "Hidhini skedarët këtu!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:50
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
 msgstr "Versioni %{version}"

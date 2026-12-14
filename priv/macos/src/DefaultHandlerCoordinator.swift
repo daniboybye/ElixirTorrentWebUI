@@ -20,13 +20,7 @@ enum DefaultHandlerCoordinator: Sendable {
         }
     }
 
-    // Only the DMG app exports a type of its own; a second bundle must not
-    // claim the same identifier.
-    #if APP_STORE
-    static let torrentType = "org.bittorrent.torrent"
-    #else
     static let torrentType = "com.elixirtorrent.webui.torrent"
-    #endif
     static let legacyTorrentType = "org.bittorrent.torrent"
     static let magnetScheme = "magnet"
 
@@ -36,10 +30,17 @@ enum DefaultHandlerCoordinator: Sendable {
 
     static func currentStatus() -> Status {
         let target = bundleIdentifier
+        #if APP_STORE
+        return Status(
+            torrent: DefaultApps.opensTorrentFiles(target),
+            magnet: DefaultApps.opensMagnetLinks(target)
+        )
+        #else
         return Status(
             torrent: isDefaultForTorrentFiles(target),
             magnet: matches(handlerForURLScheme(magnetScheme), target)
         )
+        #endif
     }
 
     /// `.torrent` files on disk carry the shared `org.bittorrent.torrent` UTI,
@@ -59,6 +60,10 @@ enum DefaultHandlerCoordinator: Sendable {
 
     @discardableResult
     static func registerAsDefault() -> Bool {
+        #if APP_STORE
+        // The app asks, so the helper can return while macOS waits for the user.
+        return Sandbox.requestDefaultsFromApp()
+        #else
         let target = bundleIdentifier as CFString
         var success = true
 
@@ -118,6 +123,7 @@ enum DefaultHandlerCoordinator: Sendable {
         }
 
         return success
+        #endif
     }
 
     /// Blocks the calling process — this is meant to be run from a CLI

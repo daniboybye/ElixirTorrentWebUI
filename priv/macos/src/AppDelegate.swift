@@ -25,7 +25,7 @@ final class AppDelegate: NSObject {
     let sleepPreventer = SleepPreventer()
     private var openedFromURL = false
     #if APP_STORE
-    private let folderRequests = FolderRequestWatcher()
+    private let appRequests = AppRequestWatcher()
     private lazy var webWindow = WebWindow(url: appURL)
     #endif
     private lazy var server = ServerLifecycle(
@@ -48,7 +48,7 @@ final class AppDelegate: NSObject {
     private func bootstrap() async {
         #if APP_STORE
         Sandbox.restoreFolderAccess()
-        folderRequests.start()
+        appRequests.start()
         #endif
 
         _ = await ensureServerReady()
@@ -221,7 +221,7 @@ extension AppDelegate: NSApplicationDelegate {
         dockRefreshTask?.cancel()
         sleepPreventer.releaseForShutdown()
         #if APP_STORE
-        folderRequests.cancel()
+        appRequests.cancel()
         #endif
 
         Task {

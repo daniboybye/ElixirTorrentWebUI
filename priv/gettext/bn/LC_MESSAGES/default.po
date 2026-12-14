@@ -19,8 +19,8 @@ msgstr "টরেন্ট যোগ করুন"
 msgid "Apply"
 msgstr "আবেদন করুন"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:91
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:103
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:94
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:106
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr "পুনরায় সংযোগ করার চেষ্টা করা হচ্ছে"
@@ -48,12 +48,12 @@ msgstr "ভাষা"
 msgid "Settings"
 msgstr "সেটিংস"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:98
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:101
 #, elixir-autogen, elixir-format
 msgid "Something went wrong!"
 msgstr "কিছু ভুল হয়েছে!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:86
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:89
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
 msgstr "আমরা ইন্টারনেট খুঁজে পাচ্ছি না"
@@ -99,7 +99,7 @@ msgstr "সংযোগ করা হচ্ছে"
 msgid "Could not open folder in Finder"
 msgstr "Finder এ ফোল্ডার খোলা যায়নি"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:56
 #, elixir-autogen, elixir-format
 msgid "Creator:"
 msgstr "সৃষ্টিকর্তা:"
@@ -131,7 +131,7 @@ msgstr "ডাউনলোড হচ্ছে"
 msgid "Drop files here!"
 msgstr "এখানে ফাইল ড্রপ!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:50
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
 msgstr "সংস্করণ %{version}"

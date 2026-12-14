@@ -19,8 +19,8 @@ msgstr "Bættu við torrent"
 msgid "Apply"
 msgstr "Sækja um"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:91
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:103
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:94
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:106
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr "Reynir að tengjast aftur"
@@ -48,12 +48,12 @@ msgstr "Tungumál"
 msgid "Settings"
 msgstr "Stillingar"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:98
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:101
 #, elixir-autogen, elixir-format
 msgid "Something went wrong!"
 msgstr "Eitthvað fór úrskeiðis!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:86
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:89
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
 msgstr "Við finnum ekki internetið"
@@ -99,7 +99,7 @@ msgstr "Tengist"
 msgid "Could not open folder in Finder"
 msgstr "Gat ekki opnað möppu í Finder"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:56
 #, elixir-autogen, elixir-format
 msgid "Creator:"
 msgstr "Höfundur:"
@@ -131,7 +131,7 @@ msgstr "Niðurhal"
 msgid "Drop files here!"
 msgstr "Slepptu skrám hér!"
 
-#: lib/elixir_torrent_web_ui_web/components/layouts.ex:50
+#: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
 msgstr "Útgáfa %{version}"
