@@ -13,6 +13,9 @@ defmodule Mix.Tasks.Licenses.ThirdParty do
 
   @elixir_apps ~w(eex elixir iex logger)
   @apache "priv/licenses/Apache-2.0.txt"
+  # C and C++ code compiled into the runtime itself, and the Unicode data behind
+  # stdlib. See its README.
+  @runtime "priv/licenses/otp"
 
   # Built into the page's scripts and styles rather than shipped as applications.
   @assets [
@@ -78,6 +81,7 @@ defmodule Mix.Tasks.Licenses.ThirdParty do
         "Applications: ",
         names(platform, &(&1 not in @elixir_apps))
       ]),
+      Enum.map(runtime_components(), &vendored/1),
       section("Elixir #{System.version()} (Apache-2.0)", [
         "Copyright 2012 Plataformatec, 2021 The Elixir Team.\n",
         "Applications: ",
@@ -93,6 +97,47 @@ defmodule Mix.Tasks.Licenses.ThirdParty do
       section("MIT License", [@mit]),
       section("Apache License 2.0", [File.read!(@apache)])
     ]
+  end
+
+  defp runtime_components do
+    @runtime
+    |> File.ls!()
+    |> Enum.map(&Path.join(@runtime, &1))
+    |> Enum.filter(&File.dir?/1)
+    |> Enum.sort()
+  end
+
+  # OTP describes what it vendors in `vendor.info`: JSON under `//` comments.
+  defp vendored(directory) do
+    entries =
+      directory
+      |> Path.join("vendor.info")
+      |> File.read!()
+      |> String.replace(~r/^\/\/.*$/m, "")
+      |> Jason.decode!()
+
+    about =
+      for entry <- entries do
+        copyright = entry["copyrightText"]
+
+        [
+          "#{entry["name"]} #{entry["versionInfo"]} (#{entry["licenseDeclared"]})\n",
+          entry["homepage"],
+          "\n",
+          if(copyright == "NOASSERTION", do: "", else: [copyright, "\n"])
+        ]
+      end
+
+    texts =
+      for file <-
+            directory
+            |> File.ls!()
+            |> Enum.sort(),
+          file != "vendor.info",
+          do: ["\n", File.read!(Path.join(directory, file))]
+
+    name = hd(entries)["name"]
+    section("#{name}, inside Erlang/OTP", [about, texts])
   end
 
   # "phoenix_live_view-1.2.16" -> {"phoenix_live_view", "1.2.16"}
