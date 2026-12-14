@@ -3,7 +3,8 @@ import WebKit
 
 /// Shows the web UI inside the app instead of handing it to a browser.
 @MainActor
-final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMessageHandlerWithReply {
+final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMessageHandlerWithReply,
+    NSWindowDelegate {
     private let url: URL
     private var window: NSWindow?
     private var backgroundObservation: NSKeyValueObservation?
@@ -59,13 +60,13 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
         let clipboard = """
         navigator.clipboard.readText = () => window.webkit.messageHandlers.clipboard.postMessage(null)
         """
-        // What makes the page feel like an app: more room below the transparent
+        // What makes the page feel like an app: its top spacing suits the tall
         // title bar, and only fields and `data-selectable` values can be
         // selected. The browser version gets none of this.
         let appStyle = """
         const style = document.createElement("style")
         style.textContent = `
-            main { padding-top: 2.5rem !important }
+            main { padding-top: 1rem !important }
             html, body { overscroll-behavior: none }
             body { -webkit-user-select: none; user-select: none }
             input, textarea, [contenteditable], [data-selectable], [data-selectable] * {
@@ -128,6 +129,13 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
         // read as part of the content.
         created.titlebarAppearsTransparent = true
         created.titlebarSeparatorStyle = .none
+        // An empty toolbar is what makes macOS draw the taller title bar, with
+        // the window buttons further in from the corner.
+        let toolbar = NSToolbar()
+        toolbar.allowsDisplayModeCustomization = false
+        created.toolbar = toolbar
+        created.toolbarStyle = .unified
+        created.delegate = self
         created.centerTitle()
         created.contentView = webView
         let background = \WKWebView.underPageBackgroundColor
@@ -138,6 +146,14 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
         created.center()
         created.setFrameAutosaveName("main")
         return created
+    }
+
+    // In full screen the empty toolbar would stay as a blank strip.
+    func window(
+        _: NSWindow,
+        willUseFullScreenPresentationOptions proposed: NSApplication.PresentationOptions
+    ) -> NSApplication.PresentationOptions {
+        proposed.union(.autoHideToolbar)
     }
 
     // File inputs (.torrent upload) do nothing in WKWebView without this.
