@@ -229,10 +229,13 @@ def write_web_assets() -> None:
 
     favicon_sizes = [16, 32, 48]
     favicon_images = [render_icon(dim) for dim in favicon_sizes]
-    favicon_images[0].save(
+    # Pillow only writes sizes up to the saved image's own, so save the largest
+    # and hand it the hand-rendered smaller sizes.
+    favicon_images[-1].save(
         STATIC / "favicon.ico",
         format="ICO",
         sizes=[(dim, dim) for dim in favicon_sizes],
+        append_images=favicon_images[:-1],
     )
 
 
