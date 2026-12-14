@@ -9,13 +9,13 @@ msgstr ""
 msgid "Actions"
 msgstr "कार्रवाई"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:24
+#: lib/elixir_torrent_web_ui/native_strings.ex:28
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:652
 #, elixir-autogen, elixir-format
 msgid "Add torrent"
 msgstr "टोरेंट जोड़ें"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1493
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1498
 #, elixir-autogen, elixir-format
 msgid "Apply"
 msgstr "आवेदन करना"
@@ -26,27 +26,27 @@ msgstr "आवेदन करना"
 msgid "Attempting to reconnect"
 msgstr "फिर से कनेक्ट करने का प्रयास"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:37
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1341
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1358
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1486
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1522
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1539
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1698
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1902
+#: lib/elixir_torrent_web_ui/native_strings.ex:41
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1345
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1362
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1491
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1527
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1544
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1704
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1910
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "रद्द करना"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1401
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1405
 #, elixir-autogen, elixir-format
 msgid "Language"
 msgstr "भाषा"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:20
+#: lib/elixir_torrent_web_ui/native_strings.ex:24
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:658
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:664
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1351
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1355
 #, elixir-autogen, elixir-format
 msgid "Settings"
 msgstr "सेटिंग्स"
@@ -66,7 +66,7 @@ msgstr "हमें इंटरनेट नहीं मिल रहा ह�
 msgid "close"
 msgstr "बंद करना"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1755
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1761
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to remove the selected torrent?"
 msgstr "क्या आप वाकई चयनित टोरेंट को हटाना चाहते हैं?"
@@ -76,24 +76,24 @@ msgstr "क्या आप वाकई चयनित टोरेंट क�
 msgid "Cannot play this file"
 msgstr "यह फ़ाइल नहीं चल सकती"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:33
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1296
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1748
+#: lib/elixir_torrent_web_ui/native_strings.ex:37
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1300
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1754
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr "बंद करना"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1736
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1742
 #, elixir-autogen, elixir-format
 msgid "Close dialog"
 msgstr "संवाद बंद करें"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1280
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1284
 #, elixir-autogen, elixir-format
 msgid "Close player"
 msgstr "प्लेयर बंद करें"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1978
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1986
 #, elixir-autogen, elixir-format
 msgid "Connecting"
 msgstr "कनेक्ट"
@@ -108,23 +108,23 @@ msgstr "Finder में फ़ोल्डर नहीं खुल सका"
 msgid "Creator:"
 msgstr "निर्माता:"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1133
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1137
 #, elixir-autogen, elixir-format
 msgid "Date Added"
 msgstr "तिथि जोड़ी"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1156
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1160
 #, elixir-autogen, elixir-format
 msgid "Download"
 msgstr "डाउनलोड करना"
 
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:954
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1188
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1192
 #, elixir-autogen, elixir-format
 msgid "Downloaded"
 msgstr "डाउनलोड"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1980
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1988
 #, elixir-autogen, elixir-format
 msgid "Downloading"
 msgstr "डाउनलोड"
@@ -135,7 +135,7 @@ msgstr "डाउनलोड"
 msgid "Drop files here!"
 msgstr "फ़ाइल यहां छोड़ें!"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:38
+#: lib/elixir_torrent_web_ui/native_strings.ex:42
 #: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
@@ -147,18 +147,18 @@ msgstr "संस्करण %{version}"
 msgid "Failed to add torrent: %{reason}"
 msgstr "टोरेंट जोड़ने में विफल: %{reason}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1065
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1077
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1069
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1081
 #, elixir-autogen, elixir-format
 msgid "Hide Torrent Files"
 msgstr "टोरेंट फ़ाइलें छिपाएँ"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1979
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1987
 #, elixir-autogen, elixir-format
 msgid "Idle"
 msgstr "निठल्ला"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1154
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1158
 #, elixir-autogen, elixir-format
 msgid "Name"
 msgstr "नाम"
@@ -176,45 +176,45 @@ msgstr "केवल .torrent फ़ाइलों की अनुमति �
 msgid "Only `.torrent` files accepted"
 msgstr "केवल `.torrent` फ़ाइलें स्वीकार की गईं"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1256
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1260
 #, elixir-autogen, elixir-format
 msgid "Play %{name}"
 msgstr "%{name} चलायें"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1050
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1057
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1767
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1054
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1061
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1775
 #, elixir-autogen, elixir-format
 msgid "Remove Torrent"
 msgstr "टोरेंट हटाएँ"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1776
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1784
 #, elixir-autogen, elixir-format
 msgid "Remove Torrent + Data"
 msgstr "टोरेंट + डेटा हटाएँ"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1741
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1747
 #, elixir-autogen, elixir-format
 msgid "Remove Torrent?"
 msgstr "टोरेंट हटाएँ?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1797
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1805
 #, elixir-autogen, elixir-format
 msgid "Removed torrent and data: %{name}"
 msgstr "टोरेंट और डेटा हटाया गया: %{name}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1799
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1807
 #, elixir-autogen, elixir-format
 msgid "Removed torrent: %{name}"
 msgstr "हटाया गया टोरेंट: %{name}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1977
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1985
 #, elixir-autogen, elixir-format
 msgid "Seeding"
 msgstr "बोने"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1038
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1045
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1042
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1049
 #, elixir-autogen, elixir-format
 msgid "Show Folder"
 msgstr "फ़ोल्डर दिखाएँ"
@@ -224,13 +224,13 @@ msgstr "फ़ोल्डर दिखाएँ"
 msgid "Show Folder is only available on macOS"
 msgstr "शो फोल्डर केवल macOS पर उपलब्ध है"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1065
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1077
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1069
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1081
 #, elixir-autogen, elixir-format
 msgid "Show Torrent Files"
 msgstr "टोरेंट फ़ाइलें दिखाएँ"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1155
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1159
 #, elixir-autogen, elixir-format
 msgid "Size"
 msgstr "आकार"
@@ -240,8 +240,8 @@ msgstr "आकार"
 msgid "This file type is not supported"
 msgstr "यह फ़ाइल प्रकार समर्थित नहीं है"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:2072
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:2078
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:2080
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:2086
 #, elixir-autogen, elixir-format
 msgid "Toggle theme"
 msgstr "थीम टॉगल करें"
@@ -252,12 +252,12 @@ msgstr "थीम टॉगल करें"
 msgid "Torrent added: %{name}"
 msgstr "टोरेंट ने जोड़ा: %{name}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1139
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1143
 #, elixir-autogen, elixir-format
 msgid "Total Files"
 msgstr "कुल फ़ाइलें"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1145
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1149
 #, elixir-autogen, elixir-format
 msgid "Total Size"
 msgstr "कुल आकार"
@@ -282,7 +282,7 @@ msgstr "कुल डाउनलोड किए गए बाइट"
 msgid "All-time bytes uploaded"
 msgstr "कुल अपलोड किए गए बाइट"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1436
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1441
 #, elixir-autogen, elixir-format
 msgid "Change"
 msgstr "बदलें"
@@ -307,7 +307,7 @@ msgstr "वर्तमान डाउनलोड गति"
 msgid "Current upload speed"
 msgstr "वर्तमान अपलोड गति"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1420
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1424
 #, elixir-autogen, elixir-format
 msgid "Default download folder"
 msgstr "डिफ़ॉल्ट डाउनलोड फ़ोल्डर"
@@ -437,22 +437,22 @@ msgstr "Trackers ने कोई peer नहीं दिया — बाद �
 msgid "click to add"
 msgstr "जोड़ने के लिए क्लिक करें"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1443
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1448
 #, elixir-autogen, elixir-format
 msgid "Lifetime transfer statistics"
 msgstr "कुल ट्रांसफ़र आँकड़े"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1455
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1460
 #, elixir-autogen, elixir-format
 msgid "Reset Statistics"
 msgstr "आँकड़े रीसेट करें"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1446
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1451
 #, elixir-autogen, elixir-format
 msgid "Reset downloaded and uploaded totals for this device."
 msgstr "इस डिवाइस के डाउनलोड और अपलोड योग रीसेट करें।"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1452
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1457
 #, elixir-autogen, elixir-format
 msgid "Reset lifetime transfer statistics?"
 msgstr "कुल ट्रांसफ़र आँकड़े रीसेट करें?"
@@ -467,7 +467,7 @@ msgstr "ट्रांसफ़र आँकड़े रीसेट हो �
 msgid "Could not open this image"
 msgstr "यह छवि नहीं खोली जा सकी"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1257
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1261
 #, elixir-autogen, elixir-format
 msgid "Open image %{name}"
 msgstr "छवि %{name} खोलें"
@@ -482,19 +482,19 @@ msgstr "डिफ़ॉल्ट सेट करना पूरा करन�
 msgid "Could not set as default program"
 msgstr "डिफ़ॉल्ट प्रोग्राम के रूप में सेट नहीं किया जा सका"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1379
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1880
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1383
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1888
 #, elixir-autogen, elixir-format
 msgid "Make %{app} your default torrent app"
 msgstr "%{app} को अपना डिफ़ॉल्ट टोरेंट ऐप बनाएं"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1394
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1895
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1398
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1903
 #, elixir-autogen, elixir-format
 msgid "Set as default"
 msgstr "डिफ़ॉल्ट के रूप में सेट करें"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1843
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1851
 #, elixir-autogen, elixir-format
 msgid "Set as the default program for .torrent files and magnet links so double-clicking or clicking a link opens them here."
 msgstr ".torrent फ़ाइलों और magnet लिंक के लिए डिफ़ॉल्ट प्रोग्राम के रूप में सेट करें ताकि डबल-क्लिक करने या लिंक पर क्लिक करने पर वे यहां खुलें।"
@@ -509,37 +509,37 @@ msgstr "डिफ़ॉल्ट प्रोग्राम सेट करन
 msgid "Setting the default program is only available on macOS and Windows."
 msgstr "डिफ़ॉल्ट प्रोग्राम सेट करना केवल macOS और Windows पर उपलब्ध है।"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:35
+#: lib/elixir_torrent_web_ui/native_strings.ex:39
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:670
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:676
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1026
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1033
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1532
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1030
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1037
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1537
 #, elixir-autogen, elixir-format
 msgid "Report a problem"
 msgstr "समस्या की रिपोर्ट करें"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1989
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1997
 #, elixir-autogen, elixir-format
 msgid "App crashed or froze"
 msgstr "ऐप क्रैश हो गया या फ़्रीज़ हो गया"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1591
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1596
 #, elixir-autogen, elixir-format
 msgid "Attach a .torrent file or paste a magnet link so we can reproduce the problem."
 msgstr "एक .torrent फ़ाइल अटैच करें या मैग्नेट लिंक पेस्ट करें ताकि हम समस्या को दोबारा उत्पन्न कर सकें।"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1588
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1593
 #, elixir-autogen, elixir-format
 msgid "Attach a torrent (optional)"
 msgstr "टोरेंट अटैच करें (वैकल्पिक)"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1647
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1653
 #, elixir-autogen, elixir-format
 msgid "Choose .torrent…"
 msgstr ".torrent चुनें…"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1556
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1561
 #, elixir-autogen, elixir-format
 msgid "Choose a category…"
 msgstr "एक श्रेणी चुनें…"
@@ -549,92 +549,92 @@ msgstr "एक श्रेणी चुनें…"
 msgid "Could not read that .torrent file"
 msgstr "वह .torrent फ़ाइल पढ़ी नहीं जा सकी"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1573
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1578
 #, elixir-autogen, elixir-format
 msgid "Describe what happened"
 msgstr "बताएं क्या हुआ"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1601
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1607
 #, elixir-autogen, elixir-format
 msgid "From this torrent"
 msgstr "इस टोरेंट से"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1987
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1995
 #, elixir-autogen, elixir-format
 msgid "Metadata never arrives"
 msgstr "मेटाडेटा कभी नहीं आता"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1986
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1994
 #, elixir-autogen, elixir-format
 msgid "No peers are found"
 msgstr "कोई पीयर नहीं मिला"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1680
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1686
 #, elixir-autogen, elixir-format
 msgid "Nothing is sent from this app. Clicking Open GitHub opens the URL in your browser so you can review and submit."
 msgstr "इस ऐप से कुछ भी नहीं भेजा जाता। \"Open GitHub\" पर क्लिक करने से URL आपके ब्राउज़र में खुलता है ताकि आप समीक्षा करके सबमिट कर सकें।"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1709
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1715
 #, elixir-autogen, elixir-format
 msgid "Open GitHub issue"
 msgstr "GitHub issue खोलें"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1988
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1996
 #, elixir-autogen, elixir-format
 msgid "Play or preview does not work"
 msgstr "प्ले या पूर्वावलोकन काम नहीं करता"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1673
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1679
 #, elixir-autogen, elixir-format
 msgid "Preview what will be sent"
 msgstr "जो भेजा जाएगा उसका पूर्वावलोकन"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1637
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1643
 #, elixir-autogen, elixir-format
 msgid "Remove"
 msgstr "हटाएं"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1991
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1999
 #, elixir-autogen, elixir-format
 msgid "Something else"
 msgstr "कुछ और"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1984
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1992
 #, elixir-autogen, elixir-format
 msgid "Torrent is not downloading"
 msgstr "टोरेंट डाउनलोड नहीं हो रहा"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1985
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1993
 #, elixir-autogen, elixir-format
 msgid "Torrent is stuck or looping"
 msgstr "टोरेंट अटक गया है या लूप में है"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1990
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1998
 #, elixir-autogen, elixir-format
 msgid "UI glitch or wrong translation"
 msgstr "UI गड़बड़ी या गलत अनुवाद"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1614
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1620
 #, elixir-autogen, elixir-format
 msgid "Upload .torrent"
 msgstr ".torrent अपलोड करें"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1580
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1585
 #, elixir-autogen, elixir-format
 msgid "What did you do, what did you expect, and what happened instead?"
 msgstr "आपने क्या किया, आपने क्या उम्मीद की थी, और इसके बजाय क्या हुआ?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1548
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1553
 #, elixir-autogen, elixir-format
 msgid "What kind of problem?"
 msgstr "किस तरह की समस्या?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1689
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1695
 #, elixir-autogen, elixir-format
 msgid "You'll review the issue in GitHub before it's created."
 msgstr "बनाए जाने से पहले आप GitHub पर issue की समीक्षा करेंगे।"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1657
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1663
 #, elixir-autogen, elixir-format
 msgid "or paste a magnet link"
 msgstr "या मैग्नेट लिंक पेस्ट करें"
@@ -644,17 +644,17 @@ msgstr "या मैग्नेट लिंक पेस्ट करें"
 msgid "Could not delete log files"
 msgstr "लॉग फ़ाइलें नहीं हटाई जा सकीं"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1464
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1469
 #, elixir-autogen, elixir-format
 msgid "Debug"
 msgstr "डीबग"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1472
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1477
 #, elixir-autogen, elixir-format
 msgid "Delete all log files?"
 msgstr "सभी लॉग फ़ाइलें हटाएँ?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1475
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1480
 #, elixir-autogen, elixir-format
 msgid "Delete log files"
 msgstr "लॉग फ़ाइलें हटाएँ"
@@ -664,117 +664,117 @@ msgstr "लॉग फ़ाइलें हटाएँ"
 msgid "Log files deleted"
 msgstr "लॉग फ़ाइलें हटा दी गईं"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1466
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1471
 #, elixir-autogen, elixir-format
 msgid "Remove the log files written while ElixirTorrent runs."
 msgstr "ElixirTorrent चलने के दौरान लिखी गई लॉग फ़ाइलें हटाएँ।"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1847
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1855
 #, elixir-autogen, elixir-format
 msgid "Set as the default program for .torrent files so double-clicking one opens it here."
 msgstr ".torrent फ़ाइलों के लिए डिफ़ॉल्ट प्रोग्राम के रूप में सेट करें, ताकि डबल-क्लिक करने पर वे यहाँ खुलें।"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1860
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1868
 #, elixir-autogen, elixir-format
 msgid "macOS does not let App Store apps change which app opens magnet links."
 msgstr "macOS App Store ऐप्स को यह बदलने नहीं देता कि magnet लिंक किस ऐप में खुलें।"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:43
+#: lib/elixir_torrent_web_ui/native_strings.ex:47
 #, elixir-autogen, elixir-format
 msgid "A neutral BitTorrent client. It does not index, host or recommend content: share only what you have the right to."
 msgstr "एक तटस्थ BitTorrent क्लाइंट। यह सामग्री को न तो अनुक्रमित करता है, न होस्ट करता है और न सुझाता है: केवल वही साझा करें जिसका आपको अधिकार है।"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:19
+#: lib/elixir_torrent_web_ui/native_strings.ex:23
 #, elixir-autogen, elixir-format
 msgid "About %{app}"
 msgstr "%{app} के बारे में"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:25
+#: lib/elixir_torrent_web_ui/native_strings.ex:29
 #, elixir-autogen, elixir-format
 msgid "Add Magnet from Clipboard"
 msgstr "क्लिपबोर्ड से magnet जोड़ें"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:41
+#: lib/elixir_torrent_web_ui/native_strings.ex:45
 #, elixir-autogen, elixir-format
 msgid "Built with Elixir/OTP, Phoenix LiveView and Swift."
 msgstr "Elixir/OTP, Phoenix LiveView और Swift से बना।"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:28
+#: lib/elixir_torrent_web_ui/native_strings.ex:32
 #, elixir-autogen, elixir-format
 msgid "Copy"
 msgstr "कॉपी करें"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:27
+#: lib/elixir_torrent_web_ui/native_strings.ex:31
 #, elixir-autogen, elixir-format
 msgid "Cut"
 msgstr "काटें"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:26
+#: lib/elixir_torrent_web_ui/native_strings.ex:30
 #, elixir-autogen, elixir-format
 msgid "Edit"
 msgstr "संपादन"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:40
+#: lib/elixir_torrent_web_ui/native_strings.ex:44
 #, elixir-autogen, elixir-format
 msgid "Engine:"
 msgstr "इंजन:"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:23
+#: lib/elixir_torrent_web_ui/native_strings.ex:27
 #, elixir-autogen, elixir-format
 msgid "File"
 msgstr "फ़ाइल"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:34
+#: lib/elixir_torrent_web_ui/native_strings.ex:38
 #, elixir-autogen, elixir-format
 msgid "Help"
 msgstr "मदद"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:21
+#: lib/elixir_torrent_web_ui/native_strings.ex:25
 #, elixir-autogen, elixir-format
 msgid "Hide %{app}"
 msgstr "%{app} छिपाएँ"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:32
+#: lib/elixir_torrent_web_ui/native_strings.ex:36
 #, elixir-autogen, elixir-format
 msgid "Minimize"
 msgstr "छोटा करें"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:47
+#: lib/elixir_torrent_web_ui/native_strings.ex:51
 #, elixir-autogen, elixir-format
 msgid "No analytics, no telemetry. Your data stays on this Mac; trackers and peers see your IP address."
 msgstr "कोई एनालिटिक्स नहीं, कोई टेलीमेट्री नहीं। आपका डेटा इसी Mac पर रहता है; ट्रैकर और पीयर आपका IP पता देखते हैं।"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:36
+#: lib/elixir_torrent_web_ui/native_strings.ex:40
 #, elixir-autogen, elixir-format
 msgid "OK"
 msgstr "ठीक है"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:39
+#: lib/elixir_torrent_web_ui/native_strings.ex:43
 #, elixir-autogen, elixir-format
 msgid "Open source, MIT License."
 msgstr "ओपन सोर्स, MIT लाइसेंस।"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:29
+#: lib/elixir_torrent_web_ui/native_strings.ex:33
 #, elixir-autogen, elixir-format
 msgid "Paste"
 msgstr "पेस्ट करें"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:22
+#: lib/elixir_torrent_web_ui/native_strings.ex:26
 #, elixir-autogen, elixir-format
 msgid "Quit %{app}"
 msgstr "%{app} बंद करें"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:30
+#: lib/elixir_torrent_web_ui/native_strings.ex:34
 #, elixir-autogen, elixir-format
 msgid "Select All"
 msgstr "सभी चुनें"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:50
+#: lib/elixir_torrent_web_ui/native_strings.ex:54
 #, elixir-autogen, elixir-format
 msgid "Third-Party Licenses"
 msgstr "तृतीय-पक्ष लाइसेंस"
 
-#: lib/elixir_torrent_web_ui/native_strings.ex:31
+#: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"
 msgstr "विंडो"
