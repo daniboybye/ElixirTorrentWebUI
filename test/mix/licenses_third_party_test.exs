@@ -25,6 +25,30 @@ defmodule Mix.Tasks.Licenses.ThirdPartyTest do
     refute text =~ "elixir_torrent_web_ui 9.9.9"
   end
 
+  test "includes the notices of the code inside the Erlang runtime", %{tmp_dir: tmp} do
+    lib = Path.join(tmp, "lib")
+    File.mkdir_p!(lib)
+
+    text =
+      lib
+      |> ThirdParty.render(nil)
+      |> IO.iodata_to_binary()
+
+    for name <- ["asmjit", "pcre2", "ryu", "Unicode Character Database", "zlib", "zstd"] do
+      assert text =~ "#{name}, inside Erlang/OTP"
+    end
+
+    assert text =~ "Jean-loup Gailly and Mark Adler"
+    assert text =~ "This software is provided 'as-is'"
+    assert text =~ "Boost Software License"
+  end
+
+  test "the runtime notices are of the Erlang/OTP the project builds with" do
+    [_, version] = Regex.run(~r/^erlang (\S+)$/m, File.read!(".tool-versions"))
+
+    assert String.trim(File.read!("priv/licenses/otp/OTP_VERSION")) == version
+  end
+
   test "stops on a bundled application it cannot license", %{tmp_dir: tmp} do
     lib = Path.join(tmp, "lib")
     File.mkdir_p!(Path.join(lib, "no_such_app-1.0.0"))
