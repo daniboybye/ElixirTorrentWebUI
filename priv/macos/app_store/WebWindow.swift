@@ -66,6 +66,7 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
         const style = document.createElement("style")
         style.textContent = `
             main { padding-top: 2.5rem !important }
+            html, body { overscroll-behavior: none }
             body { -webkit-user-select: none; user-select: none }
             input, textarea, [contenteditable], [data-selectable], [data-selectable] * {
                 -webkit-user-select: text; user-select: text
