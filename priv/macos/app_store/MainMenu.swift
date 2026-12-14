@@ -4,42 +4,43 @@ import AppKit
 @MainActor
 enum MainMenu {
     static func install(target: WebWindow, appName: String) {
-        let app = NSMenu()
-        add("About \(appName)", #selector(WebWindow.showAbout), "", to: app, target: target)
-        app.addItem(.separator())
-        add("Settings…", #selector(WebWindow.openSettings), ",", to: app, target: target)
-        app.addItem(.separator())
-        add("Hide \(appName)", #selector(NSApplication.hide(_:)), "h", to: app)
-        add("Quit \(appName)", #selector(NSApplication.terminate(_:)), "q", to: app)
+        let text = NativeText.get
 
-        let file = NSMenu(title: "File")
-        add("Add Torrent…", #selector(WebWindow.addTorrent), "o", to: file, target: target)
-        add("Add Magnet from Clipboard", #selector(WebWindow.addMagnet), "O", to: file, target: target)
+        let app = NSMenu()
+        add(text("about", "About \(appName)"), #selector(WebWindow.showAbout), "", to: app, target: target)
+        app.addItem(.separator())
+        add(text("settings", "Settings…"), #selector(WebWindow.openSettings), ",", to: app, target: target)
+        app.addItem(.separator())
+        add(text("hide", "Hide \(appName)"), #selector(NSApplication.hide(_:)), "h", to: app)
+        add(text("quit", "Quit \(appName)"), #selector(NSApplication.terminate(_:)), "q", to: app)
+
+        let file = NSMenu(title: text("file", "File"))
+        add(text("addTorrent", "Add Torrent…"), #selector(WebWindow.addTorrent), "o", to: file, target: target)
+        let magnet = text("addMagnet", "Add Magnet from Clipboard")
+        add(magnet, #selector(WebWindow.addMagnet), "O", to: file, target: target)
 
         // Without these the standard editing shortcuts do not reach the page.
-        let edit = NSMenu(title: "Edit")
-        add("Cut", #selector(NSText.cut(_:)), "x", to: edit)
-        add("Copy", #selector(NSText.copy(_:)), "c", to: edit)
-        add("Paste", #selector(NSText.paste(_:)), "v", to: edit)
-        add("Select All", #selector(NSText.selectAll(_:)), "a", to: edit)
+        let edit = NSMenu(title: text("edit", "Edit"))
+        add(text("cut", "Cut"), #selector(NSText.cut(_:)), "x", to: edit)
+        add(text("copy", "Copy"), #selector(NSText.copy(_:)), "c", to: edit)
+        add(text("paste", "Paste"), #selector(NSText.paste(_:)), "v", to: edit)
+        add(text("selectAll", "Select All"), #selector(NSText.selectAll(_:)), "a", to: edit)
 
-        let window = NSMenu(title: "Window")
-        add("Minimize", #selector(NSWindow.performMiniaturize(_:)), "m", to: window)
-        add("Close", #selector(NSWindow.performClose(_:)), "w", to: window)
+        let window = NSMenu(title: text("window", "Window"))
+        add(text("minimize", "Minimize"), #selector(NSWindow.performMiniaturize(_:)), "m", to: window)
+        add(text("close", "Close"), #selector(NSWindow.performClose(_:)), "w", to: window)
+
+        let help = NSMenu(title: text("help", "Help"))
+        let report = text("report", "Report a Problem…")
+        add(report, #selector(WebWindow.reportProblem), "", to: help, target: target)
 
         let main = NSMenu()
-        for menu in [app, file, edit, window] {
+        for menu in [app, file, edit, window, help] {
             let item = NSMenuItem()
             item.submenu = menu
             main.addItem(item)
         }
-        let help = NSMenu(title: "Help")
-        add("Report a Problem…", #selector(WebWindow.reportProblem), "", to: help, target: target)
-        let helpItem = NSMenuItem()
-        helpItem.submenu = help
-        main.addItem(helpItem)
         NSApp.helpMenu = help
-
         NSApp.mainMenu = main
     }
 

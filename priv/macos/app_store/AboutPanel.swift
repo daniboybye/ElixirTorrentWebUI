@@ -38,7 +38,7 @@ final class AboutPanel: NSObject {
 
         let name = label(value("CFBundleName"), font: .boldSystemFont(ofSize: 20))
         let version = label(
-            "Version \(value("CFBundleShortVersionString")) (\(value("CFBundleVersion")))",
+            NativeText.get("version", "Version \(value("CFBundleShortVersionString"))"),
             font: .systemFont(ofSize: NSFont.smallSystemFontSize)
         )
         let copyright = label(
@@ -47,7 +47,13 @@ final class AboutPanel: NSObject {
         )
         copyright.textColor = .secondaryLabelColor
 
-        let stack = NSStackView(views: [icon, name, version, credits(), copyright])
+        let licenses = NSButton(
+            title: NativeText.get("licenses", "Third-Party Licenses"),
+            target: self,
+            action: #selector(showLicenses)
+        )
+
+        let stack = NSStackView(views: [icon, name, version, credits(), licenses, copyright])
         stack.orientation = .vertical
         stack.alignment = .centerX
         stack.spacing = 12
@@ -69,6 +75,20 @@ final class AboutPanel: NSObject {
         return created
     }
 
+    /// Forgets the window, so that it is built again in the new language.
+    func reset() {
+        window?.close()
+        window = nil
+    }
+
+    /// The build writes this file from what it actually bundles.
+    @objc
+    private func showLicenses() {
+        if let file = Bundle.main.url(forResource: "THIRD-PARTY-LICENSES", withExtension: "txt") {
+            NSWorkspace.shared.open(file)
+        }
+    }
+
     private func value(_ key: String) -> String {
         Bundle.main.object(forInfoDictionaryKey: key) as? String ?? ""
     }
@@ -84,17 +104,25 @@ final class AboutPanel: NSObject {
         style.alignment = .center
         style.paragraphSpacing = 10
 
+        let lines = [
+            NativeText.get("openSource", "Open source, MIT License."),
+            Self.webSource,
+            "\(NativeText.get("engine", "Engine:")) \(Self.engineSource)",
+            NativeText.get("builtWith", "Built with Elixir/OTP, Phoenix LiveView and Swift."),
+            NativeText.get(
+                "neutral",
+                "A neutral BitTorrent client. It does not index, host or recommend content: "
+                    + "share only what you have the right to."
+            ),
+            NativeText.get(
+                "privacy",
+                "No analytics, no telemetry. Your data stays on this Mac; "
+                    + "trackers and peers see your IP address."
+            )
+        ]
+
         let text = NSMutableAttributedString(
-            string: """
-            Open source, MIT License.
-            \(Self.webSource)
-            Engine: \(Self.engineSource)
-            Built with Elixir/OTP, Phoenix LiveView and Swift.
-            A neutral BitTorrent client. It does not index, host or recommend content: \
-            share only what you have the right to.
-            No analytics, no telemetry. Your data stays on this Mac; \
-            trackers and peers see your IP address.
-            """,
+            string: lines.joined(separator: "\n"),
             attributes: [
                 .font: NSFont.systemFont(ofSize: NSFont.systemFontSize),
                 .foregroundColor: NSColor.labelColor,

@@ -54,6 +54,13 @@ done
 REL="$APP/Contents/Resources/rel"
 vendor_dylibs "$REL" "$IDENTITY"
 
+echo "==> Writing third-party licenses…"
+# Opened from the About window. The task only reads the release and the
+# dependencies' sources, so it runs in dev.
+OPENSSL_VERSION="$(brew list --versions openssl@3 2>/dev/null | awk '{print $2}' || true)"
+MIX_ENV=dev mix licenses.third_party "$RELEASE/lib" \
+  "$APP/Contents/Resources/THIRD-PARTY-LICENSES.txt" $OPENSSL_VERSION
+
 REQUIRED_MACOS="$(required_macos "$APP")"
 if [[ "$(printf '%s\n%s\n' "$MIN_MACOS" "$REQUIRED_MACOS" | sort -t. -k1,1n -k2,2n | tail -1)" != "$MIN_MACOS" ]]; then
   echo "error: a bundled binary needs macOS ${REQUIRED_MACOS}, Info.plist promises ${MIN_MACOS}" >&2

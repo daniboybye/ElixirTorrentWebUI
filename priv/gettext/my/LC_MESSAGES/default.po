@@ -9,6 +9,7 @@ msgstr ""
 msgid "Actions"
 msgstr "လုပ်ဆောင်ချက်များ"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:24
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:652
 #, elixir-autogen, elixir-format
 msgid "Add torrent"
@@ -25,6 +26,7 @@ msgstr "လျှောက်ထားပါ။"
 msgid "Attempting to reconnect"
 msgstr "ပြန်လည်ချိတ်ဆက်ရန် ကြိုးစားနေသည်။"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:37
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1341
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1358
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1486
@@ -41,6 +43,7 @@ msgstr "မလုပ်တော့"
 msgid "Language"
 msgstr "ဘာသာစကား"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:20
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:658
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:664
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1351
@@ -73,6 +76,7 @@ msgstr "ရွေးချယ်ထားသော torrent ကို ဖယ်�
 msgid "Cannot play this file"
 msgstr "ဤဖိုင်ကို ဖွင့်၍မရပါ။"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:33
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1296
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1748
 #, elixir-autogen, elixir-format
@@ -131,6 +135,7 @@ msgstr "ဒေါင်းလုဒ်လုပ်နေသည်။"
 msgid "Drop files here!"
 msgstr "ဖိုင်များကို ဤနေရာတွင် ချလိုက်ပါ။"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:38
 #: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
@@ -502,6 +507,7 @@ msgstr "Setting the default program is only available in the packaged app."
 msgid "Setting the default program is only available on macOS and Windows."
 msgstr "Setting the default program is only available on macOS and Windows."
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:35
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:670
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:676
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1026
@@ -670,3 +676,103 @@ msgstr ".torrent ဖိုင်များအတွက် မူလပရိ�
 #, elixir-autogen, elixir-format
 msgid "macOS does not let App Store apps change which app opens magnet links."
 msgstr "macOS သည် App Store အက်ပ်များအား magnet လင့်ခ်ဖွင့်မည့်အက်ပ်ကို ပြောင်းခွင့်မပြုပါ။"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:43
+#, elixir-autogen, elixir-format
+msgid "A neutral BitTorrent client. It does not index, host or recommend content: share only what you have the right to."
+msgstr "ကြားနေ BitTorrent ကလိုင်းယင့်ဖြစ်သည်။ အကြောင်းအရာကို အညွှန်းမပြု၊ မသိမ်းဆည်း၊ မထောက်ခံပါ- သင်မျှဝေခွင့်ရှိသည်များကိုသာ မျှဝေပါ။"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:19
+#, elixir-autogen, elixir-format
+msgid "About %{app}"
+msgstr "%{app} အကြောင်း"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:25
+#, elixir-autogen, elixir-format
+msgid "Add Magnet from Clipboard"
+msgstr "ကလစ်ဘုတ်မှ magnet ထည့်ရန်"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:41
+#, elixir-autogen, elixir-format
+msgid "Built with Elixir/OTP, Phoenix LiveView and Swift."
+msgstr "Elixir/OTP၊ Phoenix LiveView နှင့် Swift ဖြင့် တည်ဆောက်ထားသည်။"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:28
+#, elixir-autogen, elixir-format
+msgid "Copy"
+msgstr "ကူးရန်"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:27
+#, elixir-autogen, elixir-format
+msgid "Cut"
+msgstr "ဖြတ်ရန်"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:26
+#, elixir-autogen, elixir-format
+msgid "Edit"
+msgstr "တည်းဖြတ်ရန်"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:40
+#, elixir-autogen, elixir-format
+msgid "Engine:"
+msgstr "အင်ဂျင်-"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:23
+#, elixir-autogen, elixir-format
+msgid "File"
+msgstr "ဖိုင်"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:34
+#, elixir-autogen, elixir-format
+msgid "Help"
+msgstr "အကူအညီ"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:21
+#, elixir-autogen, elixir-format
+msgid "Hide %{app}"
+msgstr "%{app} ကို ဝှက်ရန်"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:32
+#, elixir-autogen, elixir-format
+msgid "Minimize"
+msgstr "ချုံ့ရန်"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:47
+#, elixir-autogen, elixir-format
+msgid "No analytics, no telemetry. Your data stays on this Mac; trackers and peers see your IP address."
+msgstr "ခွဲခြမ်းစိတ်ဖြာမှုနှင့် တယ်လီမက်ထရီ မရှိပါ။ သင့်ဒေတာ ဤ Mac တွင်သာ ရှိသည်။ ထရက်ကာနှင့် ပီယာများက သင့် IP လိပ်စာကို မြင်ရသည်။"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:36
+#, elixir-autogen, elixir-format
+msgid "OK"
+msgstr "OK"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:39
+#, elixir-autogen, elixir-format
+msgid "Open source, MIT License."
+msgstr "ပွင့်လင်းအရင်းအမြစ်၊ MIT လိုင်စင်။"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:29
+#, elixir-autogen, elixir-format
+msgid "Paste"
+msgstr "ကပ်ရန်"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:22
+#, elixir-autogen, elixir-format
+msgid "Quit %{app}"
+msgstr "%{app} မှ ထွက်ရန်"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:30
+#, elixir-autogen, elixir-format
+msgid "Select All"
+msgstr "အားလုံးရွေးရန်"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:50
+#, elixir-autogen, elixir-format
+msgid "Third-Party Licenses"
+msgstr "ပြင်ပအဖွဲ့ လိုင်စင်များ"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:31
+#, elixir-autogen, elixir-format
+msgid "Window"
+msgstr "ဝင်းဒိုး"

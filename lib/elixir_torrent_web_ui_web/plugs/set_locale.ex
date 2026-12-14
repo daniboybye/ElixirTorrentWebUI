@@ -10,10 +10,9 @@ defmodule ElixirTorrentWebUIWeb.Plugs.SetLocale do
 
   @spec call(Plug.Conn.t(), keyword()) :: Plug.Conn.t()
   def call(conn, _opts) do
-    locale =
-      conn
-      |> get_session(:locale)
-      |> resolve_locale()
+    # Following the system language, a remembered cookie would override it.
+    remembered = if UiState.system_locale(), do: nil, else: get_session(conn, :locale)
+    locale = resolve_locale(remembered)
 
     _ = Locale.put(locale)
     conn
