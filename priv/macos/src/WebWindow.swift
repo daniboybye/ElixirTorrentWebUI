@@ -6,6 +6,7 @@ import WebKit
 final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate {
     private let url: URL
     private var window: NSWindow?
+    private var backgroundObservation: NSKeyValueObservation?
 
     init(url: URL) {
         self.url = url
@@ -32,12 +33,52 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate {
             backing: .buffered,
             defer: false
         )
-        window.title = (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String) ?? ""
+        window.title = "ElixirTorrent"
+        // The title bar takes the page's own colour, so the window buttons
+        // read as part of the content.
+        window.titlebarAppearsTransparent = true
+        window.titlebarSeparatorStyle = .none
+        Self.centerTitle(in: window)
         window.contentView = webView
+        backgroundObservation = webView.observe(\.underPageBackgroundColor, options: [.initial]) {
+            [weak window] webView, _ in
+            MainActor.assumeIsolated {
+                if let window {
+                    Self.paint(window, webView.underPageBackgroundColor)
+                }
+            }
+        }
         window.isReleasedWhenClosed = false
         window.center()
         window.setFrameAutosaveName("main")
         return window
+    }
+
+    /// AppKit puts the title next to the window buttons and has no option to
+    /// centre it, so it is drawn by a label of our own.
+    private static func centerTitle(in window: NSWindow) {
+        guard let button = window.standardWindowButton(.closeButton), let titlebar = unsafe button.superview
+        else { return }
+
+        window.titleVisibility = .hidden
+        let label = NSTextField(labelWithString: window.title)
+        label.font = .titleBarFont(ofSize: 0)
+        label.translatesAutoresizingMaskIntoConstraints = false
+        titlebar.addSubview(label)
+        NSLayoutConstraint.activate([
+            label.centerXAnchor.constraint(equalTo: titlebar.centerXAnchor),
+            label.centerYAnchor.constraint(equalTo: button.centerYAnchor),
+        ])
+    }
+
+    /// Follows the page's theme, which the user can switch independently of
+    /// the system appearance; the title has to stay readable on it.
+    private static func paint(_ window: NSWindow, _ color: NSColor) {
+        window.backgroundColor = color
+
+        guard let rgb = color.usingColorSpace(.sRGB) else { return }
+        let brightness = 0.299 * rgb.redComponent + 0.587 * rgb.greenComponent + 0.114 * rgb.blueComponent
+        window.appearance = NSAppearance(named: brightness < 0.5 ? .darkAqua : .aqua)
     }
 
     /// Without a main menu the standard editing shortcuts do not reach the page.
