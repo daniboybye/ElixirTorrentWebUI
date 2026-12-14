@@ -14,10 +14,11 @@ actor ServerLifecycle {
     }
 
     func isPortListening(_ port: Int) -> Bool {
-        if Sandbox.isActive {
-            return Sandbox.isListening(port: port)
-        }
+        #if APP_STORE
+        return Sandbox.isListening(port: port)
+        #else
         return !listenerPIDs(on: port).isEmpty
+        #endif
     }
 
     func start(port: Int) -> Bool {
@@ -69,18 +70,17 @@ actor ServerLifecycle {
     }
 
     func shutdown(port: Int) async {
+        #if APP_STORE
         // Sandbox: no `lsof`, no signalling foreign processes and no
         // distributed Erlang. `bin/… start` execs into the BEAM, which stops
         // the applications cleanly on SIGTERM.
-        if Sandbox.isActive {
-            await terminateOwnedProcess(grace: 10)
-            return
-        }
-
+        await terminateOwnedProcess(grace: 10)
+        #else
         stopRelease(port: port)
         await waitUntilPortClosed(port, timeout: 10)
         await terminateOwnedProcess(grace: 3)
         await killListenersOnPort(port)
+        #endif
     }
 
     private func waitUntilPortClosed(_ port: Int, timeout: TimeInterval) async {
@@ -180,13 +180,15 @@ actor ServerLifecycle {
             environment["ELIXIR_TORRENT_LAUNCHER"] = launcher
         }
 
-        if Sandbox.isActive {
+        #if APP_STORE
             environment["ELIXIR_TORRENT_SANDBOX"] = "1"
+            environment["ELIXIR_TORRENT_APP_NAME"] =
+                Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
             environment["ELIXIR_TORRENT_LAUNCHER"] = Sandbox.helperPath
             // The bundle is read-only and there is no epmd in the sandbox.
             environment["RELEASE_TMP"] = dataDirectory.appendingPathComponent("tmp").path
             environment["RELEASE_DISTRIBUTION"] = "none"
-        }
+        #endif
 
         return environment
     }

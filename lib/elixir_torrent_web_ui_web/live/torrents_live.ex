@@ -365,8 +365,8 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           socket
           |> put_flash(
             :info,
-            gettext(
-              "Confirm ElixirTorrent Web in the system dialog to finish setting the default."
+            gettext("Confirm %{app} in the system dialog to finish setting the default.",
+              app: ElixirTorrentWebUI.AppName.get()
             )
           )
           |> assign(:default_handler, status)
@@ -616,7 +616,9 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           <div class="flex items-center gap-3">
             <.app_logo id="app-logo" class="size-9 shrink-0" />
             <div>
-              <p class="text-base font-semibold text-base-content">ElixirTorrent Web</p>
+              <p class="text-base font-semibold text-base-content">
+                {ElixirTorrentWebUI.AppName.get()}
+              </p>
             </div>
           </div>
 
@@ -1357,7 +1359,9 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
               />
               <div class="min-w-0">
                 <p class="text-sm font-semibold text-base-content">
-                  {gettext("Make ElixirTorrent Web your default torrent app")}
+                  {gettext("Make %{app} your default torrent app",
+                    app: ElixirTorrentWebUI.AppName.get()
+                  )}
                 </p>
                 <p class="mt-1 text-xs text-base-content/70">
                   {gettext(
@@ -1821,7 +1825,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
         <.icon name="hero-exclamation-triangle" class="mt-0.5 size-5 shrink-0 text-warning" />
         <div class="min-w-0">
           <p class="text-sm font-semibold text-base-content">
-            {gettext("Make ElixirTorrent Web your default torrent app")}
+            {gettext("Make %{app} your default torrent app", app: ElixirTorrentWebUI.AppName.get())}
           </p>
           <p class="mt-1 text-xs text-base-content/70">
             {gettext(

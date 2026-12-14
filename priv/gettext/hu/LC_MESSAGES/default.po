@@ -9,12 +9,12 @@ msgstr ""
 msgid "Actions"
 msgstr "Akciók"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:642
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:644
 #, elixir-autogen, elixir-format
 msgid "Add torrent"
 msgstr "Torrent hozzáadása"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1474
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1478
 #, elixir-autogen, elixir-format
 msgid "Apply"
 msgstr "Alkalmazni"
@@ -25,25 +25,25 @@ msgstr "Alkalmazni"
 msgid "Attempting to reconnect"
 msgstr "Újracsatlakozási kísérlet"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1324
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1341
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1467
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1503
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1520
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1679
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1847
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1326
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1343
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1471
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1507
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1524
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1683
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1851
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "Mégse"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1382
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1386
 #, elixir-autogen, elixir-format
 msgid "Language"
 msgstr "Nyelv"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:648
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:654
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1334
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:650
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:656
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1336
 #, elixir-autogen, elixir-format
 msgid "Settings"
 msgstr "Beállítások elemre"
@@ -63,7 +63,7 @@ msgstr "Nem találjuk az internetet"
 msgid "close"
 msgstr "közeli"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1736
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1740
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to remove the selected torrent?"
 msgstr "Biztosan eltávolítja a kiválasztott torrentet?"
@@ -73,23 +73,23 @@ msgstr "Biztosan eltávolítja a kiválasztott torrentet?"
 msgid "Cannot play this file"
 msgstr "Ezt a fájlt nem lehet lejátszani"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1279
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1729
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1281
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1733
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr "Közeli"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1717
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1721
 #, elixir-autogen, elixir-format
 msgid "Close dialog"
 msgstr "Párbeszéd bezárása"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1263
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1265
 #, elixir-autogen, elixir-format
 msgid "Close player"
 msgstr "Zárd be a lejátszót"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1923
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1927
 #, elixir-autogen, elixir-format
 msgid "Connecting"
 msgstr "Csatlakozás"
@@ -104,29 +104,29 @@ msgstr "Nem sikerült megnyitni a mappát itt: Finder"
 msgid "Creator:"
 msgstr "Teremtő:"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1116
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1118
 #, elixir-autogen, elixir-format
 msgid "Date Added"
 msgstr "Hozzáadás dátuma"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1139
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1141
 #, elixir-autogen, elixir-format
 msgid "Download"
 msgstr "Letöltés"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:937
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1171
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:939
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1173
 #, elixir-autogen, elixir-format
 msgid "Downloaded"
 msgstr "Letöltve"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1925
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1929
 #, elixir-autogen, elixir-format
 msgid "Downloading"
 msgstr "Letöltés"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:725
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:742
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:727
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:744
 #, elixir-autogen, elixir-format
 msgid "Drop files here!"
 msgstr "Dobd ide a fájlokat!"
@@ -142,18 +142,18 @@ msgstr "%{version} verzió"
 msgid "Failed to add torrent: %{reason}"
 msgstr "Nem sikerült hozzáadni a torrentet: %{reason}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1048
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1060
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1050
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1062
 #, elixir-autogen, elixir-format
 msgid "Hide Torrent Files"
 msgstr "Torrent fájlok elrejtése"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1924
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1928
 #, elixir-autogen, elixir-format
 msgid "Idle"
 msgstr "Tétlen"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1137
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1139
 #, elixir-autogen, elixir-format
 msgid "Name"
 msgstr "Név"
@@ -165,51 +165,51 @@ msgstr "Név"
 msgid "Only .torrent files are allowed"
 msgstr "Csak .torrent fájl engedélyezett"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:727
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:745
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:729
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:747
 #, elixir-autogen, elixir-format
 msgid "Only `.torrent` files accepted"
 msgstr "Csak `.torrent` fájl fogadható el"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1239
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1241
 #, elixir-autogen, elixir-format
 msgid "Play %{name}"
 msgstr "Játssz %{name}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1033
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1040
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1748
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1035
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1042
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1752
 #, elixir-autogen, elixir-format
 msgid "Remove Torrent"
 msgstr "Torrent eltávolítása"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1757
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1761
 #, elixir-autogen, elixir-format
 msgid "Remove Torrent + Data"
 msgstr "Torrent + adatok eltávolítása"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1722
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1726
 #, elixir-autogen, elixir-format
 msgid "Remove Torrent?"
 msgstr "Torrent eltávolítása?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1767
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1771
 #, elixir-autogen, elixir-format
 msgid "Removed torrent and data: %{name}"
 msgstr "Torrent és adatok eltávolítva: %{name}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1769
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1773
 #, elixir-autogen, elixir-format
 msgid "Removed torrent: %{name}"
 msgstr "Torrent eltávolítva: %{name}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1922
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1926
 #, elixir-autogen, elixir-format
 msgid "Seeding"
 msgstr "Magvetés"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1021
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1028
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1023
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1030
 #, elixir-autogen, elixir-format
 msgid "Show Folder"
 msgstr "Mappa megjelenítése"
@@ -219,24 +219,24 @@ msgstr "Mappa megjelenítése"
 msgid "Show Folder is only available on macOS"
 msgstr "A Mappa megjelenítése csak a macOS rendszeren érhető el"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1048
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1060
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1050
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1062
 #, elixir-autogen, elixir-format
 msgid "Show Torrent Files"
 msgstr "Torrent fájlok megjelenítése"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1138
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1140
 #, elixir-autogen, elixir-format
 msgid "Size"
 msgstr "Méret"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:726
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:728
 #, elixir-autogen, elixir-format
 msgid "This file type is not supported"
 msgstr "Ez a fájltípus nem támogatott"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:2017
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:2023
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:2021
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:2027
 #, elixir-autogen, elixir-format
 msgid "Toggle theme"
 msgstr "Téma váltása"
@@ -247,17 +247,17 @@ msgstr "Téma váltása"
 msgid "Torrent added: %{name}"
 msgstr "Torrent hozzáadva: %{name}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1122
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1124
 #, elixir-autogen, elixir-format
 msgid "Total Files"
 msgstr "Összes fájlok"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1128
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1130
 #, elixir-autogen, elixir-format
 msgid "Total Size"
 msgstr "Teljes méret"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:685
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:687
 #, elixir-autogen, elixir-format
 msgid "Drag and drop a `.torrent` file here, or"
 msgstr "Húzzon ide egy `.torrent` fájlt, vagy"
@@ -267,17 +267,17 @@ msgstr "Húzzon ide egy `.torrent` fájlt, vagy"
 msgid "Failed to remove torrent: %{reason}"
 msgstr "Nem sikerült eltávolítani a torrentet: %{reason}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:941
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:943
 #, elixir-autogen, elixir-format
 msgid "All-time bytes downloaded"
 msgstr "Összes letöltött bájt"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:952
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:954
 #, elixir-autogen, elixir-format
 msgid "All-time bytes uploaded"
 msgstr "Összes feltöltött bájt"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1417
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1421
 #, elixir-autogen, elixir-format
 msgid "Change"
 msgstr "Módosítás"
@@ -292,32 +292,32 @@ msgstr "A mappa kiválasztása csak macOS-en érhető el"
 msgid "Could not choose download folder"
 msgstr "Nem sikerült kiválasztani a letöltési mappát"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:965
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:967
 #, elixir-autogen, elixir-format
 msgid "Current download speed"
 msgstr "Jelenlegi letöltési sebesség"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:971
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:973
 #, elixir-autogen, elixir-format
 msgid "Current upload speed"
 msgstr "Jelenlegi feltöltési sebesség"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1401
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1405
 #, elixir-autogen, elixir-format
 msgid "Default download folder"
 msgstr "Alapértelmezett letöltési mappa"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:960
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:962
 #, elixir-autogen, elixir-format
 msgid "Speed"
 msgstr "Sebesség"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:933
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:935
 #, elixir-autogen, elixir-format
 msgid "Transfer statistics"
 msgstr "Átviteli statisztika"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:948
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:950
 #, elixir-autogen, elixir-format
 msgid "Uploaded"
 msgstr "Feltöltve"
@@ -381,7 +381,7 @@ msgstr "Hiányzik az info hash (xt=) a magnet linkből"
 msgid "Magnet metadata fetch already in progress"
 msgstr "A magnet metaadat-lekérés már folyamatban van"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:699
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:701
 #, elixir-autogen, elixir-format
 msgid "No active torrents. Add a `.torrent` file or magnet link to start downloading."
 msgstr ""
@@ -403,8 +403,8 @@ msgstr "Nem érvényes magnet link"
 msgid "Paste a magnet link"
 msgstr "Illessz be magnet linket"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:631
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:633
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:635
 #, elixir-autogen, elixir-format
 msgid "Paste magnet & Go"
 msgstr "Magnet beillesztése és indítás"
@@ -429,27 +429,27 @@ msgstr "A torrent folyamat elindult, de a metaadatok még nem állnak készen"
 msgid "Trackers returned no peers — try again later"
 msgstr "A trackerek nem adtak vissza peereket — próbáld újra később"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:690
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:692
 #, elixir-autogen, elixir-format
 msgid "click to add"
 msgstr "kattints a hozzáadáshoz"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1424
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1428
 #, elixir-autogen, elixir-format
 msgid "Lifetime transfer statistics"
 msgstr "Összesített átviteli statisztika"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1436
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1440
 #, elixir-autogen, elixir-format
 msgid "Reset Statistics"
 msgstr "Statisztika visszaállítása"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1427
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1431
 #, elixir-autogen, elixir-format
 msgid "Reset downloaded and uploaded totals for this device."
 msgstr "A letöltési és feltöltési összesítések visszaállítása ezen az eszközön."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1433
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1437
 #, elixir-autogen, elixir-format
 msgid "Reset lifetime transfer statistics?"
 msgstr "Visszaállítja az összesített átviteli statisztikát?"
@@ -464,35 +464,35 @@ msgstr "Az átviteli statisztika visszaállítva"
 msgid "Could not open this image"
 msgstr "Nem sikerült megnyitni ezt a képet"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1240
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1242
 #, elixir-autogen, elixir-format
 msgid "Open image %{name}"
 msgstr "Kép megnyitása: %{name}"
 
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:368
 #, elixir-autogen, elixir-format
-msgid "Confirm ElixirTorrent Web in the system dialog to finish setting the default."
-msgstr "Erősítse meg az ElixirTorrent Web alkalmazást a rendszerpárbeszédben az alapértelmezettként való beállítás befejezéséhez."
+msgid "Confirm %{app} in the system dialog to finish setting the default."
+msgstr "Erősítse meg az %{app} alkalmazást a rendszerpárbeszédben az alapértelmezettként való beállítás befejezéséhez."
 
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:404
 #, elixir-autogen, elixir-format
 msgid "Could not set as default program"
 msgstr "Nem sikerült beállítani alapértelmezett programként"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1360
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1824
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1362
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1828
 #, elixir-autogen, elixir-format
-msgid "Make ElixirTorrent Web your default torrent app"
-msgstr "Legyen az ElixirTorrent Web az alapértelmezett torrent alkalmazása"
+msgid "Make %{app} your default torrent app"
+msgstr "Legyen az %{app} az alapértelmezett torrent alkalmazása"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1375
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1840
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1379
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1844
 #, elixir-autogen, elixir-format
 msgid "Set as default"
 msgstr "Beállítás alapértelmezettként"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1363
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1827
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1367
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1831
 #, elixir-autogen, elixir-format
 msgid "Set as the default program for .torrent files and magnet links so double-clicking or clicking a link opens them here."
 msgstr "Alapértelmezett programként beállítás .torrent fájlokhoz és magnet linkekhez, hogy a dupla kattintás vagy a linkre kattintás itt nyissa meg őket."
@@ -507,36 +507,36 @@ msgstr "Az alapértelmezett program beállítása csak a csomagolt alkalmazásba
 msgid "Setting the default program is only available on macOS and Windows."
 msgstr "Az alapértelmezett program beállítása csak macOS-en és Windowson érhető el."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:660
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:666
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1009
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1016
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1513
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:662
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:668
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1011
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1018
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1517
 #, elixir-autogen, elixir-format
 msgid "Report a problem"
 msgstr "Probléma jelentése"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1934
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1938
 #, elixir-autogen, elixir-format
 msgid "App crashed or froze"
 msgstr "Az alkalmazás összeomlott vagy lefagyott"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1572
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1576
 #, elixir-autogen, elixir-format
 msgid "Attach a .torrent file or paste a magnet link so we can reproduce the problem."
 msgstr "Csatolj egy .torrent fájlt, vagy illessz be egy magnet linket, hogy reprodukálni tudjuk a problémát."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1569
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1573
 #, elixir-autogen, elixir-format
 msgid "Attach a torrent (optional)"
 msgstr "Torrent csatolása (opcionális)"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1628
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1632
 #, elixir-autogen, elixir-format
 msgid "Choose .torrent…"
 msgstr ".torrent kiválasztása…"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1537
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1541
 #, elixir-autogen, elixir-format
 msgid "Choose a category…"
 msgstr "Kategória kiválasztása…"
@@ -546,92 +546,92 @@ msgstr "Kategória kiválasztása…"
 msgid "Could not read that .torrent file"
 msgstr "Nem sikerült beolvasni ezt a .torrent fájlt"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1554
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1558
 #, elixir-autogen, elixir-format
 msgid "Describe what happened"
 msgstr "Írd le, mi történt"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1582
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1586
 #, elixir-autogen, elixir-format
 msgid "From this torrent"
 msgstr "Ebből a torrentből"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1932
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1936
 #, elixir-autogen, elixir-format
 msgid "Metadata never arrives"
 msgstr "A metaadatok soha nem érkeznek meg"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1931
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1935
 #, elixir-autogen, elixir-format
 msgid "No peers are found"
 msgstr "Nem található peer"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1661
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1665
 #, elixir-autogen, elixir-format
 msgid "Nothing is sent from this app. Clicking Open GitHub opens the URL in your browser so you can review and submit."
 msgstr "Ebből az alkalmazásból semmi nem kerül elküldésre. A \"GitHub megnyitása\" gombra kattintva megnyílik az URL a böngésződben, hogy átnézhesd és elküldhesd."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1690
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1694
 #, elixir-autogen, elixir-format
 msgid "Open GitHub issue"
 msgstr "GitHub issue megnyitása"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1933
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1937
 #, elixir-autogen, elixir-format
 msgid "Play or preview does not work"
 msgstr "A lejátszás vagy előnézet nem működik"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1654
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1658
 #, elixir-autogen, elixir-format
 msgid "Preview what will be sent"
 msgstr "Előnézet arról, mi kerül elküldésre"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1618
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1622
 #, elixir-autogen, elixir-format
 msgid "Remove"
 msgstr "Eltávolítás"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1936
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1940
 #, elixir-autogen, elixir-format
 msgid "Something else"
 msgstr "Valami más"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1929
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1933
 #, elixir-autogen, elixir-format
 msgid "Torrent is not downloading"
 msgstr "A torrent nem tölt le"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1930
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1934
 #, elixir-autogen, elixir-format
 msgid "Torrent is stuck or looping"
 msgstr "A torrent elakadt vagy hurokban van"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1935
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1939
 #, elixir-autogen, elixir-format
 msgid "UI glitch or wrong translation"
 msgstr "Felületi hiba vagy hibás fordítás"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1595
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1599
 #, elixir-autogen, elixir-format
 msgid "Upload .torrent"
 msgstr ".torrent feltöltése"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1561
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1565
 #, elixir-autogen, elixir-format
 msgid "What did you do, what did you expect, and what happened instead?"
 msgstr "Mit tettél, mit vártál, és mi történt helyette?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1529
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1533
 #, elixir-autogen, elixir-format
 msgid "What kind of problem?"
 msgstr "Milyen jellegű probléma?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1670
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1674
 #, elixir-autogen, elixir-format
 msgid "You'll review the issue in GitHub before it's created."
 msgstr "Az issue-t a GitHubon nézed át, mielőtt létrejön."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1638
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1642
 #, elixir-autogen, elixir-format
 msgid "or paste a magnet link"
 msgstr "vagy illessz be egy magnet linket"
@@ -641,17 +641,17 @@ msgstr "vagy illessz be egy magnet linket"
 msgid "Could not delete log files"
 msgstr "A naplófájlokat nem sikerült törölni"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1445
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1449
 #, elixir-autogen, elixir-format
 msgid "Debug"
 msgstr "Hibakeresés"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1453
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1457
 #, elixir-autogen, elixir-format
 msgid "Delete all log files?"
 msgstr "Törli az összes naplófájlt?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1456
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1460
 #, elixir-autogen, elixir-format
 msgid "Delete log files"
 msgstr "Naplófájlok törlése"
@@ -661,7 +661,7 @@ msgstr "Naplófájlok törlése"
 msgid "Log files deleted"
 msgstr "A naplófájlok törölve"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1447
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1451
 #, elixir-autogen, elixir-format
 msgid "Remove the log files written while ElixirTorrent runs."
 msgstr "Eltávolítja az ElixirTorrent futása közben írt naplófájlokat."

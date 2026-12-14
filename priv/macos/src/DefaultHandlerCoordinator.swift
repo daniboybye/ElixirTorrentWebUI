@@ -20,7 +20,13 @@ enum DefaultHandlerCoordinator: Sendable {
         }
     }
 
+    // Only the DMG app exports a type of its own; a second bundle must not
+    // claim the same identifier.
+    #if APP_STORE
+    static let torrentType = "org.bittorrent.torrent"
+    #else
     static let torrentType = "com.elixirtorrent.webui.torrent"
+    #endif
     static let legacyTorrentType = "org.bittorrent.torrent"
     static let magnetScheme = "magnet"
 

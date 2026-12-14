@@ -69,4 +69,4 @@ npm-debug.log
 # under priv/ — mix release packages priv/ wholesale, so anything left there
 # ships inside the release and reaches users.
 /testfiles/
-/dist-sandbox/
+/dist-app-store/
