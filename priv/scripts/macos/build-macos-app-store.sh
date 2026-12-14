@@ -55,7 +55,21 @@ for resource in AppIcon.icns TorrentDocument.icns Assets.car; do
   fi
 done
 
+cp "$STORE/PrivacyInfo.xcprivacy" "$APP/Contents/Resources/PrivacyInfo.xcprivacy"
+
 REL="$APP/Contents/Resources/rel"
+
+echo "==> Removing programs the app never runs…"
+# It starts through erl, erlexec and beam.smp, resolves names with inet_gethost
+# and spawns through erl_child_setup. The rest are developer and daemon tools.
+for program in "$REL"/erts-*/bin/*; do
+  case "$(basename "$program")" in
+    erl | erlexec | beam.smp | erl_child_setup | inet_gethost) ;;
+    *) rm "$program" ;;
+  esac
+done
+rm -f "$REL"/lib/crypto-*/priv/lib/otp_test_engine.so
+find "$REL" -name '*.bat' -delete
 vendor_dylibs "$REL" "$IDENTITY"
 
 echo "==> Writing third-party licenses…"
