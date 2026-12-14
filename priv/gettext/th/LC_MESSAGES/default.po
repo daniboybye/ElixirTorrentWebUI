@@ -9,6 +9,7 @@ msgstr ""
 msgid "Actions"
 msgstr "การดำเนินการ"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:24
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:652
 #, elixir-autogen, elixir-format
 msgid "Add torrent"
@@ -25,6 +26,7 @@ msgstr "นำมาใช้"
 msgid "Attempting to reconnect"
 msgstr "กำลังพยายามเชื่อมต่อใหม่"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:37
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1341
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1358
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1486
@@ -41,6 +43,7 @@ msgstr "ยกเลิก"
 msgid "Language"
 msgstr "ภาษา"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:20
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:658
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:664
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1351
@@ -73,6 +76,7 @@ msgstr "คุณแน่ใจหรือไม่ว่าต้องกา
 msgid "Cannot play this file"
 msgstr "ไม่สามารถเล่นไฟล์นี้ได้"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:33
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1296
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1748
 #, elixir-autogen, elixir-format
@@ -131,6 +135,7 @@ msgstr "กำลังดาวน์โหลด"
 msgid "Drop files here!"
 msgstr "วางไฟล์ที่นี่!"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:38
 #: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
@@ -504,6 +509,7 @@ msgstr "การตั้งค่าโปรแกรมเริ่มต้
 msgid "Setting the default program is only available on macOS and Windows."
 msgstr "การตั้งค่าโปรแกรมเริ่มต้นใช้ได้เฉพาะบน macOS และ Windows เท่านั้น"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:35
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:670
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:676
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1026
@@ -672,3 +678,103 @@ msgstr "ตั้งเป็นโปรแกรมเริ่มต้นส
 #, elixir-autogen, elixir-format
 msgid "macOS does not let App Store apps change which app opens magnet links."
 msgstr "macOS ไม่อนุญาตให้แอปจาก App Store เปลี่ยนแอปที่ใช้เปิดลิงก์ magnet"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:43
+#, elixir-autogen, elixir-format
+msgid "A neutral BitTorrent client. It does not index, host or recommend content: share only what you have the right to."
+msgstr "ไคลเอนต์ BitTorrent ที่เป็นกลาง ไม่ทำดัชนี ไม่โฮสต์ และไม่แนะนำเนื้อหา: โปรดแชร์เฉพาะสิ่งที่คุณมีสิทธิ์"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:19
+#, elixir-autogen, elixir-format
+msgid "About %{app}"
+msgstr "เกี่ยวกับ %{app}"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:25
+#, elixir-autogen, elixir-format
+msgid "Add Magnet from Clipboard"
+msgstr "เพิ่ม magnet จากคลิปบอร์ด"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:41
+#, elixir-autogen, elixir-format
+msgid "Built with Elixir/OTP, Phoenix LiveView and Swift."
+msgstr "สร้างด้วย Elixir/OTP, Phoenix LiveView และ Swift"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:28
+#, elixir-autogen, elixir-format
+msgid "Copy"
+msgstr "คัดลอก"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:27
+#, elixir-autogen, elixir-format
+msgid "Cut"
+msgstr "ตัด"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:26
+#, elixir-autogen, elixir-format
+msgid "Edit"
+msgstr "แก้ไข"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:40
+#, elixir-autogen, elixir-format
+msgid "Engine:"
+msgstr "เอนจิน:"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:23
+#, elixir-autogen, elixir-format
+msgid "File"
+msgstr "ไฟล์"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:34
+#, elixir-autogen, elixir-format
+msgid "Help"
+msgstr "ช่วยเหลือ"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:21
+#, elixir-autogen, elixir-format
+msgid "Hide %{app}"
+msgstr "ซ่อน %{app}"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:32
+#, elixir-autogen, elixir-format
+msgid "Minimize"
+msgstr "ย่อ"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:47
+#, elixir-autogen, elixir-format
+msgid "No analytics, no telemetry. Your data stays on this Mac; trackers and peers see your IP address."
+msgstr "ไม่มีการวิเคราะห์หรือการส่งข้อมูลระยะไกล ข้อมูลของคุณอยู่บน Mac เครื่องนี้ แทร็กเกอร์และเพียร์จะเห็นที่อยู่ IP ของคุณ"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:36
+#, elixir-autogen, elixir-format
+msgid "OK"
+msgstr "ตกลง"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:39
+#, elixir-autogen, elixir-format
+msgid "Open source, MIT License."
+msgstr "โอเพนซอร์ส สัญญาอนุญาต MIT"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:29
+#, elixir-autogen, elixir-format
+msgid "Paste"
+msgstr "วาง"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:22
+#, elixir-autogen, elixir-format
+msgid "Quit %{app}"
+msgstr "ออกจาก %{app}"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:30
+#, elixir-autogen, elixir-format
+msgid "Select All"
+msgstr "เลือกทั้งหมด"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:50
+#, elixir-autogen, elixir-format
+msgid "Third-Party Licenses"
+msgstr "สัญญาอนุญาตของบุคคลที่สาม"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:31
+#, elixir-autogen, elixir-format
+msgid "Window"
+msgstr "หน้าต่าง"

@@ -9,6 +9,7 @@ msgstr ""
 msgid "Actions"
 msgstr "Veiksmai"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:24
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:652
 #, elixir-autogen, elixir-format
 msgid "Add torrent"
@@ -25,6 +26,7 @@ msgstr "Taikyti"
 msgid "Attempting to reconnect"
 msgstr "Bandoma vėl prisijungti"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:37
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1341
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1358
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1486
@@ -41,6 +43,7 @@ msgstr "Atšaukti"
 msgid "Language"
 msgstr "Kalba"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:20
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:658
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:664
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1351
@@ -73,6 +76,7 @@ msgstr "Ar tikrai norite pašalinti pasirinktą torrentą?"
 msgid "Cannot play this file"
 msgstr "Negalima paleisti šio failo"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:33
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1296
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1748
 #, elixir-autogen, elixir-format
@@ -131,6 +135,7 @@ msgstr "Atsisiunčiama"
 msgid "Drop files here!"
 msgstr "Numeskite failus čia!"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:38
 #: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
@@ -502,6 +507,7 @@ msgstr "Setting the default program is only available in the packaged app."
 msgid "Setting the default program is only available on macOS and Windows."
 msgstr "Setting the default program is only available on macOS and Windows."
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:35
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:670
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:676
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1026
@@ -670,3 +676,103 @@ msgstr "Nustatykite kaip numatytąją .torrent failų programą, kad dukart spus
 #, elixir-autogen, elixir-format
 msgid "macOS does not let App Store apps change which app opens magnet links."
 msgstr "macOS neleidžia „App Store“ programoms keisti, kuri programa atveria magnet nuorodas."
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:43
+#, elixir-autogen, elixir-format
+msgid "A neutral BitTorrent client. It does not index, host or recommend content: share only what you have the right to."
+msgstr "Neutrali BitTorrent programa. Ji neindeksuoja, netalpina ir nerekomenduoja turinio: dalykitės tik tuo, kuo turite teisę."
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:19
+#, elixir-autogen, elixir-format
+msgid "About %{app}"
+msgstr "Apie %{app}"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:25
+#, elixir-autogen, elixir-format
+msgid "Add Magnet from Clipboard"
+msgstr "Pridėti magnet iš iškarpinės"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:41
+#, elixir-autogen, elixir-format
+msgid "Built with Elixir/OTP, Phoenix LiveView and Swift."
+msgstr "Sukurta su Elixir/OTP, Phoenix LiveView ir Swift."
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:28
+#, elixir-autogen, elixir-format
+msgid "Copy"
+msgstr "Kopijuoti"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:27
+#, elixir-autogen, elixir-format
+msgid "Cut"
+msgstr "Iškirpti"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:26
+#, elixir-autogen, elixir-format
+msgid "Edit"
+msgstr "Taisa"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:40
+#, elixir-autogen, elixir-format
+msgid "Engine:"
+msgstr "Variklis:"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:23
+#, elixir-autogen, elixir-format
+msgid "File"
+msgstr "Failas"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:34
+#, elixir-autogen, elixir-format
+msgid "Help"
+msgstr "Žinynas"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:21
+#, elixir-autogen, elixir-format
+msgid "Hide %{app}"
+msgstr "Slėpti %{app}"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:32
+#, elixir-autogen, elixir-format
+msgid "Minimize"
+msgstr "Suskleisti"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:47
+#, elixir-autogen, elixir-format
+msgid "No analytics, no telemetry. Your data stays on this Mac; trackers and peers see your IP address."
+msgstr "Jokios analitikos ir telemetrijos. Jūsų duomenys lieka šiame Mac; sekikliai ir dalyviai mato jūsų IP adresą."
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:36
+#, elixir-autogen, elixir-format
+msgid "OK"
+msgstr "Gerai"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:39
+#, elixir-autogen, elixir-format
+msgid "Open source, MIT License."
+msgstr "Atvirasis kodas, MIT licencija."
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:29
+#, elixir-autogen, elixir-format
+msgid "Paste"
+msgstr "Įklijuoti"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:22
+#, elixir-autogen, elixir-format
+msgid "Quit %{app}"
+msgstr "Baigti %{app}"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:30
+#, elixir-autogen, elixir-format
+msgid "Select All"
+msgstr "Žymėti viską"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:50
+#, elixir-autogen, elixir-format
+msgid "Third-Party Licenses"
+msgstr "Trečiųjų šalių licencijos"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:31
+#, elixir-autogen, elixir-format
+msgid "Window"
+msgstr "Langas"

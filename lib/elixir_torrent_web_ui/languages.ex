@@ -90,4 +90,25 @@ defmodule ElixirTorrentWebUI.Languages do
 
   @spec default() :: String.t()
   def default, do: "en"
+
+  # Language subtags macOS uses that differ from the catalog names.
+  @aliases %{"nb" => "no", "nn" => "no", "fil" => "tl", "iw" => "he", "in" => "id"}
+
+  @doc """
+  The first supported language among the system's preferred ones, given as
+  BCP 47 tags such as `pt-BR` or `zh-Hant-TW`; English when none is supported.
+  """
+  @spec match([String.t()]) :: String.t()
+  def match(preferred) when is_list(preferred) do
+    Enum.find_value(preferred, default(), fn tag ->
+      language =
+        tag
+        |> String.split(["-", "_"])
+        |> hd()
+        |> String.downcase()
+
+      code = Map.get(@aliases, language, language)
+      if valid?(code), do: code
+    end)
+  end
 end

@@ -9,6 +9,7 @@ msgstr ""
 msgid "Actions"
 msgstr "কর্ম"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:24
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:652
 #, elixir-autogen, elixir-format
 msgid "Add torrent"
@@ -25,6 +26,7 @@ msgstr "আবেদন করুন"
 msgid "Attempting to reconnect"
 msgstr "পুনরায় সংযোগ করার চেষ্টা করা হচ্ছে"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:37
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1341
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1358
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1486
@@ -41,6 +43,7 @@ msgstr "বাতিল করুন"
 msgid "Language"
 msgstr "ভাষা"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:20
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:658
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:664
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1351
@@ -73,6 +76,7 @@ msgstr "আপনি কি নির্বাচিত টরেন্ট স�
 msgid "Cannot play this file"
 msgstr "এই ফাইলটি চালানো যাবে না"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:33
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1296
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1748
 #, elixir-autogen, elixir-format
@@ -131,6 +135,7 @@ msgstr "ডাউনলোড হচ্ছে"
 msgid "Drop files here!"
 msgstr "এখানে ফাইল ড্রপ!"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:38
 #: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
@@ -502,6 +507,7 @@ msgstr "Setting the default program is only available in the packaged app."
 msgid "Setting the default program is only available on macOS and Windows."
 msgstr "Setting the default program is only available on macOS and Windows."
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:35
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:670
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:676
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1026
@@ -670,3 +676,103 @@ msgstr ".torrent ফাইলের ডিফল্ট প্রোগ্রা�
 #, elixir-autogen, elixir-format
 msgid "macOS does not let App Store apps change which app opens magnet links."
 msgstr "macOS App Store-এর অ্যাপকে magnet লিংক কোন অ্যাপে খুলবে তা বদলাতে দেয় না।"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:43
+#, elixir-autogen, elixir-format
+msgid "A neutral BitTorrent client. It does not index, host or recommend content: share only what you have the right to."
+msgstr "একটি নিরপেক্ষ BitTorrent ক্লায়েন্ট। এটি কোনো বিষয়বস্তু ইনডেক্স, হোস্ট বা সুপারিশ করে না: কেবল সেটিই শেয়ার করুন যার অধিকার আপনার আছে।"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:19
+#, elixir-autogen, elixir-format
+msgid "About %{app}"
+msgstr "%{app} সম্পর্কে"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:25
+#, elixir-autogen, elixir-format
+msgid "Add Magnet from Clipboard"
+msgstr "ক্লিপবোর্ড থেকে magnet যোগ করুন"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:41
+#, elixir-autogen, elixir-format
+msgid "Built with Elixir/OTP, Phoenix LiveView and Swift."
+msgstr "Elixir/OTP, Phoenix LiveView এবং Swift দিয়ে তৈরি।"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:28
+#, elixir-autogen, elixir-format
+msgid "Copy"
+msgstr "কপি করুন"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:27
+#, elixir-autogen, elixir-format
+msgid "Cut"
+msgstr "কাটুন"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:26
+#, elixir-autogen, elixir-format
+msgid "Edit"
+msgstr "সম্পাদনা"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:40
+#, elixir-autogen, elixir-format
+msgid "Engine:"
+msgstr "ইঞ্জিন:"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:23
+#, elixir-autogen, elixir-format
+msgid "File"
+msgstr "ফাইল"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:34
+#, elixir-autogen, elixir-format
+msgid "Help"
+msgstr "সহায়তা"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:21
+#, elixir-autogen, elixir-format
+msgid "Hide %{app}"
+msgstr "%{app} লুকান"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:32
+#, elixir-autogen, elixir-format
+msgid "Minimize"
+msgstr "ছোট করুন"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:47
+#, elixir-autogen, elixir-format
+msgid "No analytics, no telemetry. Your data stays on this Mac; trackers and peers see your IP address."
+msgstr "কোনো অ্যানালিটিক্স নেই, কোনো টেলিমেট্রি নেই। আপনার ডেটা এই Mac-এ থাকে; ট্র্যাকার ও পিয়াররা আপনার IP ঠিকানা দেখতে পায়।"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:36
+#, elixir-autogen, elixir-format
+msgid "OK"
+msgstr "ঠিক আছে"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:39
+#, elixir-autogen, elixir-format
+msgid "Open source, MIT License."
+msgstr "ওপেন সোর্স, MIT লাইসেন্স।"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:29
+#, elixir-autogen, elixir-format
+msgid "Paste"
+msgstr "পেস্ট করুন"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:22
+#, elixir-autogen, elixir-format
+msgid "Quit %{app}"
+msgstr "%{app} বন্ধ করুন"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:30
+#, elixir-autogen, elixir-format
+msgid "Select All"
+msgstr "সব নির্বাচন করুন"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:50
+#, elixir-autogen, elixir-format
+msgid "Third-Party Licenses"
+msgstr "তৃতীয় পক্ষের লাইসেন্স"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:31
+#, elixir-autogen, elixir-format
+msgid "Window"
+msgstr "উইন্ডো"

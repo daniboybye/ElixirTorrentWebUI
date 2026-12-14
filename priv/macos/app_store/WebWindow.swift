@@ -143,8 +143,9 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
     ) {
         let alert = NSAlert()
         alert.messageText = message
-        alert.addButton(withTitle: "OK")
-        alert.addButton(withTitle: "Cancel")
+        alert.addButton(withTitle: NativeText.get("ok", "OK"))
+        // Esc only finds an English "Cancel" on its own.
+        alert.addButton(withTitle: NativeText.get("cancel", "Cancel")).keyEquivalent = "\u{1b}"
         completionHandler(alert.runModal() == .alertFirstButtonReturn)
     }
 
@@ -159,6 +160,16 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
             NSWorkspace.shared.open(target)
         }
         return nil
+    }
+
+    // The protocol declares the parameter this way.
+    // swiftlint:disable:next implicitly_unwrapped_optional
+    func webView(_ webView: WKWebView, didFinish _: WKNavigation!) {
+        webView.evaluateJavaScript(NativeText.script) { [weak self] result, _ in
+            guard let self, let json = result as? String, NativeText.load(json) else { return }
+            about.reset()
+            MainMenu.install(target: self, appName: "ElixirTorrent")
+        }
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {

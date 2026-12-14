@@ -9,6 +9,7 @@ msgstr ""
 msgid "Actions"
 msgstr "Aktiounen"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:24
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:652
 #, elixir-autogen, elixir-format
 msgid "Add torrent"
@@ -25,6 +26,7 @@ msgstr "Bewerbung"
 msgid "Attempting to reconnect"
 msgstr "Probéiert erëm ze konnektéieren"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:37
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1341
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1358
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1486
@@ -41,6 +43,7 @@ msgstr "Ofbriechen"
 msgid "Language"
 msgstr "Sprooch"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:20
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:658
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:664
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1351
@@ -73,6 +76,7 @@ msgstr "Sidd Dir sécher datt Dir de gewielte Torrent läschen wëllt?"
 msgid "Cannot play this file"
 msgstr "Kann dës Datei net spillen"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:33
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1296
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1748
 #, elixir-autogen, elixir-format
@@ -131,6 +135,7 @@ msgstr "Eroflueden"
 msgid "Drop files here!"
 msgstr "Drop Dateien hei!"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:38
 #: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
@@ -502,6 +507,7 @@ msgstr "Setting the default program is only available in the packaged app."
 msgid "Setting the default program is only available on macOS and Windows."
 msgstr "Setting the default program is only available on macOS and Windows."
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:35
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:670
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:676
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1026
@@ -670,3 +676,103 @@ msgstr "Als Standardprogramm fir .torrent-Dateien astellen, fir datt en Duebelkl
 #, elixir-autogen, elixir-format
 msgid "macOS does not let App Store apps change which app opens magnet links."
 msgstr "macOS erlaabt Appen aus dem App Store net ze änneren, wéi eng App Magnet-Linken opmécht."
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:43
+#, elixir-autogen, elixir-format
+msgid "A neutral BitTorrent client. It does not index, host or recommend content: share only what you have the right to."
+msgstr "En neutralen BitTorrent-Client. En indexéiert, host a recommandéiert keen Inhalt: deelt nëmmen dat, wou Dir d'Recht dozou hutt."
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:19
+#, elixir-autogen, elixir-format
+msgid "About %{app}"
+msgstr "Iwwer %{app}"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:25
+#, elixir-autogen, elixir-format
+msgid "Add Magnet from Clipboard"
+msgstr "Magnet aus der Tëschespäicher derbäisetzen"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:41
+#, elixir-autogen, elixir-format
+msgid "Built with Elixir/OTP, Phoenix LiveView and Swift."
+msgstr "Mat Elixir/OTP, Phoenix LiveView a Swift gebaut."
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:28
+#, elixir-autogen, elixir-format
+msgid "Copy"
+msgstr "Kopéieren"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:27
+#, elixir-autogen, elixir-format
+msgid "Cut"
+msgstr "Ausschneiden"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:26
+#, elixir-autogen, elixir-format
+msgid "Edit"
+msgstr "Änneren"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:40
+#, elixir-autogen, elixir-format
+msgid "Engine:"
+msgstr "Engine:"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:23
+#, elixir-autogen, elixir-format
+msgid "File"
+msgstr "Fichier"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:34
+#, elixir-autogen, elixir-format
+msgid "Help"
+msgstr "Hëllef"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:21
+#, elixir-autogen, elixir-format
+msgid "Hide %{app}"
+msgstr "%{app} verstoppen"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:32
+#, elixir-autogen, elixir-format
+msgid "Minimize"
+msgstr "Miniméieren"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:47
+#, elixir-autogen, elixir-format
+msgid "No analytics, no telemetry. Your data stays on this Mac; trackers and peers see your IP address."
+msgstr "Keng Analysen, keng Telemetrie. Är Donnéeë bleiwen op dësem Mac; Trackeren a Peeren gesinn Är IP-Adress."
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:36
+#, elixir-autogen, elixir-format
+msgid "OK"
+msgstr "OK"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:39
+#, elixir-autogen, elixir-format
+msgid "Open source, MIT License."
+msgstr "Open Source, MIT-Lizenz."
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:29
+#, elixir-autogen, elixir-format
+msgid "Paste"
+msgstr "Asetzen"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:22
+#, elixir-autogen, elixir-format
+msgid "Quit %{app}"
+msgstr "%{app} ophalen"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:30
+#, elixir-autogen, elixir-format
+msgid "Select All"
+msgstr "Alles auswielen"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:50
+#, elixir-autogen, elixir-format
+msgid "Third-Party Licenses"
+msgstr "Lizenze vun Drëtten"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:31
+#, elixir-autogen, elixir-format
+msgid "Window"
+msgstr "Fënster"

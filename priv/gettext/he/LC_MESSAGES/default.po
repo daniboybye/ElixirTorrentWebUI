@@ -9,6 +9,7 @@ msgstr ""
 msgid "Actions"
 msgstr "פעולות"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:24
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:652
 #, elixir-autogen, elixir-format
 msgid "Add torrent"
@@ -25,6 +26,7 @@ msgstr "לִפְנוֹת"
 msgid "Attempting to reconnect"
 msgstr "מנסה להתחבר מחדש"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:37
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1341
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1358
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1486
@@ -41,6 +43,7 @@ msgstr "לְבַטֵל"
 msgid "Language"
 msgstr "שָׂפָה"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:20
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:658
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:664
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1351
@@ -73,6 +76,7 @@ msgstr "האם אתה בטוח שברצונך להסיר את הטורנט שנ�
 msgid "Cannot play this file"
 msgstr "לא ניתן להפעיל את הקובץ הזה"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:33
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1296
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1748
 #, elixir-autogen, elixir-format
@@ -131,6 +135,7 @@ msgstr "מוריד"
 msgid "Drop files here!"
 msgstr "זרוק קבצים כאן!"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:38
 #: lib/elixir_torrent_web_ui_web/components/layouts.ex:53
 #, elixir-autogen, elixir-format
 msgid "Version %{version}"
@@ -504,6 +509,7 @@ msgstr "הגדרת תוכנית ברירת המחדל זמינה רק ביישו
 msgid "Setting the default program is only available on macOS and Windows."
 msgstr "הגדרת תוכנית ברירת המחדל זמינה רק ב-macOS וב-Windows."
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:35
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:670
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:676
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1026
@@ -672,3 +678,103 @@ msgstr "הגדירו כתוכנת ברירת המחדל לקובצי ‎.torrent
 #, elixir-autogen, elixir-format
 msgid "macOS does not let App Store apps change which app opens magnet links."
 msgstr "macOS לא מאפשרת ליישומים מה־App Store לשנות איזה יישום פותח קישורי magnet."
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:43
+#, elixir-autogen, elixir-format
+msgid "A neutral BitTorrent client. It does not index, host or recommend content: share only what you have the right to."
+msgstr "לקוח BitTorrent ניטרלי. הוא לא מאנדקס, לא מארח ולא ממליץ על תוכן: שתפו רק מה שיש לכם זכות לשתף."
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:19
+#, elixir-autogen, elixir-format
+msgid "About %{app}"
+msgstr "אודות %{app}"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:25
+#, elixir-autogen, elixir-format
+msgid "Add Magnet from Clipboard"
+msgstr "הוספת magnet מהלוח"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:41
+#, elixir-autogen, elixir-format
+msgid "Built with Elixir/OTP, Phoenix LiveView and Swift."
+msgstr "נבנה עם Elixir/OTP,‏ Phoenix LiveView ו־Swift."
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:28
+#, elixir-autogen, elixir-format
+msgid "Copy"
+msgstr "העתקה"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:27
+#, elixir-autogen, elixir-format
+msgid "Cut"
+msgstr "גזירה"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:26
+#, elixir-autogen, elixir-format
+msgid "Edit"
+msgstr "עריכה"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:40
+#, elixir-autogen, elixir-format
+msgid "Engine:"
+msgstr "מנוע:"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:23
+#, elixir-autogen, elixir-format
+msgid "File"
+msgstr "קובץ"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:34
+#, elixir-autogen, elixir-format
+msgid "Help"
+msgstr "עזרה"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:21
+#, elixir-autogen, elixir-format
+msgid "Hide %{app}"
+msgstr "הסתרת %{app}"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:32
+#, elixir-autogen, elixir-format
+msgid "Minimize"
+msgstr "מזעור"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:47
+#, elixir-autogen, elixir-format
+msgid "No analytics, no telemetry. Your data stays on this Mac; trackers and peers see your IP address."
+msgstr "בלי אנליטיקה ובלי טלמטריה. הנתונים שלך נשארים ב־Mac הזה; עוקבים ועמיתים רואים את כתובת ה־IP שלך."
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:36
+#, elixir-autogen, elixir-format
+msgid "OK"
+msgstr "אישור"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:39
+#, elixir-autogen, elixir-format
+msgid "Open source, MIT License."
+msgstr "קוד פתוח, רישיון MIT."
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:29
+#, elixir-autogen, elixir-format
+msgid "Paste"
+msgstr "הדבקה"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:22
+#, elixir-autogen, elixir-format
+msgid "Quit %{app}"
+msgstr "סיום %{app}"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:30
+#, elixir-autogen, elixir-format
+msgid "Select All"
+msgstr "בחירת הכול"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:50
+#, elixir-autogen, elixir-format
+msgid "Third-Party Licenses"
+msgstr "רישיונות צד שלישי"
+
+#: lib/elixir_torrent_web_ui/native_strings.ex:31
+#, elixir-autogen, elixir-format
+msgid "Window"
+msgstr "חלון"

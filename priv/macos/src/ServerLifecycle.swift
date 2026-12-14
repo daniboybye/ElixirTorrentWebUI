@@ -182,6 +182,8 @@ actor ServerLifecycle {
 
         #if APP_STORE
             environment["ELIXIR_TORRENT_SANDBOX"] = "1"
+            environment["ELIXIR_TORRENT_SYSTEM_LANGUAGES"] =
+                Locale.preferredLanguages.joined(separator: ",")
             // `HOME` is the container here; its `Downloads` links to the real one.
             environment["ELIXIR_TORRENT_DOWNLOADS"] =
                 URL(fileURLWithPath: NSHomeDirectory())

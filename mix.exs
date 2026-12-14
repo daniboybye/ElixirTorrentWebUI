@@ -10,6 +10,8 @@ defmodule ElixirTorrentWebUI.MixProject do
       elixirc_options: elixirc_options(),
       start_permanent: Mix.env() == :prod,
       aliases: aliases(),
+      # The licenses task in lib/mix calls into Mix.
+      dialyzer: [plt_add_apps: [:mix]],
       deps: deps(),
       usage_rules: usage_rules(),
       lockfile: lockfile(),

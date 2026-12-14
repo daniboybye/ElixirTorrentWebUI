@@ -30,7 +30,9 @@ defmodule ElixirTorrentWebUIWeb.LocaleHook do
 
   @spec resolve_locale(map()) :: String.t()
   defp resolve_locale(session) do
-    case Map.get(session, "locale") do
+    remembered = if UiState.system_locale(), do: nil, else: Map.get(session, "locale")
+
+    case remembered do
       nil -> UiState.get().locale
       locale -> locale
     end

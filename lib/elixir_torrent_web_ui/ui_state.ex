@@ -12,6 +12,7 @@ defmodule ElixirTorrentWebUI.UiState do
   @type t :: %{
           theme: String.t(),
           locale: String.t(),
+          locale_chosen: boolean(),
           download_folder: Path.t(),
           expanded: MapSet.t(String.t())
         }
@@ -41,6 +42,18 @@ defmodule ElixirTorrentWebUI.UiState do
   @spec put_download_folder(Path.t()) :: :ok
   def put_download_folder(folder) when is_binary(folder) do
     GenServer.call(__MODULE__, {:put_download_folder, folder})
+  end
+
+  @doc """
+  The macOS system language, where the launcher passes it: the language to use
+  until the user picks one in Settings. `nil` elsewhere.
+  """
+  @spec system_locale((String.t() -> String.t() | nil)) :: String.t() | nil
+  def system_locale(env \\ &System.get_env/1) do
+    case env.("ELIXIR_TORRENT_SYSTEM_LANGUAGES") do
+      nil -> nil
+      preferred -> Languages.match(String.split(preferred, ",", trim: true))
+    end
   end
 
   @spec default_download_folder() :: Path.t()
@@ -108,7 +121,8 @@ defmodule ElixirTorrentWebUI.UiState do
   @impl GenServer
   def handle_call({:put_locale, locale}, _from, state) do
     locale = normalize_locale(locale)
-    {:reply, :ok, persist(%{state | locale: locale})}
+    chosen = state.locale_chosen or locale != state.locale
+    {:reply, :ok, persist(%{state | locale: locale, locale_chosen: chosen})}
   end
 
   @impl GenServer
@@ -129,6 +143,7 @@ defmodule ElixirTorrentWebUI.UiState do
     payload = %{
       "theme" => state.theme,
       "locale" => state.locale,
+      "locale_chosen" => state.locale_chosen,
       "download_folder" => state.download_folder,
       "expanded" => MapSet.to_list(state.expanded)
     }
@@ -150,9 +165,12 @@ defmodule ElixirTorrentWebUI.UiState do
   defp decode(body) do
     with {:ok, decoded} <- Jason.decode(body),
          {:ok, theme, locale, download_folder, expanded} <- decode_fields(decoded) do
+      chosen = decoded["locale_chosen"] == true
+
       %{
         theme: theme,
-        locale: locale,
+        locale: if(chosen, do: locale, else: system_locale() || locale),
+        locale_chosen: chosen,
         download_folder: download_folder,
         expanded: MapSet.new(expanded)
       }
@@ -197,7 +215,8 @@ defmodule ElixirTorrentWebUI.UiState do
   defp default do
     %{
       theme: @default_theme,
-      locale: @default_locale,
+      locale: system_locale() || @default_locale,
+      locale_chosen: false,
       download_folder: default_download_folder(),
       expanded: MapSet.new()
     }
