@@ -71,9 +71,13 @@ cp "$ROOT/priv/macos/Info.plist" "$APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${VERSION}" "$APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${VERSION}" "$APP/Contents/Info.plist"
 
+# One source for the deployment target: what Info.plist promises.
+MIN_MACOS="$(/usr/libexec/PlistBuddy -c "Print :LSMinimumSystemVersion" "$ROOT/priv/macos/Info.plist")"
+
 echo "==> Compiling native Dock launcher…"
 swiftc "$ROOT"/priv/macos/src/*.swift \
   -o "$APP/Contents/MacOS/${EXECUTABLE_NAME}" \
+  -target "${ARCH}-apple-macos${MIN_MACOS}" \
   -framework AppKit \
   -framework IOKit \
   -framework WebKit \

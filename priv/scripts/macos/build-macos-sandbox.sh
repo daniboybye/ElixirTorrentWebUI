@@ -45,6 +45,7 @@ for nif in "$CRYPTO_DIR"/*.so; do
   [[ -z "$dep" ]] && continue
   cp -f "$dep" "$CRYPTO_DIR/"
   chmod u+w "$CRYPTO_DIR/$(basename "$dep")"
+  install_name_tool -id "@loader_path/$(basename "$dep")" "$CRYPTO_DIR/$(basename "$dep")"
   install_name_tool -change "$dep" "@loader_path/$(basename "$dep")" "$nif"
 done
 
