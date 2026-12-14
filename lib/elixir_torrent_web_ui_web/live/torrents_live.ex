@@ -655,7 +655,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
 
             <.theme_toggle theme={@theme} locale={@locale} />
 
-            <div class="tooltip tooltip-bottom" data-tip={gettext("Settings")}>
+            <div class="tooltip tooltip-bottom tooltip-end" data-tip={gettext("Settings")}>
               <button
                 type="button"
                 id="open-settings"
@@ -667,7 +667,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
               </button>
             </div>
 
-            <div class="tooltip tooltip-bottom" data-tip={gettext("Report a problem")}>
+            <div class="tooltip tooltip-bottom tooltip-end" data-tip={gettext("Report a problem")}>
               <button
                 type="button"
                 id="open-report"
@@ -1027,7 +1027,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           </p>
         </div>
         <div class="mt-1 flex shrink-0 items-center gap-1">
-          <div class="tooltip tooltip-top" data-tip={gettext("Report a problem")}>
+          <div class="tooltip tooltip-top tooltip-end" data-tip={gettext("Report a problem")}>
             <button
               type="button"
               id={"torrent-report-#{@torrent.id}"}
@@ -1039,7 +1039,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
               <.icon name="hero-flag" class="size-5" />
             </button>
           </div>
-          <div class="tooltip tooltip-top" data-tip={gettext("Show Folder")}>
+          <div class="tooltip tooltip-top tooltip-end" data-tip={gettext("Show Folder")}>
             <button
               type="button"
               id={"torrent-folder-#{@torrent.id}"}
@@ -1051,7 +1051,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
               <.icon name="hero-folder-open" class="size-5" />
             </button>
           </div>
-          <div class="tooltip tooltip-top" data-tip={gettext("Remove Torrent")}>
+          <div class="tooltip tooltip-top tooltip-end" data-tip={gettext("Remove Torrent")}>
             <button
               type="button"
               id={"torrent-remove-#{@torrent.id}"}
@@ -1064,7 +1064,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             </button>
           </div>
           <div
-            class="tooltip tooltip-top"
+            class="tooltip tooltip-top tooltip-end"
             data-tip={
               if(@expanded, do: gettext("Hide Torrent Files"), else: gettext("Show Torrent Files"))
             }
@@ -2077,7 +2077,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
   @spec theme_toggle(map()) :: Phoenix.LiveView.Rendered.t()
   defp theme_toggle(assigns) do
     ~H"""
-    <div class="tooltip tooltip-bottom" data-tip={gettext("Toggle theme")}>
+    <div class="tooltip tooltip-bottom tooltip-end" data-tip={gettext("Toggle theme")}>
       <button
         type="button"
         id="toggle-theme"

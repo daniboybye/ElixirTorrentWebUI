@@ -122,6 +122,8 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
             defer: false
         )
         created.title = "ElixirTorrent"
+        // Narrower than this the page's rows no longer fit.
+        created.contentMinSize = NSSize(width: 400, height: 300)
         // The title bar takes the page's own colour, so the window buttons
         // read as part of the content.
         created.titlebarAppearsTransparent = true
