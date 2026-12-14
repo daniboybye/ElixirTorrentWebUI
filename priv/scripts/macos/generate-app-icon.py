@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[3]
 MACOS = ROOT / "priv" / "macos"
@@ -20,76 +20,114 @@ ICON_BUNDLE = MACOS / "AppIcon.icon"
 ICON_ASSETS = ICON_BUNDLE / "Assets"
 
 SIZE = 1024
-PURPLE = (94, 45, 145)
+# Brand purple; also the Liquid Glass fill behind the bitmap layer.
+PURPLE = (124, 43, 217)
 PURPLE_RGBA = (*PURPLE, 255)
-LETTER_TARGET_WIDTH_RATIO = 0.64
+
+# Artwork is described on a 100x100 grid (full-bleed square; macOS masks it).
+GRID = 100
+# Diagonal background gradient: violet -> purple -> magenta.
+GRADIENT_STOPS = [
+    (0.0, (139, 92, 246)),
+    (0.6, (124, 43, 217)),
+    (1.0, (176, 36, 158)),
+]
+# Soft top-left highlight (white, fading out).
+HIGHLIGHT_CENTER = (0.3, 0.1)
+HIGHLIGHT_RADIUS = 0.8
+HIGHLIGHT_ALPHA = 0.3
+# "T" whose stem ends in a download arrow. Shapes are filled and then
+# outlined with GLYPH_OUTLINE so every corner comes out softly rounded.
+GLYPH_BAR = (20, 20, 80, 34, 3)  # x0, y0, x1, y1, corner radius
+GLYPH_STEM = (42.5, 30, 57.5, 64)
+GLYPH_ARROW = [(28, 60), (72, 60), (50, 82)]
+GLYPH_OUTLINE = 4
+SHADOW_OFFSET_Y = 2
+SHADOW_BLUR = 2
+SHADOW_RGBA = (42, 6, 64, 115)
+# Render big, then downsample: Pillow's polygons are not anti-aliased.
+SUPERSAMPLE = 4
+GRADIENT_RES = 256
 
 
-def letter_target_width_ratio(size: int) -> float:
-    if size <= 24:
-        return 0.48
-    if size <= 48:
-        return 0.52
-    if size <= 128:
-        return 0.58
-    return LETTER_TARGET_WIDTH_RATIO
+def lerp_color(stops: list[tuple[float, tuple[int, int, int]]], t: float) -> tuple[int, int, int]:
+    t = min(1.0, max(0.0, t))
+    for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
+        if t <= t1:
+            k = 0.0 if t1 == t0 else (t - t0) / (t1 - t0)
+            return tuple(round(a + (b - a) * k) for a, b in zip(c0, c1))
+    return stops[-1][1]
 
 
-def load_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    candidates = [
-        "/System/Library/Fonts/Supplemental/Arial Black.ttf",
-        "/Library/Fonts/Arial Black.ttf",
-    ]
-    for path in candidates:
-        if Path(path).exists():
-            return ImageFont.truetype(path, size=size)
-    return ImageFont.load_default()
+def background(size: int) -> Image.Image:
+    res = GRADIENT_RES
+    grad = Image.new("RGB", (res, res))
+    grad.putdata(
+        [lerp_color(GRADIENT_STOPS, (x + y) / (2 * (res - 1))) for y in range(res) for x in range(res)]
+    )
+    img = grad.resize((size, size), Image.Resampling.BICUBIC).convert("RGBA")
+
+    cx, cy = HIGHLIGHT_CENTER
+    alpha = Image.new("L", (res, res))
+    alpha.putdata(
+        [
+            round(255 * HIGHLIGHT_ALPHA * max(0.0, 1 - ((x / res - cx) ** 2 + (y / res - cy) ** 2) ** 0.5 / HIGHLIGHT_RADIUS))
+            for y in range(res)
+            for x in range(res)
+        ]
+    )
+    white = Image.new("RGBA", (size, size), (255, 255, 255, 255))
+    white.putalpha(alpha.resize((size, size), Image.Resampling.BICUBIC))
+    return Image.alpha_composite(img, white)
 
 
-def letter_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    target_width = size * letter_target_width_ratio(size)
-    min_font = max(6, int(size * 0.35))
-    font_size = max(min_font, int(700 * size / SIZE))
-    probe = ImageDraw.Draw(Image.new("RGBA", (size, size)))
+def glyph_mask(size: int) -> Image.Image:
+    u = size / GRID
+    mask = Image.new("L", (size, size), 0)
+    draw = ImageDraw.Draw(mask)
+    w = GLYPH_OUTLINE * u
+    r = w / 2
 
-    for _ in range(24):
-        font = load_font(font_size)
-        bbox = probe.textbbox((0, 0), "T", font=font)
-        width = bbox[2] - bbox[0]
-        if width <= 0:
-            break
-        if abs(width - target_width) < size * 0.02:
-            break
-        font_size = max(min_font, int(font_size * (target_width / width)))
+    x0, y0, x1, y1, radius = GLYPH_BAR
+    draw.rounded_rectangle(
+        (x0 * u - r, y0 * u - r, x1 * u + r, y1 * u + r), radius=(radius * u + r), fill=255
+    )
+    sx0, sy0, sx1, sy1 = GLYPH_STEM
+    draw.rectangle((sx0 * u - r, sy0 * u - r, sx1 * u + r, sy1 * u + r), fill=255)
 
-    return load_font(font_size)
-
-
-def draw_letter(draw: ImageDraw.ImageDraw, size: int) -> None:
-    font = letter_font(size)
-    cx = cy = size / 2
-    # Slight upward nudge for optical centering at larger sizes only.
-    if size > 48:
-        cy -= size * 0.02
-    draw.text((cx, cy), "T", font=font, fill=(255, 255, 255, 255), anchor="mm")
+    pts = [(x * u, y * u) for x, y in GLYPH_ARROW]
+    draw.polygon(pts, fill=255)
+    # Round-joined outline: a thick quad along each edge plus a disc per corner
+    # (Pillow's wide-line joins leave notches at sharp angles).
+    for (ax, ay), (bx, by) in zip(pts, pts[1:] + pts[:1]):
+        length = ((bx - ax) ** 2 + (by - ay) ** 2) ** 0.5
+        nx, ny = -(by - ay) / length * r, (bx - ax) / length * r
+        draw.polygon([(ax + nx, ay + ny), (bx + nx, by + ny), (bx - nx, by - ny), (ax - nx, ay - ny)], fill=255)
+    for x, y in pts:
+        draw.ellipse((x - r, y - r, x + r, y + r), fill=255)
+    return mask
 
 
 def render_icon_bitmap(size: int) -> Image.Image:
-    """App icon: Arial Black T on purple background."""
-    img = Image.new("RGBA", (size, size), PURPLE_RGBA)
-    draw = ImageDraw.Draw(img)
-    draw_letter(draw, size)
-    return img
+    """App icon: white T-with-download-arrow on a violet/magenta gradient."""
+    u = size / GRID
+    img = background(size)
+    mask = glyph_mask(size)
+
+    shadow = Image.new("RGBA", (size, size), SHADOW_RGBA[:3] + (0,))
+    shadow_alpha = Image.new("L", (size, size), 0)
+    shadow_alpha.paste(mask, (0, round(SHADOW_OFFSET_Y * u)))
+    shadow_alpha = shadow_alpha.filter(ImageFilter.GaussianBlur(SHADOW_BLUR * u))
+    shadow.putalpha(shadow_alpha.point(lambda a: a * SHADOW_RGBA[3] // 255))
+    img = Image.alpha_composite(img, shadow)
+
+    glyph = Image.new("RGBA", (size, size), (255, 255, 255, 255))
+    glyph.putalpha(mask)
+    return Image.alpha_composite(img, glyph)
 
 
 def render_icon(size: int) -> Image.Image:
-    if size <= 48:
-        scale = 4 if size <= 16 else 2
-        return render_icon_bitmap(size * scale).resize(
-            (size, size),
-            Image.Resampling.LANCZOS,
-        )
-    return render_icon_bitmap(size)
+    return render_icon_bitmap(size * SUPERSAMPLE).resize((size, size), Image.Resampling.LANCZOS)
 
 
 def extended_srgb(color: tuple[int, ...]) -> str:
@@ -128,7 +166,7 @@ def build_icns() -> None:
 
 
 def write_icon_bundle() -> None:
-    """Emit AppIcon.icon for macOS 26 Liquid Glass (full purple + T bitmap)."""
+    """Emit AppIcon.icon for macOS 26 Liquid Glass (full gradient + glyph bitmap)."""
     if ICON_BUNDLE.exists():
         for child in ICON_BUNDLE.rglob("*"):
             if child.is_file():
