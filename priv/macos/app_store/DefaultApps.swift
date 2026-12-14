@@ -1,38 +1,29 @@
 import AppKit
 import UniformTypeIdentifiers
 
-/// Runs in the app, one system question after the other. Asking for what is
-/// already ours is skipped, so it asks nothing twice.
+/// Runs in the app, which is what shows macOS's question to the user.
+///
+/// Only `.torrent` files: macOS refuses a sandboxed app any change of the app
+/// that opens a URL scheme such as `magnet`, without saying so to the caller.
 @MainActor
 enum DefaultAppsRegistration {
     private static var isRunning = false
 
     static func run() {
-        guard !isRunning, let identifier = Bundle.main.bundleIdentifier else { return }
+        guard !isRunning, let identifier = Bundle.main.bundleIdentifier,
+            !DefaultApps.opensTorrentFiles(identifier)
+        else { return }
         isRunning = true
         NSApp.activate()
 
         Task {
-            let workspace = NSWorkspace.shared
-            let app = Bundle.main.bundleURL
-
-            if !DefaultApps.opensTorrentFiles(identifier) {
-                do {
-                    try await workspace.setDefaultApplication(at: app, toOpen: DefaultApps.torrentFileType)
-                } catch {
-                    launcherLog("Default for .torrent files not changed: \(error.localizedDescription)")
-                }
-            }
-
-            if !DefaultApps.opensMagnetLinks(identifier) {
-                do {
-                    try await workspace.setDefaultApplication(
-                        at: app,
-                        toOpenURLsWithScheme: DefaultApps.magnetScheme
-                    )
-                } catch {
-                    launcherLog("Default for magnet links not changed: \(error.localizedDescription)")
-                }
+            do {
+                try await NSWorkspace.shared.setDefaultApplication(
+                    at: Bundle.main.bundleURL,
+                    toOpen: DefaultApps.torrentFileType
+                )
+            } catch {
+                launcherLog("Default for .torrent files not changed: \(error.localizedDescription)")
             }
 
             isRunning = false
@@ -44,7 +35,7 @@ enum DefaultAppsRegistration {
 ///
 /// The legacy `LSSetDefault…` calls the DMG app uses set only the viewer role
 /// and leave the handler macOS actually opens files with. `NSWorkspace` sets
-/// the real default, and macOS asks the user to confirm each change.
+/// the real default, and macOS asks the user to confirm the change.
 enum DefaultApps {
     static let magnetScheme = "magnet"
 

@@ -158,6 +158,14 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
   end
 
   @impl Phoenix.LiveView
+  def handle_event("close_top_dialog", _params, socket) do
+    case top_dialog_close_event(socket.assigns) do
+      nil -> {:noreply, socket}
+      event -> handle_event(event, %{}, socket)
+    end
+  end
+
+  @impl Phoenix.LiveView
   def handle_event("close_remove_dialog", _params, socket) do
     {:noreply, assign(socket, :remove_dialog, nil)}
   end
@@ -376,7 +384,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
         # for the launcher to notify us rather than asking again on a timer
         # — see `await_default_handler/1` for why this has to be async.
         socket =
-          if DefaultHandler.both_default?(status) do
+          if DefaultHandler.settled?(status) do
             socket
           else
             await_default_handler(socket)
@@ -718,6 +726,13 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
         issue_url={build_report_url(@report_form, assigns)}
       />
       <.media_player_modal player={@player} />
+      <%!-- Listens only while a dialog is open. --%>
+      <div
+        :if={top_dialog_close_event(assigns)}
+        id="dialog-escape"
+        phx-window-keydown="close_top_dialog"
+        phx-key="Escape"
+      />
     </Layouts.app>
 
     <div
@@ -1346,6 +1361,8 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           </button>
         </div>
 
+        <.magnet_limit_note status={@default_handler} />
+
         <div
           :if={default_handler_banner?(@default_handler)}
           id="settings-default-handler-banner"
@@ -1364,9 +1381,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
                   )}
                 </p>
                 <p class="mt-1 text-xs text-base-content/70">
-                  {gettext(
-                    "Set as the default program for .torrent files and magnet links so double-clicking or clicking a link opens them here."
-                  )}
+                  {default_handler_text(@default_handler)}
                 </p>
               </div>
             </div>
@@ -1766,6 +1781,17 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
     """
   end
 
+  # The dialogs share one layer, so the one rendered last is on top.
+  @spec top_dialog_close_event(map()) :: String.t() | nil
+  defp top_dialog_close_event(%{player: player}) when not is_nil(player), do: "close_player"
+  defp top_dialog_close_event(%{report_open: true}), do: "close_report"
+  defp top_dialog_close_event(%{settings_open: true}), do: "close_settings"
+
+  defp top_dialog_close_event(%{remove_dialog: dialog}) when not is_nil(dialog),
+    do: "close_remove_dialog"
+
+  defp top_dialog_close_event(_assigns), do: nil
+
   @spec removed_flash(String.t(), boolean()) :: String.t()
   defp removed_flash(name, true),
     do: gettext("Removed torrent and data: %{name}", name: name)
@@ -1810,6 +1836,32 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
   defp default_handler_prompt?(_status, true), do: false
   defp default_handler_prompt?(status, false), do: DefaultHandler.needs_prompt?(status)
 
+  @spec default_handler_text(DefaultHandler.status()) :: String.t()
+  defp default_handler_text(status) do
+    if DefaultHandler.magnet_settable?(status),
+      do:
+        gettext(
+          "Set as the default program for .torrent files and magnet links so double-clicking or clicking a link opens them here."
+        ),
+      else:
+        gettext(
+          "Set as the default program for .torrent files so double-clicking one opens it here."
+        )
+  end
+
+  attr :status, :map, required: true
+
+  defp magnet_limit_note(assigns) do
+    ~H"""
+    <p
+      :if={@status.supported and not @status.magnet and not DefaultHandler.magnet_settable?(@status)}
+      class="mt-1 text-xs text-base-content/70"
+    >
+      {gettext("macOS does not let App Store apps change which app opens magnet links.")}
+    </p>
+    """
+  end
+
   attr :status, :map, required: true
   attr :dismissed, :boolean, required: true
 
@@ -1828,10 +1880,9 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             {gettext("Make %{app} your default torrent app", app: ElixirTorrentWebUI.AppName.get())}
           </p>
           <p class="mt-1 text-xs text-base-content/70">
-            {gettext(
-              "Set as the default program for .torrent files and magnet links so double-clicking or clicking a link opens them here."
-            )}
+            {default_handler_text(@status)}
           </p>
+          <.magnet_limit_note status={@status} />
         </div>
       </div>
       <div class="flex shrink-0 items-center gap-2">

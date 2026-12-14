@@ -35,8 +35,14 @@ enum LauncherCLI: Sendable {
             // the change — the caller is notified by this process exiting
             // with fresh status, rather than re-invoking `--check-defaults`
             // on a fixed timer.
+            #if APP_STORE
+            // macOS changes the default only once the user answers its question.
+            let timeout = 120.0
+            #else
+            let timeout = 15.0
+            #endif
             let status = DefaultHandlerCoordinator.awaitStatus(
-                timeoutSeconds: 15,
+                timeoutSeconds: timeout,
                 until: { $0.bothDefault }
             )
             print(status.jsonPayload())

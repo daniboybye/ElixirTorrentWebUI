@@ -9,12 +9,12 @@ msgstr ""
 msgid "Actions"
 msgstr "행위"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:644
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:652
 #, elixir-autogen, elixir-format
 msgid "Add torrent"
 msgstr "토렌트 추가"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1478
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1493
 #, elixir-autogen, elixir-format
 msgid "Apply"
 msgstr "적용하다"
@@ -25,25 +25,25 @@ msgstr "적용하다"
 msgid "Attempting to reconnect"
 msgstr "다시 연결을 시도하는 중"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1326
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1343
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1471
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1507
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1524
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1683
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1851
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1341
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1358
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1486
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1522
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1539
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1698
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1902
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "취소"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1386
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1401
 #, elixir-autogen, elixir-format
 msgid "Language"
 msgstr "언어"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:650
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:656
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1336
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:658
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:664
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1351
 #, elixir-autogen, elixir-format
 msgid "Settings"
 msgstr "설정"
@@ -63,38 +63,38 @@ msgstr "인터넷을 찾을 수 없습니다"
 msgid "close"
 msgstr "닫다"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1740
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1755
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to remove the selected torrent?"
 msgstr "선택한 토렌트를 삭제하시겠습니까?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:182
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:190
 #, elixir-autogen, elixir-format
 msgid "Cannot play this file"
 msgstr "이 파일을 재생할 수 없습니다"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1281
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1733
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1296
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1748
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr "닫다"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1721
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1736
 #, elixir-autogen, elixir-format
 msgid "Close dialog"
 msgstr "대화상자 닫기"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1265
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1280
 #, elixir-autogen, elixir-format
 msgid "Close player"
 msgstr "플레이어 닫기"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1927
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1978
 #, elixir-autogen, elixir-format
 msgid "Connecting"
 msgstr "연결 중"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:264
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:272
 #, elixir-autogen, elixir-format
 msgid "Could not open folder in Finder"
 msgstr "Finder에서 폴더를 열 수 없습니다."
@@ -104,29 +104,29 @@ msgstr "Finder에서 폴더를 열 수 없습니다."
 msgid "Creator:"
 msgstr "창조자:"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1118
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1133
 #, elixir-autogen, elixir-format
 msgid "Date Added"
 msgstr "추가된 날짜"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1141
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1156
 #, elixir-autogen, elixir-format
 msgid "Download"
 msgstr "다운로드"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:939
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1173
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:954
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1188
 #, elixir-autogen, elixir-format
 msgid "Downloaded"
 msgstr "다운로드됨"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1929
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1980
 #, elixir-autogen, elixir-format
 msgid "Downloading"
 msgstr "다운로드 중"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:727
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:744
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:742
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:759
 #, elixir-autogen, elixir-format
 msgid "Drop files here!"
 msgstr "여기에 파일을 드롭하세요!"
@@ -137,187 +137,187 @@ msgid "Version %{version}"
 msgstr "버전 %{version}"
 
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:138
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:590
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:598
 #, elixir-autogen, elixir-format
 msgid "Failed to add torrent: %{reason}"
 msgstr "토렌트 추가 실패: %{reason}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1050
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1062
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1065
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1077
 #, elixir-autogen, elixir-format
 msgid "Hide Torrent Files"
 msgstr "토렌트 파일 숨기기"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1928
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1979
 #, elixir-autogen, elixir-format
 msgid "Idle"
 msgstr "게으른"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1139
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1154
 #, elixir-autogen, elixir-format
 msgid "Name"
 msgstr "이름"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:528
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:567
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:597
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:536
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:575
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:605
 #, elixir-autogen, elixir-format
 msgid "Only .torrent files are allowed"
 msgstr ".torrent 파일만 허용됩니다."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:729
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:747
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:744
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:762
 #, elixir-autogen, elixir-format
 msgid "Only `.torrent` files accepted"
 msgstr "`.torrent` 파일만 허용됩니다."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1241
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1256
 #, elixir-autogen, elixir-format
 msgid "Play %{name}"
 msgstr "%{name} 재생"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1035
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1042
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1752
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1050
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1057
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1767
 #, elixir-autogen, elixir-format
 msgid "Remove Torrent"
 msgstr "토렌트 제거"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1761
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1776
 #, elixir-autogen, elixir-format
 msgid "Remove Torrent + Data"
 msgstr "토렌트 + 데이터 제거"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1726
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1741
 #, elixir-autogen, elixir-format
 msgid "Remove Torrent?"
 msgstr "토렌트를 제거하시겠습니까?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1771
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1797
 #, elixir-autogen, elixir-format
 msgid "Removed torrent and data: %{name}"
 msgstr "삭제된 토렌트 및 데이터: %{name}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1773
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1799
 #, elixir-autogen, elixir-format
 msgid "Removed torrent: %{name}"
 msgstr "삭제된 토렌트: %{name}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1926
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1977
 #, elixir-autogen, elixir-format
 msgid "Seeding"
 msgstr "파종"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1023
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1030
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1038
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1045
 #, elixir-autogen, elixir-format
 msgid "Show Folder"
 msgstr "폴더 표시"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:261
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:269
 #, elixir-autogen, elixir-format
 msgid "Show Folder is only available on macOS"
 msgstr "폴더 표시는 macOS에서만 사용할 수 있습니다."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1050
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1062
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1065
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1077
 #, elixir-autogen, elixir-format
 msgid "Show Torrent Files"
 msgstr "토렌트 파일 표시"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1140
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1155
 #, elixir-autogen, elixir-format
 msgid "Size"
 msgstr "크기"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:728
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:743
 #, elixir-autogen, elixir-format
 msgid "This file type is not supported"
 msgstr "이 파일 형식은 지원되지 않습니다."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:2021
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:2027
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:2072
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:2078
 #, elixir-autogen, elixir-format
 msgid "Toggle theme"
 msgstr "테마 전환"
 
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:129
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:582
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:590
 #, elixir-autogen, elixir-format
 msgid "Torrent added: %{name}"
 msgstr "추가된 토렌트: %{name}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1124
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1139
 #, elixir-autogen, elixir-format
 msgid "Total Files"
 msgstr "총 파일 수"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1130
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1145
 #, elixir-autogen, elixir-format
 msgid "Total Size"
 msgstr "전체 크기"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:687
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:695
 #, elixir-autogen, elixir-format
 msgid "Drag and drop a `.torrent` file here, or"
 msgstr "`.torrent` 파일을 여기에 끌어다 놓거나"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:228
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:236
 #, elixir-autogen, elixir-format
 msgid "Failed to remove torrent: %{reason}"
 msgstr "토렌트 제거 실패: %{reason}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:943
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:958
 #, elixir-autogen, elixir-format
 msgid "All-time bytes downloaded"
 msgstr "누적 다운로드 바이트"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:954
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:969
 #, elixir-autogen, elixir-format
 msgid "All-time bytes uploaded"
 msgstr "누적 업로드 바이트"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1421
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1436
 #, elixir-autogen, elixir-format
 msgid "Change"
 msgstr "변경"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:305
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:313
 #, elixir-autogen, elixir-format
 msgid "Choose Folder is only available on macOS"
 msgstr "폴더 선택은 macOS에서만 사용할 수 있습니다."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:311
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:319
 #, elixir-autogen, elixir-format
 msgid "Could not choose download folder"
 msgstr "다운로드 폴더를 선택할 수 없습니다."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:967
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:982
 #, elixir-autogen, elixir-format
 msgid "Current download speed"
 msgstr "현재 다운로드 속도"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:973
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:988
 #, elixir-autogen, elixir-format
 msgid "Current upload speed"
 msgstr "현재 업로드 속도"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1405
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1420
 #, elixir-autogen, elixir-format
 msgid "Default download folder"
 msgstr "기본 다운로드 폴더"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:962
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:977
 #, elixir-autogen, elixir-format
 msgid "Speed"
 msgstr "속도"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:935
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:950
 #, elixir-autogen, elixir-format
 msgid "Transfer statistics"
 msgstr "전송 통계"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:950
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:965
 #, elixir-autogen, elixir-format
 msgid "Uploaded"
 msgstr "업로드됨"
@@ -327,7 +327,7 @@ msgstr "업로드됨"
 msgid "Could not download metadata from any peer"
 msgstr "어느 피어에서도 메타데이터를 다운로드할 수 없습니다"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:477
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:485
 #, elixir-autogen, elixir-format
 msgid "Could not read clipboard"
 msgstr "클립보드를 읽을 수 없습니다"
@@ -342,7 +342,7 @@ msgstr "다운로드한 메타데이터가 마그넷 해시와 일치하지 않�
 msgid "Failed to add magnet: %{reason}"
 msgstr "마그넷 추가 실패: %{reason}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:494
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:502
 #, elixir-autogen, elixir-format
 msgid "Fetching metadata from peers…"
 msgstr "피어에서 메타데이터를 가져오는 중…"
@@ -379,7 +379,7 @@ msgstr "마그넷 링크에 info hash(xt=)가 없습니다"
 msgid "Magnet metadata fetch already in progress"
 msgstr "마그넷 메타데이터를 이미 가져오는 중입니다"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:701
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:709
 #, elixir-autogen, elixir-format
 msgid "No active torrents. Add a `.torrent` file or magnet link to start downloading."
 msgstr "활성 토렌트가 없습니다. 다운로드를 시작하려면 `.torrent` 파일 또는 마그넷 링크를 추가하세요."
@@ -389,18 +389,18 @@ msgstr "활성 토렌트가 없습니다. 다운로드를 시작하려면 `.torr
 msgid "Not a magnet link"
 msgstr "마그넷 링크가 아닙니다"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:490
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:498
 #, elixir-autogen, elixir-format
 msgid "Not a valid magnet link"
 msgstr "유효한 마그넷 링크가 아닙니다"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:487
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:495
 #, elixir-autogen, elixir-format
 msgid "Paste a magnet link"
 msgstr "마그넷 링크 붙여넣기"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:633
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:635
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:641
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:643
 #, elixir-autogen, elixir-format
 msgid "Paste magnet & Go"
 msgstr "마그넷 붙여넣고 시작"
@@ -425,239 +425,248 @@ msgstr "토렌트 프로세스는 시작되었지만 메타데이터가 아직 �
 msgid "Trackers returned no peers — try again later"
 msgstr "트래커에서 피어를 반환하지 않았습니다 — 나중에 다시 시도하세요"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:692
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:700
 #, elixir-autogen, elixir-format
 msgid "click to add"
 msgstr "클릭하여 추가"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1428
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1443
 #, elixir-autogen, elixir-format
 msgid "Lifetime transfer statistics"
 msgstr "누적 전송 통계"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1440
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1455
 #, elixir-autogen, elixir-format
 msgid "Reset Statistics"
 msgstr "통계 초기화"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1431
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1446
 #, elixir-autogen, elixir-format
 msgid "Reset downloaded and uploaded totals for this device."
 msgstr "이 기기의 다운로드 및 업로드 누적값을 초기화합니다."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1437
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1452
 #, elixir-autogen, elixir-format
 msgid "Reset lifetime transfer statistics?"
 msgstr "누적 전송 통계를 초기화하시겠습니까?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:340
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:348
 #, elixir-autogen, elixir-format
 msgid "Transfer statistics reset"
 msgstr "전송 통계가 초기화되었습니다"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:196
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:204
 #, elixir-autogen, elixir-format
 msgid "Could not open this image"
 msgstr "이 이미지를 열 수 없습니다"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1242
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1257
 #, elixir-autogen, elixir-format
 msgid "Open image %{name}"
 msgstr "이미지 %{name} 열기"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:368
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:376
 #, elixir-autogen, elixir-format
 msgid "Confirm %{app} in the system dialog to finish setting the default."
 msgstr "기본값 설정을 완료하려면 시스템 대화 상자에서 %{app}을 확인하세요."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:404
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:412
 #, elixir-autogen, elixir-format
 msgid "Could not set as default program"
 msgstr "기본 프로그램으로 설정할 수 없습니다"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1362
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1828
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1379
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1880
 #, elixir-autogen, elixir-format
 msgid "Make %{app} your default torrent app"
 msgstr "%{app}을 기본 토렌트 앱으로 설정하세요"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1379
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1844
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1394
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1895
 #, elixir-autogen, elixir-format
 msgid "Set as default"
 msgstr "기본값으로 설정"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1367
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1831
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1843
 #, elixir-autogen, elixir-format
 msgid "Set as the default program for .torrent files and magnet links so double-clicking or clicking a link opens them here."
 msgstr ".torrent 파일 및 magnet 링크의 기본 프로그램으로 설정하면 두 번 클릭하거나 링크를 클릭할 때 여기에서 열립니다."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:392
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:400
 #, elixir-autogen, elixir-format
 msgid "Setting the default program is only available in the packaged app."
 msgstr "기본 프로그램 설정은 패키지된 앱에서만 사용할 수 있습니다."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:400
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:408
 #, elixir-autogen, elixir-format
 msgid "Setting the default program is only available on macOS and Windows."
 msgstr "기본 프로그램 설정은 macOS 및 Windows에서만 사용할 수 있습니다."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:662
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:668
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1011
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1018
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1517
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:670
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:676
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1026
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1033
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1532
 #, elixir-autogen, elixir-format
 msgid "Report a problem"
 msgstr "문제 신고"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1938
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1989
 #, elixir-autogen, elixir-format
 msgid "App crashed or froze"
 msgstr "앱이 충돌하거나 멈췄어요"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1576
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1591
 #, elixir-autogen, elixir-format
 msgid "Attach a .torrent file or paste a magnet link so we can reproduce the problem."
 msgstr "문제를 재현할 수 있도록 .torrent 파일을 첨부하거나 마그넷 링크를 붙여넣으세요."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1573
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1588
 #, elixir-autogen, elixir-format
 msgid "Attach a torrent (optional)"
 msgstr "토렌트 첨부 (선택 사항)"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1632
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1647
 #, elixir-autogen, elixir-format
 msgid "Choose .torrent…"
 msgstr ".torrent 선택…"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1541
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1556
 #, elixir-autogen, elixir-format
 msgid "Choose a category…"
 msgstr "카테고리 선택…"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:561
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:569
 #, elixir-autogen, elixir-format
 msgid "Could not read that .torrent file"
 msgstr "해당 .torrent 파일을 읽을 수 없습니다"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1558
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1573
 #, elixir-autogen, elixir-format
 msgid "Describe what happened"
 msgstr "무슨 일이 있었는지 설명해 주세요"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1586
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1601
 #, elixir-autogen, elixir-format
 msgid "From this torrent"
 msgstr "이 토렌트에서"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1936
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1987
 #, elixir-autogen, elixir-format
 msgid "Metadata never arrives"
 msgstr "메타데이터가 도착하지 않음"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1935
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1986
 #, elixir-autogen, elixir-format
 msgid "No peers are found"
 msgstr "피어를 찾을 수 없음"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1665
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1680
 #, elixir-autogen, elixir-format
 msgid "Nothing is sent from this app. Clicking Open GitHub opens the URL in your browser so you can review and submit."
 msgstr "이 앱에서는 아무것도 전송되지 않습니다. \"GitHub 열기\"를 클릭하면 브라우저에서 URL이 열려 검토 후 제출할 수 있습니다."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1694
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1709
 #, elixir-autogen, elixir-format
 msgid "Open GitHub issue"
 msgstr "GitHub issue 열기"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1937
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1988
 #, elixir-autogen, elixir-format
 msgid "Play or preview does not work"
 msgstr "재생 또는 미리보기가 작동하지 않음"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1658
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1673
 #, elixir-autogen, elixir-format
 msgid "Preview what will be sent"
 msgstr "전송될 내용 미리보기"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1622
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1637
 #, elixir-autogen, elixir-format
 msgid "Remove"
 msgstr "제거"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1940
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1991
 #, elixir-autogen, elixir-format
 msgid "Something else"
 msgstr "기타"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1933
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1984
 #, elixir-autogen, elixir-format
 msgid "Torrent is not downloading"
 msgstr "토렌트가 다운로드되지 않음"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1934
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1985
 #, elixir-autogen, elixir-format
 msgid "Torrent is stuck or looping"
 msgstr "토렌트가 멈추거나 반복됨"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1939
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1990
 #, elixir-autogen, elixir-format
 msgid "UI glitch or wrong translation"
 msgstr "UI 오류 또는 잘못된 번역"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1599
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1614
 #, elixir-autogen, elixir-format
 msgid "Upload .torrent"
 msgstr ".torrent 업로드"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1565
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1580
 #, elixir-autogen, elixir-format
 msgid "What did you do, what did you expect, and what happened instead?"
 msgstr "무엇을 했고, 무엇을 예상했으며, 대신 무슨 일이 일어났나요?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1533
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1548
 #, elixir-autogen, elixir-format
 msgid "What kind of problem?"
 msgstr "어떤 종류의 문제인가요?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1674
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1689
 #, elixir-autogen, elixir-format
 msgid "You'll review the issue in GitHub before it's created."
 msgstr "생성되기 전에 GitHub에서 issue를 검토합니다."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1642
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1657
 #, elixir-autogen, elixir-format
 msgid "or paste a magnet link"
 msgstr "또는 마그넷 링크 붙여넣기"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:352
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:360
 #, elixir-autogen, elixir-format
 msgid "Could not delete log files"
 msgstr "로그 파일을 삭제할 수 없습니다"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1449
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1464
 #, elixir-autogen, elixir-format
 msgid "Debug"
 msgstr "디버그"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1457
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1472
 #, elixir-autogen, elixir-format
 msgid "Delete all log files?"
 msgstr "모든 로그 파일을 삭제할까요?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1460
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1475
 #, elixir-autogen, elixir-format
 msgid "Delete log files"
 msgstr "로그 파일 삭제"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:348
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:356
 #, elixir-autogen, elixir-format
 msgid "Log files deleted"
 msgstr "로그 파일을 삭제했습니다"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1451
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1466
 #, elixir-autogen, elixir-format
 msgid "Remove the log files written while ElixirTorrent runs."
 msgstr "ElixirTorrent 실행 중에 기록된 로그 파일을 제거합니다."
+
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1847
+#, elixir-autogen, elixir-format
+msgid "Set as the default program for .torrent files so double-clicking one opens it here."
+msgstr ".torrent 파일의 기본 프로그램으로 설정하면 두 번 클릭할 때 여기에서 열립니다."
+
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1860
+#, elixir-autogen, elixir-format
+msgid "macOS does not let App Store apps change which app opens magnet links."
+msgstr "macOS는 App Store 앱이 magnet 링크를 여는 앱을 변경하는 것을 허용하지 않습니다."

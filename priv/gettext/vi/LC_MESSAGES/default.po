@@ -9,12 +9,12 @@ msgstr ""
 msgid "Actions"
 msgstr "hành động"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:644
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:652
 #, elixir-autogen, elixir-format
 msgid "Add torrent"
 msgstr "Thêm torrent"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1478
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1493
 #, elixir-autogen, elixir-format
 msgid "Apply"
 msgstr "Áp dụng"
@@ -25,25 +25,25 @@ msgstr "Áp dụng"
 msgid "Attempting to reconnect"
 msgstr "Đang cố gắng kết nối lại"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1326
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1343
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1471
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1507
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1524
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1683
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1851
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1341
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1358
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1486
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1522
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1539
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1698
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1902
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "Hủy bỏ"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1386
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1401
 #, elixir-autogen, elixir-format
 msgid "Language"
 msgstr "Ngôn ngữ"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:650
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:656
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1336
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:658
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:664
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1351
 #, elixir-autogen, elixir-format
 msgid "Settings"
 msgstr "Cài đặt"
@@ -63,38 +63,38 @@ msgstr "Chúng tôi không thể tìm thấy internet"
 msgid "close"
 msgstr "đóng"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1740
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1755
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to remove the selected torrent?"
 msgstr "Bạn có chắc chắn muốn xóa torrent đã chọn không?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:182
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:190
 #, elixir-autogen, elixir-format
 msgid "Cannot play this file"
 msgstr "Không thể phát tập tin này"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1281
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1733
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1296
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1748
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr "Đóng"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1721
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1736
 #, elixir-autogen, elixir-format
 msgid "Close dialog"
 msgstr "Đóng hộp thoại"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1265
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1280
 #, elixir-autogen, elixir-format
 msgid "Close player"
 msgstr "Đóng trình phát"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1927
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1978
 #, elixir-autogen, elixir-format
 msgid "Connecting"
 msgstr "Đang kết nối"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:264
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:272
 #, elixir-autogen, elixir-format
 msgid "Could not open folder in Finder"
 msgstr "Không thể mở thư mục trong Finder"
@@ -104,29 +104,29 @@ msgstr "Không thể mở thư mục trong Finder"
 msgid "Creator:"
 msgstr "Người sáng tạo:"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1118
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1133
 #, elixir-autogen, elixir-format
 msgid "Date Added"
 msgstr "Ngày thêm"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1141
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1156
 #, elixir-autogen, elixir-format
 msgid "Download"
 msgstr "Tải xuống"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:939
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1173
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:954
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1188
 #, elixir-autogen, elixir-format
 msgid "Downloaded"
 msgstr "Đã tải xuống"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1929
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1980
 #, elixir-autogen, elixir-format
 msgid "Downloading"
 msgstr "Đang tải xuống"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:727
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:744
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:742
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:759
 #, elixir-autogen, elixir-format
 msgid "Drop files here!"
 msgstr "Thả tập tin ở đây!"
@@ -137,187 +137,187 @@ msgid "Version %{version}"
 msgstr "Phiên bản %{version}"
 
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:138
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:590
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:598
 #, elixir-autogen, elixir-format
 msgid "Failed to add torrent: %{reason}"
 msgstr "Không thể thêm torrent: %{reason}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1050
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1062
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1065
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1077
 #, elixir-autogen, elixir-format
 msgid "Hide Torrent Files"
 msgstr "Ẩn tập tin torrent"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1928
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1979
 #, elixir-autogen, elixir-format
 msgid "Idle"
 msgstr "Nhàn rỗi"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1139
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1154
 #, elixir-autogen, elixir-format
 msgid "Name"
 msgstr "Tên"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:528
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:567
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:597
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:536
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:575
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:605
 #, elixir-autogen, elixir-format
 msgid "Only .torrent files are allowed"
 msgstr "Chỉ cho phép tệp .torrent"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:729
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:747
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:744
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:762
 #, elixir-autogen, elixir-format
 msgid "Only `.torrent` files accepted"
 msgstr "Chỉ chấp nhận tệp `.torrent`"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1241
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1256
 #, elixir-autogen, elixir-format
 msgid "Play %{name}"
 msgstr "Chơi %{name}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1035
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1042
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1752
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1050
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1057
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1767
 #, elixir-autogen, elixir-format
 msgid "Remove Torrent"
 msgstr "Xóa torrent"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1761
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1776
 #, elixir-autogen, elixir-format
 msgid "Remove Torrent + Data"
 msgstr "Xóa Torrent + Dữ liệu"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1726
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1741
 #, elixir-autogen, elixir-format
 msgid "Remove Torrent?"
 msgstr "Xóa torrent?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1771
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1797
 #, elixir-autogen, elixir-format
 msgid "Removed torrent and data: %{name}"
 msgstr "Đã xóa torrent và dữ liệu: %{name}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1773
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1799
 #, elixir-autogen, elixir-format
 msgid "Removed torrent: %{name}"
 msgstr "Torrent đã bị xóa: %{name}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1926
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1977
 #, elixir-autogen, elixir-format
 msgid "Seeding"
 msgstr "Gieo hạt"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1023
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1030
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1038
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1045
 #, elixir-autogen, elixir-format
 msgid "Show Folder"
 msgstr "Hiển thị thư mục"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:261
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:269
 #, elixir-autogen, elixir-format
 msgid "Show Folder is only available on macOS"
 msgstr "Hiển thị Thư mục chỉ khả dụng trên macOS"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1050
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1062
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1065
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1077
 #, elixir-autogen, elixir-format
 msgid "Show Torrent Files"
 msgstr "Hiển thị tệp torrent"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1140
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1155
 #, elixir-autogen, elixir-format
 msgid "Size"
 msgstr "Kích cỡ"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:728
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:743
 #, elixir-autogen, elixir-format
 msgid "This file type is not supported"
 msgstr "Loại tệp này không được hỗ trợ"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:2021
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:2027
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:2072
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:2078
 #, elixir-autogen, elixir-format
 msgid "Toggle theme"
 msgstr "Chuyển đổi chủ đề"
 
 #: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:129
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:582
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:590
 #, elixir-autogen, elixir-format
 msgid "Torrent added: %{name}"
 msgstr "Đã thêm torrent: %{name}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1124
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1139
 #, elixir-autogen, elixir-format
 msgid "Total Files"
 msgstr "Tổng số tệp"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1130
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1145
 #, elixir-autogen, elixir-format
 msgid "Total Size"
 msgstr "Tổng kích thước"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:687
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:695
 #, elixir-autogen, elixir-format
 msgid "Drag and drop a `.torrent` file here, or"
 msgstr "Kéo và thả tệp `.torrent` vào đây hoặc"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:228
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:236
 #, elixir-autogen, elixir-format
 msgid "Failed to remove torrent: %{reason}"
 msgstr "Không xóa được torrent: %{reason}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:943
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:958
 #, elixir-autogen, elixir-format
 msgid "All-time bytes downloaded"
 msgstr "Tổng số byte đã tải xuống"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:954
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:969
 #, elixir-autogen, elixir-format
 msgid "All-time bytes uploaded"
 msgstr "Tổng số byte đã tải lên"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1421
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1436
 #, elixir-autogen, elixir-format
 msgid "Change"
 msgstr "Thay đổi"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:305
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:313
 #, elixir-autogen, elixir-format
 msgid "Choose Folder is only available on macOS"
 msgstr "Chọn thư mục chỉ khả dụng trên macOS"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:311
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:319
 #, elixir-autogen, elixir-format
 msgid "Could not choose download folder"
 msgstr "Không thể chọn thư mục tải xuống"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:967
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:982
 #, elixir-autogen, elixir-format
 msgid "Current download speed"
 msgstr "Tốc độ tải xuống hiện tại"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:973
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:988
 #, elixir-autogen, elixir-format
 msgid "Current upload speed"
 msgstr "Tốc độ tải lên hiện tại"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1405
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1420
 #, elixir-autogen, elixir-format
 msgid "Default download folder"
 msgstr "Thư mục tải xuống mặc định"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:962
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:977
 #, elixir-autogen, elixir-format
 msgid "Speed"
 msgstr "Tốc độ"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:935
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:950
 #, elixir-autogen, elixir-format
 msgid "Transfer statistics"
 msgstr "Thống kê truyền tải"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:950
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:965
 #, elixir-autogen, elixir-format
 msgid "Uploaded"
 msgstr "Đã tải lên"
@@ -327,7 +327,7 @@ msgstr "Đã tải lên"
 msgid "Could not download metadata from any peer"
 msgstr "Không thể tải metadata từ bất kỳ peer nào"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:477
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:485
 #, elixir-autogen, elixir-format
 msgid "Could not read clipboard"
 msgstr "Không thể đọc bộ nhớ tạm"
@@ -342,7 +342,7 @@ msgstr "Metadata đã tải không khớp với magnet hash"
 msgid "Failed to add magnet: %{reason}"
 msgstr "Không thể thêm magnet: %{reason}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:494
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:502
 #, elixir-autogen, elixir-format
 msgid "Fetching metadata from peers…"
 msgstr "Đang lấy metadata từ các peer…"
@@ -379,7 +379,7 @@ msgstr "Liên kết magnet thiếu info hash (xt=)"
 msgid "Magnet metadata fetch already in progress"
 msgstr "Đang lấy metadata magnet rồi"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:701
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:709
 #, elixir-autogen, elixir-format
 msgid "No active torrents. Add a `.torrent` file or magnet link to start downloading."
 msgstr ""
@@ -391,18 +391,18 @@ msgstr ""
 msgid "Not a magnet link"
 msgstr "Không phải liên kết magnet"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:490
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:498
 #, elixir-autogen, elixir-format
 msgid "Not a valid magnet link"
 msgstr "Không phải liên kết magnet hợp lệ"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:487
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:495
 #, elixir-autogen, elixir-format
 msgid "Paste a magnet link"
 msgstr "Dán liên kết magnet"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:633
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:635
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:641
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:643
 #, elixir-autogen, elixir-format
 msgid "Paste magnet & Go"
 msgstr "Dán magnet và bắt đầu"
@@ -427,239 +427,248 @@ msgstr "Tiến trình torrent đã khởi động nhưng metadata chưa sẵn s�
 msgid "Trackers returned no peers — try again later"
 msgstr "Tracker không trả về peer nào — thử lại sau"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:692
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:700
 #, elixir-autogen, elixir-format
 msgid "click to add"
 msgstr "bấm để thêm"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1428
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1443
 #, elixir-autogen, elixir-format
 msgid "Lifetime transfer statistics"
 msgstr "Thống kê truyền tải trọn đời"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1440
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1455
 #, elixir-autogen, elixir-format
 msgid "Reset Statistics"
 msgstr "Đặt lại thống kê"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1431
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1446
 #, elixir-autogen, elixir-format
 msgid "Reset downloaded and uploaded totals for this device."
 msgstr "Đặt lại tổng lượng tải xuống và tải lên trên thiết bị này."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1437
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1452
 #, elixir-autogen, elixir-format
 msgid "Reset lifetime transfer statistics?"
 msgstr "Đặt lại thống kê truyền tải trọn đời?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:340
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:348
 #, elixir-autogen, elixir-format
 msgid "Transfer statistics reset"
 msgstr "Đã đặt lại thống kê truyền tải"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:196
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:204
 #, elixir-autogen, elixir-format
 msgid "Could not open this image"
 msgstr "Không thể mở hình ảnh này"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1242
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1257
 #, elixir-autogen, elixir-format
 msgid "Open image %{name}"
 msgstr "Mở hình ảnh %{name}"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:368
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:376
 #, elixir-autogen, elixir-format
 msgid "Confirm %{app} in the system dialog to finish setting the default."
 msgstr "Xác nhận %{app} trong hộp thoại hệ thống để hoàn tất việc đặt làm mặc định."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:404
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:412
 #, elixir-autogen, elixir-format
 msgid "Could not set as default program"
 msgstr "Không thể đặt làm chương trình mặc định"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1362
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1828
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1379
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1880
 #, elixir-autogen, elixir-format
 msgid "Make %{app} your default torrent app"
 msgstr "Đặt %{app} làm ứng dụng torrent mặc định của bạn"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1379
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1844
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1394
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1895
 #, elixir-autogen, elixir-format
 msgid "Set as default"
 msgstr "Đặt làm mặc định"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1367
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1831
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1843
 #, elixir-autogen, elixir-format
 msgid "Set as the default program for .torrent files and magnet links so double-clicking or clicking a link opens them here."
 msgstr "Đặt làm chương trình mặc định cho tệp .torrent và liên kết magnet để nhấp đúp hoặc nhấp vào liên kết sẽ mở tại đây."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:392
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:400
 #, elixir-autogen, elixir-format
 msgid "Setting the default program is only available in the packaged app."
 msgstr "Đặt chương trình mặc định chỉ khả dụng trong ứng dụng đã đóng gói."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:400
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:408
 #, elixir-autogen, elixir-format
 msgid "Setting the default program is only available on macOS and Windows."
 msgstr "Đặt chương trình mặc định chỉ khả dụng trên macOS và Windows."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:662
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:668
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1011
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1018
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1517
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:670
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:676
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1026
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1033
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1532
 #, elixir-autogen, elixir-format
 msgid "Report a problem"
 msgstr "Báo cáo sự cố"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1938
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1989
 #, elixir-autogen, elixir-format
 msgid "App crashed or froze"
 msgstr "Ứng dụng bị lỗi hoặc treo"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1576
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1591
 #, elixir-autogen, elixir-format
 msgid "Attach a .torrent file or paste a magnet link so we can reproduce the problem."
 msgstr "Đính kèm tệp .torrent hoặc dán liên kết magnet để chúng tôi có thể tái hiện sự cố."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1573
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1588
 #, elixir-autogen, elixir-format
 msgid "Attach a torrent (optional)"
 msgstr "Đính kèm torrent (không bắt buộc)"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1632
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1647
 #, elixir-autogen, elixir-format
 msgid "Choose .torrent…"
 msgstr "Chọn .torrent…"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1541
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1556
 #, elixir-autogen, elixir-format
 msgid "Choose a category…"
 msgstr "Chọn danh mục…"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:561
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:569
 #, elixir-autogen, elixir-format
 msgid "Could not read that .torrent file"
 msgstr "Không thể đọc tệp .torrent đó"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1558
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1573
 #, elixir-autogen, elixir-format
 msgid "Describe what happened"
 msgstr "Mô tả những gì đã xảy ra"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1586
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1601
 #, elixir-autogen, elixir-format
 msgid "From this torrent"
 msgstr "Từ torrent này"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1936
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1987
 #, elixir-autogen, elixir-format
 msgid "Metadata never arrives"
 msgstr "Siêu dữ liệu không bao giờ đến"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1935
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1986
 #, elixir-autogen, elixir-format
 msgid "No peers are found"
 msgstr "Không tìm thấy peer nào"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1665
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1680
 #, elixir-autogen, elixir-format
 msgid "Nothing is sent from this app. Clicking Open GitHub opens the URL in your browser so you can review and submit."
 msgstr "Không có gì được gửi từ ứng dụng này. Nhấp vào \"Mở GitHub\" sẽ mở URL trong trình duyệt của bạn để bạn có thể xem lại và gửi."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1694
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1709
 #, elixir-autogen, elixir-format
 msgid "Open GitHub issue"
 msgstr "Mở issue trên GitHub"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1937
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1988
 #, elixir-autogen, elixir-format
 msgid "Play or preview does not work"
 msgstr "Phát hoặc xem trước không hoạt động"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1658
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1673
 #, elixir-autogen, elixir-format
 msgid "Preview what will be sent"
 msgstr "Xem trước nội dung sẽ được gửi"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1622
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1637
 #, elixir-autogen, elixir-format
 msgid "Remove"
 msgstr "Xóa"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1940
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1991
 #, elixir-autogen, elixir-format
 msgid "Something else"
 msgstr "Cái khác"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1933
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1984
 #, elixir-autogen, elixir-format
 msgid "Torrent is not downloading"
 msgstr "Torrent không tải xuống"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1934
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1985
 #, elixir-autogen, elixir-format
 msgid "Torrent is stuck or looping"
 msgstr "Torrent bị kẹt hoặc lặp lại"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1939
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1990
 #, elixir-autogen, elixir-format
 msgid "UI glitch or wrong translation"
 msgstr "Lỗi giao diện hoặc dịch sai"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1599
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1614
 #, elixir-autogen, elixir-format
 msgid "Upload .torrent"
 msgstr "Tải lên .torrent"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1565
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1580
 #, elixir-autogen, elixir-format
 msgid "What did you do, what did you expect, and what happened instead?"
 msgstr "Bạn đã làm gì, bạn đã mong đợi gì, và điều gì đã xảy ra thay vào đó?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1533
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1548
 #, elixir-autogen, elixir-format
 msgid "What kind of problem?"
 msgstr "Loại sự cố nào?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1674
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1689
 #, elixir-autogen, elixir-format
 msgid "You'll review the issue in GitHub before it's created."
 msgstr "Bạn sẽ xem lại issue trên GitHub trước khi nó được tạo."
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1642
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1657
 #, elixir-autogen, elixir-format
 msgid "or paste a magnet link"
 msgstr "hoặc dán liên kết magnet"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:352
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:360
 #, elixir-autogen, elixir-format
 msgid "Could not delete log files"
 msgstr "Không thể xóa tệp nhật ký"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1449
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1464
 #, elixir-autogen, elixir-format
 msgid "Debug"
 msgstr "Gỡ lỗi"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1457
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1472
 #, elixir-autogen, elixir-format
 msgid "Delete all log files?"
 msgstr "Xóa tất cả tệp nhật ký?"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1460
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1475
 #, elixir-autogen, elixir-format
 msgid "Delete log files"
 msgstr "Xóa tệp nhật ký"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:348
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:356
 #, elixir-autogen, elixir-format
 msgid "Log files deleted"
 msgstr "Đã xóa tệp nhật ký"
 
-#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1451
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1466
 #, elixir-autogen, elixir-format
 msgid "Remove the log files written while ElixirTorrent runs."
 msgstr "Xóa các tệp nhật ký được ghi trong khi ElixirTorrent chạy."
+
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1847
+#, elixir-autogen, elixir-format
+msgid "Set as the default program for .torrent files so double-clicking one opens it here."
+msgstr "Đặt làm chương trình mặc định cho tệp .torrent để nhấp đúp là mở tại đây."
+
+#: lib/elixir_torrent_web_ui_web/live/torrents_live.ex:1860
+#, elixir-autogen, elixir-format
+msgid "macOS does not let App Store apps change which app opens magnet links."
+msgstr "macOS không cho phép ứng dụng App Store thay đổi ứng dụng mở liên kết magnet."

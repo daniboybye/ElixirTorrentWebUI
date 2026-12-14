@@ -92,11 +92,20 @@ defmodule ElixirTorrentWebUI.DefaultHandlerTest do
     end
   end
 
-  describe "both_default?/1 and needs_prompt?/1" do
+  describe "settled?/1 and needs_prompt?/1" do
+    test "magnet links that cannot be changed leave only .torrent files to set" do
+      status =
+        DefaultHandler.parse_status(~s({"torrent":true,"magnet":false,"magnet_settable":false}))
+
+      assert DefaultHandler.settled?(status)
+      refute DefaultHandler.needs_prompt?(status)
+      assert DefaultHandler.needs_prompt?(%{status | torrent: false})
+    end
+
     test "only true when supported and both defaults hold" do
-      assert DefaultHandler.both_default?(%{supported: true, torrent: true, magnet: true})
-      refute DefaultHandler.both_default?(%{supported: true, torrent: true, magnet: false})
-      refute DefaultHandler.both_default?(%{supported: false, torrent: nil, magnet: nil})
+      assert DefaultHandler.settled?(%{supported: true, torrent: true, magnet: true})
+      refute DefaultHandler.settled?(%{supported: true, torrent: true, magnet: false})
+      refute DefaultHandler.settled?(%{supported: false, torrent: nil, magnet: nil})
     end
 
     test "prompt is needed only when supported and either default is missing" do

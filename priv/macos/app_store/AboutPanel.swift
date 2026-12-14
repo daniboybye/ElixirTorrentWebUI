@@ -1,5 +1,17 @@
 import AppKit
 
+/// Closes on Esc.
+private final class AboutWindow: NSWindow {
+    override func performKeyEquivalent(with event: NSEvent) -> Bool {
+        if event.charactersIgnoringModifiers == "\u{1b}" {
+            close()
+            return true
+        }
+
+        return super.performKeyEquivalent(with: event)
+    }
+}
+
 /// The About window: what the app is and where its source lives. Sized to its
 /// content, so nothing scrolls. Name, version and copyright come from Info.plist.
 @MainActor
@@ -42,7 +54,7 @@ final class AboutPanel: NSObject {
         let inset = Self.padding
         stack.edgeInsets = NSEdgeInsets(top: inset, left: inset, bottom: inset, right: inset)
 
-        let created = NSWindow(
+        let created = AboutWindow(
             contentRect: NSRect(origin: .zero, size: stack.fittingSize),
             styleMask: [.titled, .closable],
             backing: .buffered,

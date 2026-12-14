@@ -18,6 +18,61 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLiveTest do
            )
   end
 
+  test "Esc cancels the open dialog, and nothing listens without one", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/")
+    refute has_element?(view, "#dialog-escape")
+
+    for {open, dialog} <- [
+          {"#open-settings", "#settings-dialog"},
+          {"#open-report", "#report-dialog"}
+        ] do
+      render_click(element(view, open))
+      assert has_element?(view, dialog)
+
+      view
+      |> element("#dialog-escape")
+      |> render_keydown(%{"key" => "Escape"})
+
+      refute has_element?(view, dialog)
+      refute has_element?(view, "#dialog-escape")
+    end
+  end
+
+  test "Esc cancels only the dialog on top", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/")
+    render_click(element(view, "#open-settings"))
+    render_click(element(view, "#open-report"))
+
+    view
+    |> element("#dialog-escape")
+    |> render_keydown(%{"key" => "Escape"})
+
+    refute has_element?(view, "#report-dialog")
+    assert has_element?(view, "#settings-dialog")
+  end
+
+  test "Esc closes the video player before the dialog under it, then that one" do
+    socket = %Phoenix.LiveView.Socket{
+      assigns: %{__changed__: %{}, player: %{}, remove_dialog: %{}}
+    }
+
+    assert {:noreply, socket} =
+             ElixirTorrentWebUIWeb.TorrentsLive.handle_event("close_top_dialog", %{}, socket)
+
+    assert %{player: nil, remove_dialog: %{}} = socket.assigns
+
+    socket = %{socket | assigns: Map.put(socket.assigns, :report_open, false)}
+    socket = %{socket | assigns: Map.put(socket.assigns, :settings_open, false)}
+
+    assert {:noreply, socket} =
+             ElixirTorrentWebUIWeb.TorrentsLive.handle_event("close_top_dialog", %{}, socket)
+
+    assert socket.assigns.remove_dialog == nil
+
+    assert {:noreply, ^socket} =
+             ElixirTorrentWebUIWeb.TorrentsLive.handle_event("close_top_dialog", %{}, socket)
+  end
+
   test "renders lifetime totals and current aggregate rates in the top bar", %{conn: conn} do
     html =
       conn

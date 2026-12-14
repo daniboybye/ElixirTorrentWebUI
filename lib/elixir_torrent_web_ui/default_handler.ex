@@ -15,7 +15,8 @@ defmodule ElixirTorrentWebUI.DefaultHandler do
   @type status :: %{
           required(:supported) => boolean(),
           required(:torrent) => boolean() | nil,
-          required(:magnet) => boolean() | nil
+          required(:magnet) => boolean() | nil,
+          optional(:magnet_settable) => boolean()
         }
 
   @launcher_env "ELIXIR_TORRENT_LAUNCHER"
@@ -96,12 +97,19 @@ defmodule ElixirTorrentWebUI.DefaultHandler do
     ErlangError -> @unsupported
   end
 
-  @spec both_default?(status()) :: boolean()
-  def both_default?(%{supported: true, torrent: true, magnet: true}), do: true
-  def both_default?(_), do: false
+  # A platform may refuse to hand over magnet links (the macOS App Sandbox
+  # does), and then `.torrent` files are all there is left to set.
+  @spec settled?(status()) :: boolean()
+  def settled?(%{supported: true, torrent: true} = status),
+    do: status.magnet or not magnet_settable?(status)
+
+  def settled?(_), do: false
+
+  @spec magnet_settable?(status()) :: boolean()
+  def magnet_settable?(status), do: Map.get(status, :magnet_settable, true)
 
   @spec needs_prompt?(status()) :: boolean()
-  def needs_prompt?(%{supported: true} = status), do: not both_default?(status)
+  def needs_prompt?(%{supported: true} = status), do: not settled?(status)
   def needs_prompt?(_), do: false
 
   @doc false
@@ -126,8 +134,12 @@ defmodule ElixirTorrentWebUI.DefaultHandler do
   @spec parse_status(String.t()) :: status()
   def parse_status(output) when is_binary(output) do
     case Jason.decode(String.trim(output)) do
-      {:ok, %{"torrent" => t, "magnet" => m}} when is_boolean(t) and is_boolean(m) ->
-        %{supported: true, torrent: t, magnet: m}
+      {:ok, %{"torrent" => t, "magnet" => m} = payload} when is_boolean(t) and is_boolean(m) ->
+        status = %{supported: true, torrent: t, magnet: m}
+
+        if payload["magnet_settable"] == false,
+          do: Map.put(status, :magnet_settable, false),
+          else: status
 
       _ ->
         @unsupported
