@@ -772,6 +772,11 @@ msgstr "타사 라이선스"
 msgid "Privacy Policy"
 msgstr "개인정보 처리방침"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:57
+#, elixir-autogen, elixir-format
+msgid "The privacy policy could not be loaded. Check your internet connection."
+msgstr "개인정보 처리방침을 불러올 수 없습니다. 인터넷 연결을 확인하세요."
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

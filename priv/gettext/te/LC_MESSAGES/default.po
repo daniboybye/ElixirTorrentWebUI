@@ -774,6 +774,11 @@ msgstr "థర్డ్-పార్టీ లైసెన్స్‌లు"
 msgid "Privacy Policy"
 msgstr "గోప్యతా విధానం"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:57
+#, elixir-autogen, elixir-format
+msgid "The privacy policy could not be loaded. Check your internet connection."
+msgstr "గోప్యతా విధానాన్ని లోడ్ చేయడం సాధ్యం కాలేదు. మీ ఇంటర్నెట్ కనెక్షన్‌ను తనిఖీ చేయండి."
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

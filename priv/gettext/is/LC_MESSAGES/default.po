@@ -776,6 +776,11 @@ msgstr "Leyfi þriðju aðila"
 msgid "Privacy Policy"
 msgstr "Persónuverndarstefna"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:57
+#, elixir-autogen, elixir-format
+msgid "The privacy policy could not be loaded. Check your internet connection."
+msgstr "Ekki tókst að hlaða persónuverndarstefnunni. Athugaðu nettenginguna."
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

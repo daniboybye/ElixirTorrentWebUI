@@ -775,6 +775,11 @@ msgstr "Mga Lisensya ng Third Party"
 msgid "Privacy Policy"
 msgstr "Patakaran sa Privacy"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:57
+#, elixir-autogen, elixir-format
+msgid "The privacy policy could not be loaded. Check your internet connection."
+msgstr "Hindi ma-load ang patakaran sa privacy. Tingnan ang iyong koneksyon sa internet."
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

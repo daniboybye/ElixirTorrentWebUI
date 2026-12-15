@@ -772,6 +772,11 @@ msgstr "Licencje innych firm"
 msgid "Privacy Policy"
 msgstr "Polityka prywatności"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:57
+#, elixir-autogen, elixir-format
+msgid "The privacy policy could not be loaded. Check your internet connection."
+msgstr "Nie udało się wczytać polityki prywatności. Sprawdź połączenie z internetem."
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

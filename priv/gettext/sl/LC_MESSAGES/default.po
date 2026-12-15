@@ -774,6 +774,11 @@ msgstr "Licence tretjih oseb"
 msgid "Privacy Policy"
 msgstr "Pravilnik o zasebnosti"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:57
+#, elixir-autogen, elixir-format
+msgid "The privacy policy could not be loaded. Check your internet connection."
+msgstr "Pravilnika o zasebnosti ni bilo mogoče naložiti. Preverite internetno povezavo."
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"
