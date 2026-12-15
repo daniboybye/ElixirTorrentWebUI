@@ -114,12 +114,11 @@
 /* This file is for your main application CSS */
 
 /* Liquid Glass
-   Translucent, blurred surfaces over a soft colored backdrop, in the spirit
-   of Apple's Liquid Glass material. The backdrop lives on <body> so every
-   glass surface (top bar, torrent cards, dialogs, footer) has color to
-   refract. Each theme sets its own tint, edge and shadow. */
+   Translucent, blurred surfaces over a flat page color, in the spirit of
+   Apple's Liquid Glass material: the top bar, torrent cards, dialogs and
+   footer. Each theme sets its own tint, edge and shadow. */
 :root {
-  --glass-bg: rgb(255 255 255 / 0.42);
+  --glass-bg: rgb(255 255 255 / 0.6);
   --glass-bg-strong: rgb(255 255 255 / 0.72);
   --glass-inset: rgb(255 255 255 / 0.38);
   --glass-edge: rgb(255 255 255 / 0.75);
@@ -127,11 +126,7 @@
   --glass-shadow: 0 10px 36px rgb(70 40 120 / 0.14);
   --glass-hover: rgb(94 45 145 / 0.1);
   --glass-track: rgb(94 45 145 / 0.12);
-  --glass-backdrop:
-    radial-gradient(38rem 38rem at -4% -6%, rgb(167 123 224 / 0.7), transparent 70%),
-    radial-gradient(30rem 30rem at 72% 18%, rgb(253 122 60 / 0.45), transparent 70%),
-    radial-gradient(28rem 28rem at 22% 95%, rgb(106 168 255 / 0.35), transparent 70%),
-    #efe8f8;
+  --glass-backdrop: #efe8f8;
 }
 
 [data-theme=dark] {
@@ -143,15 +138,14 @@
   --glass-shadow: 0 10px 40px rgb(0 0 0 / 0.45);
   --glass-hover: rgb(255 255 255 / 0.12);
   --glass-track: rgb(255 255 255 / 0.12);
-  --glass-backdrop:
-    radial-gradient(38rem 38rem at -6% -6%, rgb(94 45 145 / 0.8), transparent 70%),
-    radial-gradient(28rem 28rem at 76% 26%, rgb(253 79 0 / 0.28), transparent 70%),
-    #110d18;
+  --glass-backdrop: #110d18;
 }
 
+/* One flat color per theme. The macOS window paints its title bar with the
+   page's background, so a single color lets the two blend into one surface. */
+html,
 body {
-  background: var(--glass-backdrop);
-  background-attachment: fixed;
+  background-color: var(--glass-backdrop);
 }
 
 @layer components {
@@ -182,11 +176,11 @@ body {
     height: 2.25rem;
     padding-inline: 1rem;
     border-radius: 9999px;
-    border: 1px solid rgb(255 255 255 / 0.35);
+    border: 0;
     background:
-      linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0) 55%),
+      linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 60%),
       #6a34a3;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 4px 14px rgb(94 45 145 / 0.35);
+    box-shadow: 0 4px 14px rgb(94 45 145 / 0.3);
     color: #fff;
     font-size: 0.875rem;
     font-weight: 600;
@@ -214,5 +208,39 @@ body {
 
   .glass-icon:hover {
     background-color: var(--glass-hover);
+  }
+
+  /* Light / dark switch: a recessed track with the current theme's knob
+     raised on it. */
+  .theme-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+    padding: 0.1875rem;
+    border-radius: 9999px;
+    background-color: var(--glass-track);
+    color: var(--color-base-content);
+    cursor: pointer;
+  }
+
+  .theme-switch-knob {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.875rem;
+    height: 1.875rem;
+    border-radius: 9999px;
+    opacity: 0.6;
+    transition: background-color 150ms, box-shadow 150ms, opacity 150ms;
+  }
+
+  .theme-switch-knob.is-on {
+    opacity: 1;
+    background-color: var(--glass-bg-strong);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.15);
+  }
+
+  .theme-switch:hover .theme-switch-knob:not(.is-on) {
+    opacity: 0.85;
   }
 }

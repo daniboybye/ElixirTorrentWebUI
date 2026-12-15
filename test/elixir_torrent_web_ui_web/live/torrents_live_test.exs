@@ -417,9 +417,12 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLiveTest do
     refute html =~ ~r/>\s*Report a problem\s*</
     refute html =~ ~r/>\s*Settings\s*</
 
-    for id <- ["toggle-theme", "open-settings", "open-report"] do
+    for id <- ["open-settings", "open-report"] do
       assert html =~ ~r/id="#{id}"[^>]*class="[^"]*\bsize-9\b/s
     end
+
+    # The theme control is a two-position switch, as tall as the other buttons.
+    assert html =~ ~r/id="toggle-theme"[^>]*class="[^"]*\bh-9\b/s
   end
 
   test "Paste magnet & Go and Add torrent carry their own visible label, not a tooltip",

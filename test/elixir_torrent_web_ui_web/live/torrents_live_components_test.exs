@@ -174,7 +174,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLiveComponentsTest do
     end
   end
 
-  test "says plainly when magnet links cannot be changed" do
+  test "offers only .torrent files when magnet links cannot be changed" do
     status = %{supported: true, torrent: false, magnet: false, magnet_settable: false}
 
     html =
@@ -184,7 +184,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLiveComponentsTest do
       )
 
     assert html =~ ".torrent files so double-clicking one opens it here."
-    assert html =~ "macOS does not let App Store apps change"
+    refute html =~ "macOS does not let App Store apps change"
     refute html =~ "and magnet links so"
   end
 
