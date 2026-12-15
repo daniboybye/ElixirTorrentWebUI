@@ -1369,8 +1369,6 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           </button>
         </div>
 
-        <.magnet_limit_note status={@default_handler} />
-
         <div
           :if={default_handler_banner?(@default_handler)}
           id="settings-default-handler-banner"
@@ -1411,7 +1409,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           <select
             id="settings-locale"
             name="locale"
-            class="select select-bordered w-full rounded-xl bg-base-100/70 text-base-content"
+            class="select select-bordered w-full rounded-xl bg-base-100 text-base-content"
           >
             <option
               :for={lang <- @languages}
@@ -1559,7 +1557,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             <select
               id="report-category"
               name="category"
-              class="select select-bordered w-full rounded-xl bg-base-100/70 text-base-content"
+              class="select select-bordered w-full rounded-xl bg-base-100 text-base-content"
             >
               <option value="" selected={@form.category in [nil, ""]}>
                 {gettext("Choose a category…")}
@@ -1588,7 +1586,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
               placeholder={
                 gettext("What did you do, what did you expect, and what happened instead?")
               }
-              class="textarea textarea-bordered w-full rounded-xl bg-base-100/70 text-base-content"
+              class="textarea textarea-bordered w-full rounded-xl bg-base-100 text-base-content"
             >{@form.description}</textarea>
           </div>
 
@@ -1672,7 +1670,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
                   type="text"
                   value={@form.magnet || ""}
                   placeholder="magnet:?xt=urn:btih:…"
-                  class="input input-bordered w-full rounded-xl bg-base-100/70 text-xs font-mono text-base-content"
+                  class="input input-bordered w-full rounded-xl bg-base-100 text-xs font-mono text-base-content"
                 />
               </div>
             </div>
@@ -1862,19 +1860,6 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
   end
 
   attr :status, :map, required: true
-
-  defp magnet_limit_note(assigns) do
-    ~H"""
-    <p
-      :if={@status.supported and not @status.magnet and not DefaultHandler.magnet_settable?(@status)}
-      class="mt-1 text-xs text-base-content/70"
-    >
-      {gettext("macOS does not let App Store apps change which app opens magnet links.")}
-    </p>
-    """
-  end
-
-  attr :status, :map, required: true
   attr :dismissed, :boolean, required: true
 
   @doc false
@@ -1894,7 +1879,6 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           <p class="mt-1 text-xs text-base-content/70">
             {default_handler_text(@status)}
           </p>
-          <.magnet_limit_note status={@status} />
         </div>
       </div>
       <div class="flex shrink-0 items-center gap-2">
@@ -2086,11 +2070,17 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
         type="button"
         id="toggle-theme"
         phx-click="toggle_theme"
-        class={top_bar_icon_class()}
+        role="switch"
+        aria-checked={to_string(@theme == "dark")}
+        class="theme-switch h-9"
         aria-label={gettext("Toggle theme")}
       >
-        <.icon name="hero-sun-mini" class={["size-5", @theme == "light" && "hidden"]} />
-        <.icon name="hero-moon-mini" class={["size-5", @theme == "dark" && "hidden"]} />
+        <span class={["theme-switch-knob", @theme == "light" && "is-on"]}>
+          <.icon name="hero-sun-mini" class="size-4" />
+        </span>
+        <span class={["theme-switch-knob", @theme == "dark" && "is-on"]}>
+          <.icon name="hero-moon-mini" class="size-4" />
+        </span>
       </button>
     </div>
     """
