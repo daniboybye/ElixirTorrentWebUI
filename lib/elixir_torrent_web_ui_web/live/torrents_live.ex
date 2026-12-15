@@ -1345,7 +1345,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
         type="button"
         id="settings-dialog-backdrop"
         phx-click="close_settings"
-        class="absolute inset-0 cursor-default bg-black/35 backdrop-blur-[2px]"
+        class="absolute inset-0 cursor-default bg-black/35"
         aria-label={gettext("Cancel")}
       />
       <form
@@ -1525,7 +1525,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
         type="button"
         id="report-dialog-backdrop"
         phx-click="close_report"
-        class="absolute inset-0 cursor-default bg-black/35 backdrop-blur-[2px]"
+        class="absolute inset-0 cursor-default bg-black/35"
         aria-label={gettext("Cancel")}
       />
       <form
@@ -1740,7 +1740,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
         type="button"
         id="remove-torrent-dialog-backdrop"
         phx-click="close_remove_dialog"
-        class="absolute inset-0 cursor-default bg-black/35 backdrop-blur-[2px]"
+        class="absolute inset-0 cursor-default bg-black/35"
         aria-label={gettext("Close dialog")}
       />
       <div class="relative z-10 max-h-[calc(100dvh-2rem)] overflow-y-auto w-full max-w-lg glass glass-strong rounded-[1.75rem] p-6 ">
