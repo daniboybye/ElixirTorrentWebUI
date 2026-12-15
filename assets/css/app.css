@@ -127,6 +127,10 @@
   --glass-hover: rgb(94 45 145 / 0.1);
   --glass-track: rgb(94 45 145 / 0.12);
   --glass-backdrop: #efe8f8;
+  --glass-clear-bg: rgb(255 255 255 / 0.2);
+  --glass-clear-edge: rgb(255 255 255 / 0.35);
+  --glass-clear-rim: rgb(255 255 255 / 1);
+  --glass-clear-glow: rgb(255 255 255 / 0.22);
   --glass-blobs:
     radial-gradient(36rem 30rem at 0% 40%, rgb(167 123 224 / 0.32), transparent 70%),
     radial-gradient(30rem 26rem at 85% 55%, rgb(253 122 60 / 0.18), transparent 70%),
@@ -147,6 +151,10 @@
   --glass-hover: rgb(255 255 255 / 0.12);
   --glass-track: rgb(255 255 255 / 0.12);
   --glass-backdrop: #110d18;
+  --glass-clear-bg: rgb(40 30 58 / 0.3);
+  --glass-clear-edge: rgb(255 255 255 / 0.06);
+  --glass-clear-rim: rgb(255 255 255 / 0.55);
+  --glass-clear-glow: rgb(160 110 230 / 0.08);
   --glass-blobs:
     radial-gradient(36rem 30rem at 0% 40%, rgb(94 45 145 / 0.45), transparent 70%),
     radial-gradient(30rem 26rem at 85% 55%, rgb(253 79 0 / 0.12), transparent 70%);
@@ -159,16 +167,21 @@
 /* The macOS window paints its title bar with the page's base color, so the
    top of the page stays exactly that color and the pale color washes behind
    the glass only start further down. */
-html,
-body {
+html {
   background-color: var(--glass-backdrop);
 }
 
-body {
+/* The washes sit on their own fixed layer: WebKit tears the backdrop blur
+   of glass panels over a body background with `background-attachment: fixed`. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image:
     linear-gradient(to bottom, var(--glass-backdrop) 0, var(--glass-backdrop) 3.5rem, transparent 14rem),
     var(--glass-blobs);
-  background-attachment: fixed;
 }
 
 @layer components {
@@ -195,6 +208,44 @@ body {
       var(--glass-shadow);
     -webkit-backdrop-filter: blur(28px) saturate(180%);
     backdrop-filter: blur(28px) saturate(180%);
+  }
+
+  /* Clear glass, closest to macOS Liquid Glass: almost no fill, a light
+     vibrant blur and a thin specular rim that catches light at the top-left
+     and bottom-right corners. Used for the torrent cards. */
+  .glass.glass-clear {
+    position: relative;
+    background-color: var(--glass-clear-bg);
+    background-image: none;
+    border-color: var(--glass-clear-edge);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      inset 0 -10px 18px var(--glass-clear-glow),
+      var(--glass-shadow);
+    -webkit-backdrop-filter: blur(16px) saturate(170%) brightness(1.04);
+    backdrop-filter: blur(16px) saturate(170%) brightness(1.04);
+  }
+
+  .glass.glass-clear::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      var(--glass-clear-rim) 0%,
+      color-mix(in srgb, var(--glass-clear-rim) 18%, transparent) 28%,
+      transparent 50%,
+      color-mix(in srgb, var(--glass-clear-rim) 18%, transparent) 72%,
+      color-mix(in srgb, var(--glass-clear-rim) 85%, transparent) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
   }
 
   /* Denser glass for dialogs, so text over busy content stays readable. */
