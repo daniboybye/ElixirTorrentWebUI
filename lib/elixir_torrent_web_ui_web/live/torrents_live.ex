@@ -695,7 +695,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             {gettext("Drag and drop a `.torrent` file here, or")}
             <label
               for={@uploads.torrent.ref}
-              class="cursor-pointer text-primary underline"
+              class="cursor-pointer text-primary underline dark:text-[#c39bff]"
             >
               {gettext("click to add")}
             </label>.
