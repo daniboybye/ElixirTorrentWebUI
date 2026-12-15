@@ -3,8 +3,11 @@
 # its own: the DMG app (build-macos-dmg.sh) shares only the release and most of
 # the launcher sources.
 #
-# MACOS_CODESIGN_IDENTITY picks the certificate; ad-hoc by default, which is
-# enough to run it here but not to submit it. For App Store Connect also set
+# MACOS_CODESIGN_IDENTITY picks the certificate; by default the first "Apple
+# Development" one in the keychain, which is enough to run it here but not to
+# submit it. Ad-hoc ("-") does not work: the sandboxed runtime validates
+# libraries, so a signature without a Team ID keeps Erlang from loading its
+# NIFs (crypto, asn1) and the window stays blank. For App Store Connect also set
 # (see .github/workflows/release-app-store.yml):
 #   MAS_PROVISIONING_PROFILE  path of the Mac App Store profile
 #   MAS_INSTALLER_IDENTITY    installer certificate; produces a signed .pkg
@@ -18,7 +21,12 @@ EXECUTABLE_NAME="ElixirTorrent"
 STORE="$ROOT/priv/macos/app_store"
 DIST="$ROOT/dist-app-store"
 APP="$DIST/ElixirTorrent.app"
-IDENTITY="${MACOS_CODESIGN_IDENTITY:--}"
+IDENTITY="${MACOS_CODESIGN_IDENTITY:-$(security find-identity -v -p codesigning 2>/dev/null |
+  sed -n 's/.*"\(Apple Development: [^"]*\)".*/\1/p' | head -n 1 || true)}"
+if [[ -z "$IDENTITY" || "$IDENTITY" == "-" ]]; then
+  echo "error: no Apple Development certificate; set MACOS_CODESIGN_IDENTITY (ad-hoc builds start blank)" >&2
+  exit 1
+fi
 
 mix_config() {
   mix run -e "IO.write(Mix.Project.config()[:$1])" --no-start --no-compile --no-deps-check 2>/dev/null
