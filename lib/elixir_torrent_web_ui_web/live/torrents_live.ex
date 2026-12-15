@@ -965,7 +965,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           {gettext("Uploaded")}
         </span>
         <span
-          class="inline-flex items-center gap-1 text-secondary"
+          class="inline-flex items-center gap-1 text-secondary dark:text-[#c39bff]"
           title={gettext("All-time bytes uploaded")}
         >
           ↑ {format_bytes(@stats.bytes_uploaded)}
@@ -984,7 +984,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             ↓ {format_speed(@stats.down_kbps)}
           </span>
           <span
-            class="inline-flex items-center gap-1 text-secondary"
+            class="inline-flex items-center gap-1 text-secondary dark:text-[#c39bff]"
             title={gettext("Current upload speed")}
           >
             ↑ {format_speed(@stats.up_kbps)}
@@ -1095,7 +1095,9 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           "flex flex-wrap items-center gap-x-5 gap-y-2 px-4 pb-4 text-sm tabular-nums text-base-content/80",
           !@expanded && "rounded-b-[1.375rem]"
         ]}>
-          <span class="min-w-[3rem] text-secondary">↑ {format_speed(@torrent.up_kbps)}</span>
+          <span class="min-w-[3rem] text-secondary dark:text-[#c39bff]">
+            ↑ {format_speed(@torrent.up_kbps)}
+          </span>
           <span class="text-base-content/40">|</span>
           <span class="min-w-[1.6rem]">👥 {@torrent.peers}</span>
         </div>
@@ -1103,7 +1105,9 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 px-4 pb-3 text-sm tabular-nums text-base-content/80">
           <span class="min-w-[3rem] text-success">↓ {format_speed(@torrent.down_kbps)}</span>
           <span class="text-base-content/40">|</span>
-          <span class="min-w-[3rem] text-secondary">↑ {format_speed(@torrent.up_kbps)}</span>
+          <span class="min-w-[3rem] text-secondary dark:text-[#c39bff]">
+            ↑ {format_speed(@torrent.up_kbps)}
+          </span>
           <span class="text-base-content/40">|</span>
           <span class="min-w-[1.6rem]">👥 {@torrent.peers}</span>
           <span class="text-base-content/40">|</span>
