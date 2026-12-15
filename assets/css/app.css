@@ -118,18 +118,18 @@
    Apple's Liquid Glass material: the top bar, torrent cards, dialogs and
    footer. Each theme sets its own tint, edge and shadow. */
 :root {
-  --glass-bg: rgb(255 255 255 / 0.5);
+  --glass-bg: rgb(255 255 255 / 0.32);
   --glass-bg-strong: rgb(255 255 255 / 0.72);
   --glass-inset: rgb(255 255 255 / 0.38);
   --glass-edge: rgb(255 255 255 / 0.9);
   --glass-highlight: rgb(255 255 255 / 0.95);
-  --glass-shadow: 0 1px 2px rgb(70 40 120 / 0.08), 0 12px 32px rgb(70 40 120 / 0.14);
+  --glass-shadow: 0 1px 2px rgb(70 40 120 / 0.1), 0 14px 34px rgb(70 40 120 / 0.18);
   --glass-hover: rgb(94 45 145 / 0.1);
   --glass-track: rgb(94 45 145 / 0.12);
   --glass-backdrop: #efe8f8;
-  --glass-sheen: rgb(255 255 255 / 0.85);
-  --glass-glow: rgb(123 66 189 / 0.08);
-  --glass-rim-shade: rgb(94 45 145 / 0.1);
+  --glass-sheen: rgb(255 255 255 / 0.95);
+  --glass-glow: rgb(123 66 189 / 0.12);
+  --glass-rim-shade: rgb(94 45 145 / 0.16);
   --glass-inner: rgb(255 255 255 / 0.55);
 }
 
@@ -167,8 +167,9 @@ body {
     background-image: linear-gradient(
       155deg,
       var(--glass-sheen) 0%,
-      transparent 42%,
-      transparent 78%,
+      color-mix(in srgb, var(--glass-sheen) 45%, transparent) 22%,
+      transparent 58%,
+      transparent 72%,
       var(--glass-glow) 100%
     );
     border: 1px solid var(--glass-edge);
