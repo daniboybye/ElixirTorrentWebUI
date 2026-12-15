@@ -119,7 +119,7 @@
    footer. Each theme sets its own tint, edge and shadow. */
 :root {
   --glass-bg: rgb(255 255 255 / 0.42);
-  --glass-bg-strong: rgb(255 255 255 / 0.72);
+  --glass-bg-strong: rgb(252 250 255 / 0.94);
   --glass-inset: rgb(255 255 255 / 0.38);
   --glass-edge: rgb(255 255 255 / 0.9);
   --glass-highlight: rgb(255 255 255 / 0.95);
@@ -143,7 +143,7 @@
 
 [data-theme=dark] {
   --glass-bg: rgb(44 33 64 / 0.55);
-  --glass-bg-strong: rgb(30 22 44 / 0.82);
+  --glass-bg-strong: rgb(30 22 44 / 0.94);
   --glass-inset: rgb(255 255 255 / 0.06);
   --glass-edge: rgb(255 255 255 / 0.12);
   --glass-highlight: rgb(255 255 255 / 0.22);
@@ -249,8 +249,15 @@ body::before {
   }
 
   /* Denser glass for dialogs, so text over busy content stays readable. */
-  .glass-strong {
+  /* Dialogs: near-opaque and without a backdrop filter of their own. The
+     dim, blurred layer behind them already separates them from the page,
+     and WebKit draws text inside a backdrop-filtered panel soft, which made
+     dialog titles look blurred. */
+  .glass.glass-strong {
     background-color: var(--glass-bg-strong);
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   /* A recessed area inside a glass panel, such as the file list. */
