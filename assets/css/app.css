@@ -118,7 +118,7 @@
    Apple's Liquid Glass material: the top bar, torrent cards, dialogs and
    footer. Each theme sets its own tint, edge and shadow. */
 :root {
-  --glass-bg: rgb(255 255 255 / 0.32);
+  --glass-bg: rgb(255 255 255 / 0.42);
   --glass-bg-strong: rgb(255 255 255 / 0.72);
   --glass-inset: rgb(255 255 255 / 0.38);
   --glass-edge: rgb(255 255 255 / 0.9);
@@ -126,9 +126,13 @@
   --glass-shadow: 0 1px 2px rgb(70 40 120 / 0.1), 0 14px 34px rgb(70 40 120 / 0.18);
   --glass-hover: rgb(94 45 145 / 0.1);
   --glass-track: rgb(94 45 145 / 0.12);
-  --glass-backdrop: #e7ddf3;
-  --glass-sheen: rgb(255 255 255 / 0.95);
-  --glass-glow: rgb(123 66 189 / 0.12);
+  --glass-backdrop: #efe8f8;
+  --glass-blobs:
+    radial-gradient(36rem 30rem at 0% 40%, rgb(167 123 224 / 0.32), transparent 70%),
+    radial-gradient(30rem 26rem at 85% 55%, rgb(253 122 60 / 0.18), transparent 70%),
+    radial-gradient(30rem 24rem at 30% 100%, rgb(106 168 255 / 0.18), transparent 70%);
+  --glass-sheen: rgb(255 255 255 / 0.7);
+  --glass-glow: rgb(123 66 189 / 0.06);
   --glass-rim-shade: rgb(94 45 145 / 0.16);
   --glass-inner: rgb(255 255 255 / 0.55);
 }
@@ -143,17 +147,28 @@
   --glass-hover: rgb(255 255 255 / 0.12);
   --glass-track: rgb(255 255 255 / 0.12);
   --glass-backdrop: #110d18;
-  --glass-sheen: rgb(255 255 255 / 0.1);
+  --glass-blobs:
+    radial-gradient(36rem 30rem at 0% 40%, rgb(94 45 145 / 0.45), transparent 70%),
+    radial-gradient(30rem 26rem at 85% 55%, rgb(253 79 0 / 0.12), transparent 70%);
+  --glass-sheen: rgb(255 255 255 / 0.07);
   --glass-glow: rgb(160 110 230 / 0.1);
   --glass-rim-shade: rgb(0 0 0 / 0.35);
   --glass-inner: rgb(255 255 255 / 0.03);
 }
 
-/* One flat color per theme. The macOS window paints its title bar with the
-   page's background, so a single color lets the two blend into one surface. */
+/* The macOS window paints its title bar with the page's base color, so the
+   top of the page stays exactly that color and the pale color washes behind
+   the glass only start further down. */
 html,
 body {
   background-color: var(--glass-backdrop);
+}
+
+body {
+  background-image:
+    linear-gradient(to bottom, var(--glass-backdrop) 0, var(--glass-backdrop) 3.5rem, transparent 14rem),
+    var(--glass-blobs);
+  background-attachment: fixed;
 }
 
 @layer components {
