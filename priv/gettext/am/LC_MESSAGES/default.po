@@ -772,6 +772,11 @@ msgstr "ሁሉንም ምረጥ"
 msgid "Third-Party Licenses"
 msgstr "የሶስተኛ ወገን ፈቃዶች"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:55
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "የግላዊነት መመሪያ"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

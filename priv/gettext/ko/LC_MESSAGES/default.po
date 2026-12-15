@@ -772,6 +772,11 @@ msgstr "전체 선택"
 msgid "Third-Party Licenses"
 msgstr "타사 라이선스"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:55
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "개인정보 처리방침"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

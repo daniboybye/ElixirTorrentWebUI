@@ -772,6 +772,11 @@ msgstr "تحديد الكل"
 msgid "Third-Party Licenses"
 msgstr "تراخيص الجهات الخارجية"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:55
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "سياسة الخصوصية"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

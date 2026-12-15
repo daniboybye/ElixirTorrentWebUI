@@ -772,6 +772,11 @@ msgstr "Atlasīt visu"
 msgid "Third-Party Licenses"
 msgstr "Trešo pušu licences"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:55
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "Privātuma politika"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

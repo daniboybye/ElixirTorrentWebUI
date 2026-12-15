@@ -776,6 +776,11 @@ msgstr "Összes kijelölése"
 msgid "Third-Party Licenses"
 msgstr "Harmadik féltől származó licencek"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:55
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "Adatvédelmi irányelvek"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

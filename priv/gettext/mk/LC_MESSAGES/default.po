@@ -772,6 +772,11 @@ msgstr "Избери сè"
 msgid "Third-Party Licenses"
 msgstr "Лиценци од трети страни"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:55
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "Политика за приватност"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

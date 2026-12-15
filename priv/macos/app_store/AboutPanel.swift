@@ -18,6 +18,8 @@ private final class AboutWindow: NSWindow {
 final class AboutPanel: NSObject {
     private static let webSource = "github.com/daniboybye/ElixirTorrentWebUI"
     private static let engineSource = "github.com/daniboybye/ElixirTorrent"
+    /// Published from `site/` by the Pages workflow; the App Store listing links it too.
+    static let privacyPolicy = URL(string: "https://daniboybye.github.io/ElixirTorrentWebUI/privacy/")!
     private static let textWidth: CGFloat = 380
     private static let padding: CGFloat = 32
 
@@ -53,7 +55,16 @@ final class AboutPanel: NSObject {
             action: #selector(showLicenses)
         )
 
-        let stack = NSStackView(views: [icon, name, version, credits(), licenses, copyright])
+        let privacy = NSButton(
+            title: NativeText.get("privacyPolicy", "Privacy Policy"),
+            target: self,
+            action: #selector(showPrivacyPolicy)
+        )
+        let buttons = NSStackView(views: [licenses, privacy])
+        buttons.orientation = .horizontal
+        buttons.spacing = 8
+
+        let stack = NSStackView(views: [icon, name, version, credits(), buttons, copyright])
         stack.orientation = .vertical
         stack.alignment = .centerX
         stack.spacing = 12
@@ -87,6 +98,11 @@ final class AboutPanel: NSObject {
         if let file = Bundle.main.url(forResource: "THIRD-PARTY-LICENSES", withExtension: "txt") {
             NSWorkspace.shared.open(file)
         }
+    }
+
+    @objc
+    private func showPrivacyPolicy() {
+        NSWorkspace.shared.open(Self.privacyPolicy)
     }
 
     private func value(_ key: String) -> String {

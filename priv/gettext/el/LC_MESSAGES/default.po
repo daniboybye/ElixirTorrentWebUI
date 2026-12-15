@@ -776,6 +776,11 @@ msgstr "Επιλογή όλων"
 msgid "Third-Party Licenses"
 msgstr "Άδειες τρίτων"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:55
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "Πολιτική απορρήτου"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

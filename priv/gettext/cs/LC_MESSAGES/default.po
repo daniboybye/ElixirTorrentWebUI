@@ -772,6 +772,11 @@ msgstr "Vybrat vše"
 msgid "Third-Party Licenses"
 msgstr "Licence třetích stran"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:55
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "Zásady ochrany osobních údajů"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

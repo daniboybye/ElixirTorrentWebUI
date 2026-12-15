@@ -51,7 +51,8 @@ defmodule ElixirTorrentWebUI.NativeStrings do
         gettext(
           "No analytics, no telemetry. Your data stays on this Mac; trackers and peers see your IP address."
         ),
-      "licenses" => gettext("Third-Party Licenses")
+      "licenses" => gettext("Third-Party Licenses"),
+      "privacyPolicy" => gettext("Privacy Policy")
     }
   end
 end
