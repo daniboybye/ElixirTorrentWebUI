@@ -110,12 +110,16 @@ final class DocumentWindows: NSObject, WKNavigationDelegate {
     // swiftlint:disable:next implicitly_unwrapped_optional
     func webView(_ webView: WKWebView, didFailProvisionalNavigation _: WKNavigation!, withError _: any Error) {
         let link = Self.privacyPolicy.absoluteString
+        let message = NativeText.get(
+            "privacyUnavailable",
+            "The privacy policy could not be loaded. Check your internet connection."
+        )
         webView.loadHTMLString(
             """
             <meta name="viewport" content="width=device-width">
             <style>:root { color-scheme: light dark }</style>
             <style>body { font: 15px -apple-system, sans-serif; margin: 2rem; line-height: 1.5 }</style>
-            <p>The privacy policy could not be loaded. Check the internet connection.</p>
+            <p>\(message)</p>
             <p><a href="\(link)">\(link)</a></p>
             """,
             baseURL: nil
