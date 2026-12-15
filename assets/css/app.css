@@ -119,7 +119,7 @@
    footer. Each theme sets its own tint, edge and shadow. */
 :root {
   --glass-bg: rgb(255 255 255 / 0.42);
-  --glass-bg-strong: rgb(252 250 255 / 0.94);
+  --glass-bg-strong: rgb(252 250 255);
   --glass-inset: rgb(255 255 255 / 0.38);
   --glass-edge: rgb(255 255 255 / 0.9);
   --glass-highlight: rgb(255 255 255 / 0.95);
@@ -143,7 +143,7 @@
 
 [data-theme=dark] {
   --glass-bg: rgb(44 33 64 / 0.55);
-  --glass-bg-strong: rgb(30 22 44 / 0.94);
+  --glass-bg-strong: rgb(30 22 44);
   --glass-inset: rgb(255 255 255 / 0.06);
   --glass-edge: rgb(255 255 255 / 0.12);
   --glass-highlight: rgb(255 255 255 / 0.22);
