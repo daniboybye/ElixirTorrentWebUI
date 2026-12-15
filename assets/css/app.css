@@ -118,27 +118,35 @@
    Apple's Liquid Glass material: the top bar, torrent cards, dialogs and
    footer. Each theme sets its own tint, edge and shadow. */
 :root {
-  --glass-bg: rgb(255 255 255 / 0.6);
+  --glass-bg: rgb(255 255 255 / 0.5);
   --glass-bg-strong: rgb(255 255 255 / 0.72);
   --glass-inset: rgb(255 255 255 / 0.38);
-  --glass-edge: rgb(255 255 255 / 0.75);
+  --glass-edge: rgb(255 255 255 / 0.9);
   --glass-highlight: rgb(255 255 255 / 0.95);
-  --glass-shadow: 0 10px 36px rgb(70 40 120 / 0.14);
+  --glass-shadow: 0 1px 2px rgb(70 40 120 / 0.08), 0 12px 32px rgb(70 40 120 / 0.14);
   --glass-hover: rgb(94 45 145 / 0.1);
   --glass-track: rgb(94 45 145 / 0.12);
   --glass-backdrop: #efe8f8;
+  --glass-sheen: rgb(255 255 255 / 0.85);
+  --glass-glow: rgb(123 66 189 / 0.08);
+  --glass-rim-shade: rgb(94 45 145 / 0.1);
+  --glass-inner: rgb(255 255 255 / 0.55);
 }
 
 [data-theme=dark] {
-  --glass-bg: rgb(36 27 52 / 0.5);
+  --glass-bg: rgb(44 33 64 / 0.55);
   --glass-bg-strong: rgb(30 22 44 / 0.82);
   --glass-inset: rgb(255 255 255 / 0.06);
-  --glass-edge: rgb(255 255 255 / 0.14);
-  --glass-highlight: rgb(255 255 255 / 0.18);
+  --glass-edge: rgb(255 255 255 / 0.12);
+  --glass-highlight: rgb(255 255 255 / 0.22);
   --glass-shadow: 0 10px 40px rgb(0 0 0 / 0.45);
   --glass-hover: rgb(255 255 255 / 0.12);
   --glass-track: rgb(255 255 255 / 0.12);
   --glass-backdrop: #110d18;
+  --glass-sheen: rgb(255 255 255 / 0.1);
+  --glass-glow: rgb(160 110 230 / 0.1);
+  --glass-rim-shade: rgb(0 0 0 / 0.35);
+  --glass-inner: rgb(255 255 255 / 0.03);
 }
 
 /* One flat color per theme. The macOS window paints its title bar with the
@@ -150,10 +158,25 @@ body {
 
 @layer components {
   /* A floating glass panel: cards, dialogs, the footer. */
+  /* Over a flat page there is nothing to blur, so the glass shows through
+     its own light: a sheen that fades from the top-left corner, a bright rim
+     where light catches the top and left edges, a darker one at the bottom
+     and right, and a soft drop shadow. */
   .glass {
     background-color: var(--glass-bg);
+    background-image: linear-gradient(
+      155deg,
+      var(--glass-sheen) 0%,
+      transparent 42%,
+      transparent 78%,
+      var(--glass-glow) 100%
+    );
     border: 1px solid var(--glass-edge);
-    box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+    box-shadow:
+      inset 1px 1px 0 var(--glass-highlight),
+      inset -1px -1px 0 var(--glass-rim-shade),
+      inset 0 0 18px var(--glass-inner),
+      var(--glass-shadow);
     -webkit-backdrop-filter: blur(28px) saturate(180%);
     backdrop-filter: blur(28px) saturate(180%);
   }
