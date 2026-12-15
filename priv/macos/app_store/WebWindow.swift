@@ -50,7 +50,7 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
 
     @objc
     func showPrivacyPolicy() {
-        NSWorkspace.shared.open(AboutPanel.privacyPolicy)
+        DocumentWindows.shared.showPrivacyPolicy()
     }
 
     /// `evaluateJavaScript` counts as a user gesture, so this also opens the
