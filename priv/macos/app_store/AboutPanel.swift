@@ -18,8 +18,6 @@ private final class AboutWindow: NSWindow {
 final class AboutPanel: NSObject {
     private static let webSource = "github.com/daniboybye/ElixirTorrentWebUI"
     private static let engineSource = "github.com/daniboybye/ElixirTorrent"
-    /// Published from `site/` by the Pages workflow; the App Store listing links it too.
-    static let privacyPolicy = URL(string: "https://daniboybye.github.io/ElixirTorrentWebUI/privacy/")!
     private static let textWidth: CGFloat = 380
     private static let padding: CGFloat = 32
 
@@ -92,17 +90,14 @@ final class AboutPanel: NSObject {
         window = nil
     }
 
-    /// The build writes this file from what it actually bundles.
     @objc
     private func showLicenses() {
-        if let file = Bundle.main.url(forResource: "THIRD-PARTY-LICENSES", withExtension: "txt") {
-            NSWorkspace.shared.open(file)
-        }
+        DocumentWindows.shared.showLicenses()
     }
 
     @objc
     private func showPrivacyPolicy() {
-        NSWorkspace.shared.open(Self.privacyPolicy)
+        DocumentWindows.shared.showPrivacyPolicy()
     }
 
     private func value(_ key: String) -> String {
