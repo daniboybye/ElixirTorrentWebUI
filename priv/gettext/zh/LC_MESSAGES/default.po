@@ -772,6 +772,11 @@ msgstr "全选"
 msgid "Third-Party Licenses"
 msgstr "第三方许可证"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:55
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "隐私政策"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

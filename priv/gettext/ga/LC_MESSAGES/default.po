@@ -778,6 +778,11 @@ msgstr "Roghnaigh Uile"
 msgid "Third-Party Licenses"
 msgstr "Ceadúnais Tríú Páirtí"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:55
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "Polasaí príobháideachta"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

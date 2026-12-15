@@ -774,6 +774,11 @@ msgstr "سب منتخب کریں"
 msgid "Third-Party Licenses"
 msgstr "فریق ثالث کے لائسنس"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:55
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "رازداری کی پالیسی"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

@@ -33,6 +33,8 @@ enum MainMenu {
         let help = NSMenu(title: text("help", "Help"))
         let report = text("report", "Report a Problem…")
         add(report, #selector(WebWindow.reportProblem), "", to: help, target: target)
+        let privacy = text("privacyPolicy", "Privacy Policy")
+        add(privacy, #selector(WebWindow.showPrivacyPolicy), "", to: help, target: target)
 
         let main = NSMenu()
         for menu in [app, file, edit, window, help] {

@@ -48,6 +48,11 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
         click("#open-report")
     }
 
+    @objc
+    func showPrivacyPolicy() {
+        NSWorkspace.shared.open(AboutPanel.privacyPolicy)
+    }
+
     /// `evaluateJavaScript` counts as a user gesture, so this also opens the
     /// file dialog behind a file input.
     private func click(_ selector: String) {

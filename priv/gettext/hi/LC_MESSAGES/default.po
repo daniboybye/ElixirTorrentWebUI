@@ -774,6 +774,11 @@ msgstr "सभी चुनें"
 msgid "Third-Party Licenses"
 msgstr "तृतीय-पक्ष लाइसेंस"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:55
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "गोपनीयता नीति"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

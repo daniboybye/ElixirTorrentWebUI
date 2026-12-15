@@ -772,6 +772,11 @@ msgstr "အားလုံးရွေးရန်"
 msgid "Third-Party Licenses"
 msgstr "ပြင်ပအဖွဲ့ လိုင်စင်များ"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:55
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "ကိုယ်ရေးအချက်အလက် မူဝါဒ"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

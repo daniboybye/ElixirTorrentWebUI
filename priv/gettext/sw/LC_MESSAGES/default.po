@@ -774,6 +774,11 @@ msgstr "Chagua Zote"
 msgid "Third-Party Licenses"
 msgstr "Leseni za Wahusika Wengine"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:55
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "Sera ya Faragha"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

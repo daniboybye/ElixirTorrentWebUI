@@ -774,6 +774,11 @@ msgstr "Seleccionar todo"
 msgid "Third-Party Licenses"
 msgstr "Licencias de terceros"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:55
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "Política de privacidad"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

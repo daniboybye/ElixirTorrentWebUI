@@ -772,6 +772,11 @@ msgstr "Žymėti viską"
 msgid "Third-Party Licenses"
 msgstr "Trečiųjų šalių licencijos"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:55
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "Privatumo politika"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"
