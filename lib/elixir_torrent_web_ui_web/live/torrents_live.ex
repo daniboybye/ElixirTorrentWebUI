@@ -620,9 +620,9 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
     ~H"""
     <Layouts.app flash={@flash}>
       <div id="torrents-live" phx-hook="UiState" data-locale={@locale} class="space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-base-300 bg-base-200 px-4 py-3">
+        <div class="glass sticky top-3 z-30 flex flex-wrap items-center justify-between gap-3 rounded-[1.75rem] py-2 pr-2.5 pl-3">
           <div class="flex items-center gap-3">
-            <.app_logo id="app-logo" class="size-9 shrink-0" />
+            <.app_logo id="app-logo" class="size-9 shrink-0 rounded-[0.6rem]" />
             <div>
               <p class="text-base font-semibold text-base-content">
                 {ElixirTorrentWebUI.AppName.get()}
@@ -632,12 +632,12 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
 
           <.aggregate_stats_bar stats={@stats} />
 
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               id="paste-magnet-go"
               phx-hook=".PasteMagnet"
-              class="inline-flex h-9 cursor-pointer items-center rounded-md border border-transparent bg-primary px-4 text-sm font-semibold text-primary-content hover:brightness-110"
+              class="glass-pill"
               aria-label={gettext("Paste magnet & Go")}
             >
               {gettext("Paste magnet & Go")}
@@ -647,7 +647,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
               <.live_file_input upload={@uploads.torrent} class="sr-only" />
               <label
                 for={@uploads.torrent.ref}
-                class="inline-flex h-9 cursor-pointer items-center rounded-md border border-transparent bg-primary px-4 text-sm font-semibold text-primary-content hover:brightness-110"
+                class="glass-pill"
               >
                 {gettext("Add torrent")}
               </label>
@@ -691,7 +691,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             locale={@locale}
           />
 
-          <div class="rounded-2xl border border-dashed border-base-300 bg-base-200 px-6 py-10 text-center text-base-content/60">
+          <div class="glass rounded-[1.375rem] border-dashed! border-base-content/25! px-6 py-10 text-center text-base-content/65">
             {gettext("Drag and drop a `.torrent` file here, or")}
             <label
               for={@uploads.torrent.ref}
@@ -704,7 +704,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
 
         <div
           :if={@torrents == []}
-          class="rounded-xl border border-base-300 bg-base-200 px-4 py-8 text-center text-base-content/70"
+          class="glass rounded-[1.375rem] px-4 py-8 text-center text-base-content/70"
         >
           {gettext("No active torrents. Add a `.torrent` file or magnet link to start downloading.")}
         </div>
@@ -742,12 +742,12 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
       data-drop-title={gettext("Drop files here!")}
       data-reject-title={gettext("This file type is not supported")}
       data-drop-hint={gettext("Only `.torrent` files accepted")}
-      class="pointer-events-none fixed inset-0 z-40 hidden items-center justify-center bg-base-100/80 backdrop-blur-sm transition-opacity"
+      class="pointer-events-none fixed inset-0 z-40 hidden items-center justify-center bg-base-100/40 backdrop-blur-md transition-opacity"
       aria-hidden="true"
     >
       <div
         data-overlay-card
-        class="rounded-3xl border-4 border-dashed border-primary bg-base-200/90 px-12 py-10 text-center shadow-2xl"
+        class="glass glass-strong rounded-[2rem] border-4! border-dashed! border-primary! px-12 py-10 text-center"
       >
         <span data-overlay-icon-ok class="block">
           <.app_logo class="mx-auto size-16" />
@@ -1004,7 +1004,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
     ~H"""
     <div
       id={"torrent-#{@torrent.id}-#{@locale}"}
-      class="relative overflow-visible rounded-2xl border border-base-300 bg-base-200"
+      class="glass relative overflow-visible rounded-[1.375rem]"
     >
       <div class="flex items-start gap-3 px-4 py-4">
         <span
@@ -1033,7 +1033,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
               id={"torrent-report-#{@torrent.id}"}
               phx-click="open_report"
               phx-value-torrent_id={@torrent.id}
-              class="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-base-content/70 transition hover:bg-base-300 hover:text-base-content"
+              class="glass-icon size-8 text-base-content/70 hover:text-base-content"
               aria-label={gettext("Report a problem")}
             >
               <.icon name="hero-flag" class="size-5" />
@@ -1045,7 +1045,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
               id={"torrent-folder-#{@torrent.id}"}
               phx-click="show_folder"
               phx-value-id={@torrent.id}
-              class="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-base-content/70 transition hover:bg-base-300 hover:text-base-content"
+              class="glass-icon size-8 text-base-content/70 hover:text-base-content"
               aria-label={gettext("Show Folder")}
             >
               <.icon name="hero-folder-open" class="size-5" />
@@ -1057,7 +1057,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
               id={"torrent-remove-#{@torrent.id}"}
               phx-click="open_remove_dialog"
               phx-value-id={@torrent.id}
-              class="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-base-content/70 transition hover:bg-base-300 hover:text-error"
+              class="glass-icon size-8 text-base-content/70 hover:text-error"
               aria-label={gettext("Remove Torrent")}
             >
               <.icon name="hero-trash" class="size-5" />
@@ -1074,7 +1074,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
               id={"torrent-expand-#{@torrent.id}"}
               phx-click="toggle_expand"
               phx-value-id={@torrent.id}
-              class="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-base-content/70 transition hover:bg-base-300 hover:text-base-content"
+              class="glass-icon size-8 text-base-content/70 hover:text-base-content"
               aria-expanded={to_string(@expanded)}
               aria-controls={"torrent-files-#{@torrent.id}"}
               aria-label={
@@ -1093,7 +1093,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
       <%= if @torrent.status == "Seeding" do %>
         <div class={[
           "flex flex-wrap items-center gap-x-5 gap-y-2 px-4 pb-4 text-sm tabular-nums text-base-content/80",
-          !@expanded && "rounded-b-2xl"
+          !@expanded && "rounded-b-[1.375rem]"
         ]}>
           <span class="min-w-[3rem] text-secondary">↑ {format_speed(@torrent.up_kbps)}</span>
           <span class="text-base-content/40">|</span>
@@ -1116,7 +1116,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           <span class="min-w-[1.4rem]">{format_percent(@torrent.progress)}</span>
         </div>
 
-        <div class="mx-4 mb-4 h-1.5 overflow-hidden rounded-full bg-base-300">
+        <div class="mx-4 mb-4 h-1.5 overflow-hidden rounded-full bg-[var(--glass-track)]">
           <div
             class="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-[width] duration-500"
             style={"width: #{clamp_percent(@torrent.progress)}%"}
@@ -1128,7 +1128,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
       <%= if @expanded do %>
         <div
           id={"torrent-files-#{@torrent.id}"}
-          class="rounded-b-2xl border-t border-base-300 bg-base-100/40 px-4 py-4"
+          class="rounded-b-[1.375rem] border-t border-[var(--glass-track)] px-4 py-4"
         >
           <div class="flex flex-col gap-4 md:grid md:grid-cols-[max-content_minmax(0,1fr)] md:items-start md:gap-x-4">
             <div class="flex flex-row gap-8 text-sm text-base-content/80 md:flex-col md:gap-3 md:shrink-0">
@@ -1153,8 +1153,8 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             </div>
 
             <div class="min-w-0 w-full">
-              <div class="w-full overflow-hidden rounded-xl border border-base-300">
-                <div class="grid grid-cols-[minmax(0,1fr)_5rem_6rem] gap-3 border-b border-base-300 bg-base-300/50 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-base-content/60">
+              <div class="glass-inset w-full overflow-hidden rounded-2xl">
+                <div class="grid grid-cols-[minmax(0,1fr)_5rem_6rem] gap-3 border-b border-[var(--glass-track)] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-base-content/60">
                   <span>{gettext("Name")}</span>
                   <span class="text-right">{gettext("Size")}</span>
                   <span class="text-right">{gettext("Download")}</span>
@@ -1163,7 +1163,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
                   :for={file <- @torrent.files}
                   id={"torrent-file-#{@torrent.id}-#{file.index}"}
                   class={[
-                    "grid grid-cols-[minmax(0,1fr)_5rem_6rem] gap-3 border-b border-base-300/70 px-4 py-3 text-sm last:border-b-0 transition-colors hover:bg-base-300/70",
+                    "grid grid-cols-[minmax(0,1fr)_5rem_6rem] gap-3 border-b border-[var(--glass-track)] px-4 py-3 text-sm last:border-b-0 transition-colors hover:bg-[var(--glass-hover)]",
                     file_action(file) && "group cursor-pointer"
                   ]}
                   phx-click={file_action(file)}
@@ -1223,7 +1223,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
       <% Engine.previewable_image?(@file) -> %>
         <span
           id={"torrent-file-image-#{@torrent_id}-#{@file.index}"}
-          class="inline-flex size-9 shrink-0 overflow-hidden rounded-md border border-base-300 bg-base-300/40"
+          class="inline-flex size-9 shrink-0 overflow-hidden rounded-lg border border-[var(--glass-track)] bg-[var(--glass-inset)]"
           aria-hidden="true"
         >
           <img
@@ -1237,7 +1237,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
       <% Engine.openable_image?(@file) -> %>
         <span
           id={"torrent-file-image-#{@torrent_id}-#{@file.index}"}
-          class="inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-base-300 bg-base-300/40 text-base-content/70"
+          class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-[var(--glass-track)] bg-[var(--glass-inset)] text-base-content/70"
           aria-hidden="true"
         >
           <.icon name="hero-photo" class="size-5" />
@@ -1280,10 +1280,10 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
         type="button"
         id="media-player-backdrop"
         phx-click="close_player"
-        class="absolute inset-0 cursor-default bg-black/80"
+        class="absolute inset-0 cursor-default bg-black/70 backdrop-blur-sm"
         aria-label={gettext("Close player")}
       />
-      <div class="relative z-10 max-h-[calc(100dvh-2rem)] overflow-y-auto w-full max-w-5xl rounded-2xl border border-base-300 bg-base-100 p-4 shadow-2xl sm:p-6">
+      <div class="relative z-10 max-h-[calc(100dvh-2rem)] overflow-y-auto w-full max-w-5xl glass glass-strong rounded-[1.75rem] p-4  sm:p-6">
         <div class="mb-4 flex items-start justify-between gap-4">
           <h2
             id="media-player-title"
@@ -1296,7 +1296,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             type="button"
             id="media-player-close"
             phx-click="close_player"
-            class="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-base-content/60 transition hover:bg-base-300 hover:text-base-content"
+            class="glass-icon size-8 shrink-0 text-base-content/60 hover:text-base-content"
             aria-label={gettext("Close")}
           >
             <.icon name="hero-x-mark" class="size-5" />
@@ -1308,7 +1308,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             controls
             autoplay
             playsinline
-            class="aspect-video w-full rounded-xl bg-black"
+            class="aspect-video w-full rounded-2xl bg-black"
             src={@player.src}
           />
         </div>
@@ -1341,14 +1341,14 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
         type="button"
         id="settings-dialog-backdrop"
         phx-click="close_settings"
-        class="absolute inset-0 cursor-default bg-black/50"
+        class="absolute inset-0 cursor-default bg-black/35 backdrop-blur-[2px]"
         aria-label={gettext("Cancel")}
       />
       <form
         id="settings-form"
         phx-submit="apply_settings"
         phx-change="settings_locale_changed"
-        class="relative z-10 max-h-[calc(100dvh-2rem)] overflow-y-auto w-full max-w-lg rounded-2xl border border-base-300 bg-base-100 p-6 shadow-2xl"
+        class="relative z-10 max-h-[calc(100dvh-2rem)] overflow-y-auto w-full max-w-lg glass glass-strong rounded-[1.75rem] p-6 "
       >
         <div class="flex items-start justify-between gap-4">
           <h2 id="settings-dialog-title" class="text-xl font-semibold text-base-content">
@@ -1358,7 +1358,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             type="button"
             id="settings-dialog-close"
             phx-click="close_settings"
-            class="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-base-content/60 transition hover:bg-base-300 hover:text-base-content"
+            class="glass-icon size-8 text-base-content/60 hover:text-base-content"
             aria-label={gettext("Cancel")}
           >
             <.icon name="hero-x-mark" class="size-5" />
@@ -1393,7 +1393,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
               type="button"
               id="settings-default-handler-set"
               phx-click="request_default_handler"
-              class="inline-flex h-9 shrink-0 cursor-pointer items-center rounded-md border border-transparent bg-warning px-4 text-sm font-semibold text-warning-content hover:brightness-110"
+              class="inline-flex h-9 shrink-0 cursor-pointer items-center rounded-full border border-transparent bg-warning px-4 text-sm font-semibold text-warning-content hover:brightness-110"
             >
               {gettext("Set as default")}
             </button>
@@ -1407,7 +1407,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           <select
             id="settings-locale"
             name="locale"
-            class="select select-bordered w-full bg-base-100 text-base-content"
+            class="select select-bordered w-full rounded-xl bg-base-100/70 text-base-content"
           >
             <option
               :for={lang <- @languages}
@@ -1423,7 +1423,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           <p class="mb-2 text-sm font-medium text-base-content">
             {gettext("Default download folder")}
           </p>
-          <div class="flex items-center gap-3 rounded-lg border border-base-300 bg-base-200/40 px-3 py-2.5">
+          <div class="flex items-center gap-3 glass-inset rounded-2xl border border-[var(--glass-track)] px-3 py-2.5">
             <p
               id="settings-download-folder-path"
               data-selectable
@@ -1436,14 +1436,14 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
               type="button"
               id="settings-download-folder-change"
               phx-click="choose_download_folder"
-              class="inline-flex shrink-0 cursor-pointer items-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-semibold text-primary-content hover:brightness-110"
+              class="glass-pill shrink-0"
             >
               {gettext("Change")}
             </button>
           </div>
         </div>
 
-        <div class="mt-6 rounded-lg border border-base-300 bg-base-200/40 px-3 py-3">
+        <div class="mt-6 glass-inset rounded-2xl border border-[var(--glass-track)] px-3 py-3">
           <p class="text-sm font-medium text-base-content">
             {gettext("Lifetime transfer statistics")}
           </p>
@@ -1455,7 +1455,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             id="settings-reset-statistics"
             phx-click="reset_statistics"
             data-confirm={gettext("Reset lifetime transfer statistics?")}
-            class="mt-3 inline-flex cursor-pointer items-center rounded-md border border-error/50 bg-base-100 px-4 py-2 text-sm font-semibold text-error transition hover:bg-error hover:text-error-content"
+            class="mt-3 inline-flex cursor-pointer items-center rounded-full border border-error/50 bg-base-100/60 px-4 py-2 text-sm font-semibold text-error transition hover:bg-error hover:text-error-content"
           >
             {gettext("Reset Statistics")}
           </button>
@@ -1464,7 +1464,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
         <div
           :if={@debug_tools}
           id="settings-debug"
-          class="mt-6 rounded-lg border border-base-300 bg-base-200/40 px-3 py-3"
+          class="mt-6 glass-inset rounded-2xl border border-[var(--glass-track)] px-3 py-3"
         >
           <p class="text-sm font-medium text-base-content">{gettext("Debug")}</p>
           <p class="mt-1 text-xs text-base-content/60">
@@ -1475,7 +1475,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             id="settings-delete-log-files"
             phx-click="delete_log_files"
             data-confirm={gettext("Delete all log files?")}
-            class="mt-3 inline-flex cursor-pointer items-center rounded-md border border-error/50 bg-base-100 px-4 py-2 text-sm font-semibold text-error transition hover:bg-error hover:text-error-content"
+            class="mt-3 inline-flex cursor-pointer items-center rounded-full border border-error/50 bg-base-100/60 px-4 py-2 text-sm font-semibold text-error transition hover:bg-error hover:text-error-content"
           >
             {gettext("Delete log files")}
           </button>
@@ -1486,14 +1486,14 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             type="button"
             id="settings-cancel"
             phx-click="close_settings"
-            class="inline-flex cursor-pointer items-center rounded-lg border border-base-300 bg-base-100 px-5 py-2.5 text-sm font-semibold text-base-content transition hover:bg-base-300/40"
+            class="inline-flex cursor-pointer items-center rounded-full border border-[var(--glass-edge)] bg-[var(--glass-inset)] px-5 py-2.5 text-sm font-semibold text-base-content transition hover:bg-[var(--glass-hover)]"
           >
             {gettext("Cancel")}
           </button>
           <button
             type="submit"
             id="settings-apply"
-            class="inline-flex cursor-pointer items-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-content transition hover:brightness-110"
+            class="glass-pill h-auto! px-5! py-2.5"
           >
             {gettext("Apply")}
           </button>
@@ -1523,16 +1523,16 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
         type="button"
         id="report-dialog-backdrop"
         phx-click="close_report"
-        class="absolute inset-0 cursor-default bg-black/50"
+        class="absolute inset-0 cursor-default bg-black/35 backdrop-blur-[2px]"
         aria-label={gettext("Cancel")}
       />
       <form
         id="report-form"
         phx-change="update_report"
         phx-submit="update_report"
-        class="relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-2xl"
+        class="relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden glass glass-strong rounded-[1.75rem] "
       >
-        <div class="flex items-start justify-between gap-4 border-b border-base-300 px-6 py-4">
+        <div class="flex items-start justify-between gap-4 border-b border-[var(--glass-track)] px-6 py-4">
           <h2 id="report-dialog-title" class="text-xl font-semibold text-base-content">
             {gettext("Report a problem")}
           </h2>
@@ -1540,7 +1540,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             type="button"
             id="report-dialog-close"
             phx-click="close_report"
-            class="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-base-content/60 transition hover:bg-base-300 hover:text-base-content"
+            class="glass-icon size-8 text-base-content/60 hover:text-base-content"
             aria-label={gettext("Cancel")}
           >
             <.icon name="hero-x-mark" class="size-5" />
@@ -1555,7 +1555,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             <select
               id="report-category"
               name="category"
-              class="select select-bordered w-full bg-base-100 text-base-content"
+              class="select select-bordered w-full rounded-xl bg-base-100/70 text-base-content"
             >
               <option value="" selected={@form.category in [nil, ""]}>
                 {gettext("Choose a category…")}
@@ -1584,11 +1584,11 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
               placeholder={
                 gettext("What did you do, what did you expect, and what happened instead?")
               }
-              class="textarea textarea-bordered w-full bg-base-100 text-base-content"
+              class="textarea textarea-bordered w-full rounded-xl bg-base-100/70 text-base-content"
             >{@form.description}</textarea>
           </div>
 
-          <div class="rounded-lg border border-base-300 bg-base-200/40 p-4">
+          <div class="glass-inset rounded-2xl border border-[var(--glass-track)] p-4">
             <p class="text-sm font-medium text-base-content">
               {gettext("Attach a torrent (optional)")}
             </p>
@@ -1601,7 +1601,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             <div
               :if={@form.torrent_context}
               data-selectable
-              class="mt-3 rounded-md border border-base-300 bg-base-100 p-3 text-xs text-base-content/80"
+              class="mt-3 rounded-xl border border-[var(--glass-track)] bg-base-100/70 p-3 text-xs text-base-content/80"
             >
               <p class="font-semibold text-base-content">
                 {gettext("From this torrent")}
@@ -1621,7 +1621,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
                 </label>
                 <div
                   :if={@form.torrent_summary}
-                  class="flex items-center justify-between gap-3 rounded-md border border-base-300 bg-base-100 p-3 text-xs"
+                  class="flex items-center justify-between gap-3 rounded-xl border border-[var(--glass-track)] bg-base-100/70 p-3 text-xs"
                 >
                   <div class="min-w-0" data-selectable>
                     <p
@@ -1638,7 +1638,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
                     type="button"
                     id="report-torrent-clear"
                     phx-click="clear_report_torrent"
-                    class="inline-flex shrink-0 cursor-pointer items-center rounded-md border border-base-300 bg-base-100 px-2.5 py-1 text-xs font-medium text-base-content transition hover:bg-base-300/40"
+                    class="inline-flex shrink-0 cursor-pointer items-center rounded-xl border border-[var(--glass-track)] bg-base-100/70 px-2.5 py-1 text-xs font-medium text-base-content transition hover:bg-[var(--glass-hover)]"
                   >
                     {gettext("Remove")}
                   </button>
@@ -1648,7 +1648,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
                   <.live_file_input upload={@uploads.report_torrent} class="sr-only" />
                   <label
                     for={@uploads.report_torrent.ref}
-                    class="mt-1 inline-flex cursor-pointer items-center rounded-md border border-base-300 bg-base-100 px-3 py-2 text-xs font-medium text-base-content transition hover:bg-base-300/40"
+                    class="mt-1 inline-flex cursor-pointer items-center rounded-xl border border-[var(--glass-track)] bg-base-100/70 px-3 py-2 text-xs font-medium text-base-content transition hover:bg-[var(--glass-hover)]"
                   >
                     {gettext("Choose .torrent…")}
                   </label>
@@ -1668,19 +1668,19 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
                   type="text"
                   value={@form.magnet || ""}
                   placeholder="magnet:?xt=urn:btih:…"
-                  class="input input-bordered w-full bg-base-100 text-xs font-mono text-base-content"
+                  class="input input-bordered w-full rounded-xl bg-base-100/70 text-xs font-mono text-base-content"
                 />
               </div>
             </div>
           </div>
 
-          <details class="rounded-lg border border-base-300 bg-base-200/40 px-4 py-3">
+          <details class="glass-inset rounded-2xl border border-[var(--glass-track)] px-4 py-3">
             <summary class="cursor-pointer text-sm font-medium text-base-content">
               {gettext("Preview what will be sent")}
             </summary>
             <pre
               id="report-preview"
-              class="mt-3 max-h-64 overflow-auto rounded-md border border-base-300 bg-base-100 p-3 text-xs leading-relaxed text-base-content/80"
+              class="mt-3 max-h-64 overflow-auto rounded-xl border border-[var(--glass-track)] bg-base-100/70 p-3 text-xs leading-relaxed text-base-content/80"
             ><code>{@issue_url}</code></pre>
             <p class="mt-2 text-xs text-base-content/60">
               {gettext(
@@ -1690,7 +1690,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           </details>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-base-300 bg-base-200/60 px-6 py-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--glass-track)] px-6 py-4">
           <p class="text-xs text-base-content/60">
             {gettext("You'll review the issue in GitHub before it's created.")}
           </p>
@@ -1699,7 +1699,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
               type="button"
               id="report-cancel"
               phx-click="close_report"
-              class="inline-flex cursor-pointer items-center rounded-lg border border-base-300 bg-base-100 px-5 py-2.5 text-sm font-semibold text-base-content transition hover:bg-base-300/40"
+              class="inline-flex cursor-pointer items-center rounded-full border border-[var(--glass-edge)] bg-[var(--glass-inset)] px-5 py-2.5 text-sm font-semibold text-base-content transition hover:bg-[var(--glass-hover)]"
             >
               {gettext("Cancel")}
             </button>
@@ -1709,7 +1709,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
               target="_blank"
               rel="noopener noreferrer"
               phx-click={JS.push("close_report")}
-              class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-content transition hover:brightness-110"
+              class="glass-pill h-auto! px-5! py-2.5"
             >
               <.icon name="hero-arrow-top-right-on-square" class="size-4" />
               {gettext("Open GitHub issue")}
@@ -1738,10 +1738,10 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
         type="button"
         id="remove-torrent-dialog-backdrop"
         phx-click="close_remove_dialog"
-        class="absolute inset-0 cursor-default bg-black/50"
+        class="absolute inset-0 cursor-default bg-black/35 backdrop-blur-[2px]"
         aria-label={gettext("Close dialog")}
       />
-      <div class="relative z-10 max-h-[calc(100dvh-2rem)] overflow-y-auto w-full max-w-lg rounded-2xl border border-base-300 bg-base-100 p-6 shadow-2xl">
+      <div class="relative z-10 max-h-[calc(100dvh-2rem)] overflow-y-auto w-full max-w-lg glass glass-strong rounded-[1.75rem] p-6 ">
         <div class="flex items-start justify-between gap-4">
           <h2 id="remove-torrent-dialog-title" class="text-xl font-semibold text-[#d15555]">
             {gettext("Remove Torrent?")}
@@ -1750,7 +1750,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             type="button"
             id="remove-torrent-dialog-close"
             phx-click="close_remove_dialog"
-            class="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-base-content/60 transition hover:bg-base-300 hover:text-base-content"
+            class="glass-icon size-8 text-base-content/60 hover:text-base-content"
             aria-label={gettext("Close")}
           >
             <.icon name="hero-x-mark" class="size-5" />
@@ -1770,7 +1770,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             id="remove-torrent-confirm"
             phx-click="confirm_remove"
             phx-value-delete_data="false"
-            class="inline-flex cursor-pointer items-center rounded-lg bg-[#d15555] px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
+            class="inline-flex cursor-pointer items-center rounded-full bg-[#d15555] px-5 py-2.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_4px_14px_rgb(209_85_85/0.35)] text-sm font-semibold text-white transition hover:brightness-110"
           >
             {gettext("Remove Torrent")}
           </button>
@@ -1779,7 +1779,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
             id="remove-torrent-confirm-data"
             phx-click="confirm_remove"
             phx-value-delete_data="true"
-            class="inline-flex cursor-pointer items-center rounded-lg bg-[#d15555] px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
+            class="inline-flex cursor-pointer items-center rounded-full bg-[#d15555] px-5 py-2.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_4px_14px_rgb(209_85_85/0.35)] text-sm font-semibold text-white transition hover:brightness-110"
           >
             {gettext("Remove Torrent + Data")}
           </button>
@@ -1898,7 +1898,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           type="button"
           id="default-handler-prompt-set"
           phx-click="request_default_handler"
-          class="inline-flex h-9 cursor-pointer items-center rounded-md border border-transparent bg-warning px-4 text-sm font-semibold text-warning-content hover:brightness-110"
+          class="inline-flex h-9 cursor-pointer items-center rounded-full border border-transparent bg-warning px-4 text-sm font-semibold text-warning-content hover:brightness-110"
         >
           {gettext("Set as default")}
         </button>
@@ -1906,7 +1906,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           type="button"
           id="default-handler-prompt-dismiss"
           phx-click="dismiss_default_prompt"
-          class="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-base-content/60 transition hover:bg-base-300 hover:text-base-content"
+          class="glass-icon size-8 text-base-content/60 hover:text-base-content"
           aria-label={gettext("Cancel")}
         >
           <.icon name="hero-x-mark" class="size-5" />
@@ -2097,7 +2097,6 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
   # whole row lines up, and every one of them carries its label in a tooltip.
   @spec top_bar_icon_class() :: String.t()
   defp top_bar_icon_class do
-    "inline-flex size-9 cursor-pointer items-center justify-center rounded-md " <>
-      "border border-base-300 bg-base-100 text-base-content transition hover:bg-base-300/40"
+    "glass-icon size-9 text-base-content"
   end
 end
