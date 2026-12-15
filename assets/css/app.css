@@ -128,9 +128,9 @@
   --glass-track: rgb(94 45 145 / 0.12);
   --glass-backdrop: #efe8f8;
   --glass-clear-bg: rgb(255 255 255 / 0.2);
-  --glass-clear-edge: rgb(255 255 255 / 0.35);
+  --glass-clear-edge: rgb(255 255 255 / 0.55);
   --glass-clear-rim: rgb(255 255 255 / 1);
-  --glass-clear-glow: rgb(255 255 255 / 0.22);
+  --glass-clear-glow: rgb(255 255 255 / 0.3);
   --glass-blobs:
     radial-gradient(36rem 30rem at 0% 40%, rgb(167 123 224 / 0.32), transparent 70%),
     radial-gradient(30rem 26rem at 85% 55%, rgb(253 122 60 / 0.18), transparent 70%),
