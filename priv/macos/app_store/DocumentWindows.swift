@@ -14,6 +14,12 @@ final class DocumentWindows: NSObject, WKNavigationDelegate {
     private var licenses: NSWindow?
     private var privacy: NSWindow?
 
+    private static func isSite(_ url: URL) -> Bool {
+        url.scheme == privacyPolicy.scheme
+            && url.host == privacyPolicy.host
+            && url.path.hasPrefix("/ElixirTorrentWebUI/")
+    }
+
     func showLicenses() {
         let shown = licenses ?? makeLicensesWindow()
         licenses = shown
@@ -81,13 +87,23 @@ final class DocumentWindows: NSObject, WKNavigationDelegate {
     }
 
     /// The site's own pages open here; any other link goes to the browser.
-    func webView(_: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
-        guard let target = action.request.url else { return .cancel }
-        if Self.isSite(target) || target.scheme == "about" {
-            return .allow
+    /// The protocol declares the handler escaping.
+    func webView(
+        _: WKWebView,
+        decidePolicyFor action: WKNavigationAction,
+        // swiftlint:disable:next unneeded_escaping
+        decisionHandler: @escaping @MainActor (WKNavigationActionPolicy) -> Void
+    ) {
+        guard let target = action.request.url else {
+            decisionHandler(.cancel)
+            return
         }
-        NSWorkspace.shared.open(target)
-        return .cancel
+        if Self.isSite(target) || target.scheme == "about" {
+            decisionHandler(.allow)
+        } else {
+            NSWorkspace.shared.open(target)
+            decisionHandler(.cancel)
+        }
     }
 
     // The protocol declares the parameter this way.
@@ -97,20 +113,12 @@ final class DocumentWindows: NSObject, WKNavigationDelegate {
         webView.loadHTMLString(
             """
             <meta name="viewport" content="width=device-width">
-            <style>
-              :root { color-scheme: light dark }
-              body { font: 15px -apple-system, sans-serif; margin: 2rem; line-height: 1.5 }
-            </style>
+            <style>:root { color-scheme: light dark }</style>
+            <style>body { font: 15px -apple-system, sans-serif; margin: 2rem; line-height: 1.5 }</style>
             <p>The privacy policy could not be loaded. Check the internet connection.</p>
             <p><a href="\(link)">\(link)</a></p>
             """,
             baseURL: nil
         )
-    }
-
-    private static func isSite(_ url: URL) -> Bool {
-        url.scheme == privacyPolicy.scheme
-            && url.host == privacyPolicy.host
-            && url.path.hasPrefix("/ElixirTorrentWebUI/")
     }
 }
