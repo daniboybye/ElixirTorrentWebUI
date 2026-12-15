@@ -37,7 +37,7 @@ defmodule ElixirTorrentWebUIWeb.Layouts do
     assigns = assign(assigns, :app_version, app_version())
 
     ~H"""
-    <main class="min-h-screen bg-base-100 text-base-content px-4 py-6 sm:px-6 lg:px-8">
+    <main class="min-h-screen text-base-content px-4 pt-3 pb-24 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-7xl space-y-4">
         {render_slot(@inner_block)}
       </div>
@@ -47,7 +47,7 @@ defmodule ElixirTorrentWebUIWeb.Layouts do
         href="https://github.com/daniboybye/ElixirTorrentWebUI"
         target="_blank"
         rel="noopener noreferrer"
-        class="fixed bottom-4 left-4 block space-y-1 rounded-md bg-base-300/90 px-2.5 py-1.5 shadow-sm ring-1 ring-base-content/5 hover:bg-base-300"
+        class="glass fixed bottom-4 left-4 block space-y-1 rounded-2xl px-3 py-1.5 transition hover:brightness-105"
       >
         <p id="app-version" class="text-xs font-medium text-base-content/70">
           {ElixirTorrentWebUI.AppName.get()} {gettext("Version %{version}", version: @app_version)}
