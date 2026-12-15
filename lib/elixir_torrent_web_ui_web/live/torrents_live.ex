@@ -1004,7 +1004,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
     ~H"""
     <div
       id={"torrent-#{@torrent.id}-#{@locale}"}
-      class="glass relative overflow-visible rounded-[1.375rem]"
+      class="glass glass-clear overflow-visible rounded-[1.375rem]"
     >
       <div class="flex items-start gap-3 px-4 py-4">
         <span
