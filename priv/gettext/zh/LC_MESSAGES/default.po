@@ -772,6 +772,11 @@ msgstr "第三方许可证"
 msgid "Privacy Policy"
 msgstr "隐私政策"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:57
+#, elixir-autogen, elixir-format
+msgid "The privacy policy could not be loaded. Check your internet connection."
+msgstr "无法加载隐私政策。请检查你的互联网连接。"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

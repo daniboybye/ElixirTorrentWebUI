@@ -772,6 +772,11 @@ msgstr "تراخيص الجهات الخارجية"
 msgid "Privacy Policy"
 msgstr "سياسة الخصوصية"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:57
+#, elixir-autogen, elixir-format
+msgid "The privacy policy could not be loaded. Check your internet connection."
+msgstr "تعذر تحميل سياسة الخصوصية. تحقق من اتصالك بالإنترنت."
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

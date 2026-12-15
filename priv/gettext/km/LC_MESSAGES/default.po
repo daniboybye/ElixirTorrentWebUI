@@ -774,6 +774,11 @@ msgstr "អាជ្ញាបណ្ណភាគីទីបី"
 msgid "Privacy Policy"
 msgstr "គោលការណ៍ឯកជនភាព"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:57
+#, elixir-autogen, elixir-format
+msgid "The privacy policy could not be loaded. Check your internet connection."
+msgstr "មិនអាចផ្ទុកគោលការណ៍ឯកជនភាពបានទេ។ សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិតរបស់អ្នក។"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

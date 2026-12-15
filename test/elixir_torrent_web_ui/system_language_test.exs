@@ -76,7 +76,7 @@ defmodule ElixirTorrentWebUI.SystemLanguageTest do
       Gettext.put_locale(ElixirTorrentWebUIWeb.Gettext, code)
       strings = NativeStrings.all()
 
-      for key <- ["privacy", "neutral", "licenses", "privacyPolicy"] do
+      for key <- ["privacy", "neutral", "licenses", "privacyPolicy", "privacyUnavailable"] do
         refute strings[key] == english[key], "#{code} has no #{key}"
       end
     end

@@ -772,6 +772,11 @@ msgstr "ပြင်ပအဖွဲ့ လိုင်စင်များ"
 msgid "Privacy Policy"
 msgstr "ကိုယ်ရေးအချက်အလက် မူဝါဒ"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:57
+#, elixir-autogen, elixir-format
+msgid "The privacy policy could not be loaded. Check your internet connection."
+msgstr "ကိုယ်ရေးအချက်အလက် မူဝါဒကို ဖွင့်၍မရပါ။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပါ။"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

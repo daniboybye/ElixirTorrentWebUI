@@ -774,6 +774,11 @@ msgstr "สัญญาอนุญาตของบุคคลที่สา
 msgid "Privacy Policy"
 msgstr "นโยบายความเป็นส่วนตัว"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:57
+#, elixir-autogen, elixir-format
+msgid "The privacy policy could not be loaded. Check your internet connection."
+msgstr "ไม่สามารถโหลดนโยบายความเป็นส่วนตัวได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของคุณ"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

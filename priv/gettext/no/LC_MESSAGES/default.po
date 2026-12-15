@@ -772,6 +772,11 @@ msgstr "Tredjepartslisenser"
 msgid "Privacy Policy"
 msgstr "Personvernerklæring"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:57
+#, elixir-autogen, elixir-format
+msgid "The privacy policy could not be loaded. Check your internet connection."
+msgstr "Personvernerklæringen kunne ikke lastes inn. Sjekk internettforbindelsen."
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"

@@ -774,6 +774,11 @@ msgstr "तृतीय-पक्ष लाइसेंस"
 msgid "Privacy Policy"
 msgstr "गोपनीयता नीति"
 
+#: lib/elixir_torrent_web_ui/native_strings.ex:57
+#, elixir-autogen, elixir-format
+msgid "The privacy policy could not be loaded. Check your internet connection."
+msgstr "गोपनीयता नीति लोड नहीं हो सकी। अपना इंटरनेट कनेक्शन जांचें।"
+
 #: lib/elixir_torrent_web_ui/native_strings.ex:35
 #, elixir-autogen, elixir-format
 msgid "Window"
