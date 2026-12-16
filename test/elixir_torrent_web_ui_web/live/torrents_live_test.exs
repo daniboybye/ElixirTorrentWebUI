@@ -8,7 +8,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLiveTest do
     {:ok, conn: build_conn()}
   end
 
-  test "the version block at the bottom left opens the project page", %{conn: conn} do
+  test "the version line at the end of the page opens the project page", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/")
 
     assert has_element?(
@@ -16,6 +16,18 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLiveTest do
              ~s(a#app-footer[href="https://github.com/daniboybye/ElixirTorrentWebUI"][target="_blank"]),
              "Daniel Urumov"
            )
+  end
+
+  test "with no torrents, one panel holds the drop target and the hint", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/")
+
+    assert has_element?(view, "#empty-state")
+    assert has_element?(view, "#empty-state label", "click to add")
+    assert has_element?(view, "#empty-state-hint", "No active torrents.")
+    refute has_element?(view, "#drop-zone")
+
+    # The msgids quote `.torrent` in backticks; the page shows it without.
+    refute render(element(view, "#empty-state")) =~ "`"
   end
 
   test "values worth copying stay selectable in the desktop app", %{conn: conn} do

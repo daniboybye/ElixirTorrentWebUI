@@ -37,8 +37,8 @@ defmodule ElixirTorrentWebUIWeb.Layouts do
     assigns = assign(assigns, :app_version, app_version())
 
     ~H"""
-    <main class="min-h-screen text-base-content px-4 pt-3 pb-24 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-7xl space-y-4">
+    <main class="flex min-h-dvh flex-col px-4 pt-3 pb-3.5 text-ui-text sm:px-6 lg:px-8">
+      <div class="mx-auto flex w-full max-w-7xl flex-1 flex-col">
         {render_slot(@inner_block)}
       </div>
 
@@ -47,14 +47,12 @@ defmodule ElixirTorrentWebUIWeb.Layouts do
         href="https://github.com/daniboybye/ElixirTorrentWebUI"
         target="_blank"
         rel="noopener noreferrer"
-        class="glass fixed bottom-4 left-4 block space-y-1 rounded-2xl px-3 py-1.5 transition hover:brightness-105"
+        class="mx-auto mt-3.5 block text-center text-[11.5px] text-ui-muted hover:underline"
       >
-        <p id="app-version" class="text-xs font-medium text-base-content/70">
-          {ElixirTorrentWebUI.AppName.get()} {gettext("Version %{version}", version: @app_version)}
-        </p>
-        <p id="app-creator" class="text-xs font-medium text-base-content/70">
-          {gettext("Creator:")} Daniel Urumov
-        </p>
+        <span id="app-version">
+          {ElixirTorrentWebUI.AppName.get()} {gettext("Version %{version}", version: @app_version)},
+        </span>
+        <span id="app-creator">{gettext("Creator:")} Daniel Urumov</span>
       </a>
     </main>
 

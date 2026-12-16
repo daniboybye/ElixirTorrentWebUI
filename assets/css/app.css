@@ -115,53 +115,129 @@
 
 /* Liquid Glass
    Translucent, blurred surfaces over a flat page color, in the spirit of
-   Apple's Liquid Glass material: the top bar, torrent cards, dialogs and
-   footer. Each theme sets its own tint, edge and shadow. */
+   Apple's Liquid Glass material: the top bar and torrent cards share one
+   material; dialogs are opaque. Each theme sets its own tint, edge and
+   shadow. */
 :root {
-  --glass-bg: rgb(255 255 255 / 0.42);
-  --glass-bg-strong: rgb(252 250 255);
-  --glass-inset: rgb(255 255 255 / 0.38);
+  --glass-bg: rgb(255 255 255 / 0.5);
+  --glass-bg-strong: #fcfaff;
+  --glass-inset: rgb(255 255 255 / 0.55);
   --glass-edge: rgb(255 255 255 / 0.9);
-  --glass-highlight: rgb(255 255 255 / 0.95);
-  --glass-shadow: 0 1px 2px rgb(70 40 120 / 0.1), 0 14px 34px rgb(70 40 120 / 0.18);
+  --glass-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.75),
+    inset 0 1px 0 #fff,
+    0 0 0 0.5px rgb(70 40 120 / 0.14),
+    0 8px 24px rgb(70 40 120 / 0.1);
+  --glass-dialog-shadow: 0 0 0 1px var(--ui-line), 0 30px 80px rgb(20 8 40 / 0.4);
   --glass-hover: rgb(94 45 145 / 0.1);
-  --glass-track: rgb(94 45 145 / 0.12);
+  --glass-track: rgb(94 45 145 / 0.14);
   --glass-backdrop: #efe8f8;
-  --glass-clear-bg: rgb(255 255 255 / 0.2);
-  --glass-clear-edge: rgb(255 255 255 / 0.55);
-  --glass-clear-rim: rgb(255 255 255 / 1);
-  --glass-clear-glow: rgb(255 255 255 / 0.3);
   --glass-blobs:
-    radial-gradient(36rem 30rem at 0% 40%, rgb(167 123 224 / 0.32), transparent 70%),
-    radial-gradient(30rem 26rem at 85% 55%, rgb(253 122 60 / 0.18), transparent 70%),
-    radial-gradient(30rem 24rem at 30% 100%, rgb(106 168 255 / 0.18), transparent 70%);
-  --glass-sheen: rgb(255 255 255 / 0.7);
-  --glass-glow: rgb(123 66 189 / 0.06);
-  --glass-rim-shade: rgb(94 45 145 / 0.16);
-  --glass-inner: rgb(255 255 255 / 0.55);
+    radial-gradient(46% 60% at 4% 46%, rgb(158 112 226 / 0.26), transparent 70%),
+    radial-gradient(40% 52% at 96% 62%, rgb(236 130 170 / 0.17), transparent 70%);
+
+  /* Text and control colors. The text tones are deliberately darker than
+     daisyUI's success / info / warning / error fills, which are too weak as
+     small text. */
+  --ui-text: #2a2140;
+  --ui-muted: #5d5473;
+  --ui-primary: #6a34a3;
+  --ui-link: #5e2d91;
+  --ui-down: #17703d;
+  --ui-up: #6a34a3;
+  --ui-ok: #17703d;
+  --ui-info: #2456b8;
+  --ui-warn: #8a5200;
+  --ui-warn-icon: #a86a08;
+  --ui-amber: #d08a1e;
+  --ui-error: #b02438;
+  --ui-danger: #c22f45;
+  --ui-dialog: #fcfaff;
+  --ui-group: #f6f1fc;
+  --ui-field: #ffffff;
+  --ui-line: rgb(70 40 120 / 0.13);
+  --ui-recess: rgb(94 45 145 / 0.12);
+  --ui-knob: #ffffff;
+  --ui-tint: rgb(94 45 145 / 0.1);
+  --ui-tint-info: rgb(36 86 184 / 0.1);
+  --ui-tint-ok: rgb(23 112 61 / 0.11);
+  --ui-tint-warn: rgb(180 110 0 / 0.13);
+  --ui-tint-error: rgb(176 36 56 / 0.1);
+  --ui-scrim: rgb(42 33 64 / 0.38);
+  --ui-focus: rgb(106 52 163 / 0.45);
 }
 
 [data-theme=dark] {
-  --glass-bg: rgb(44 33 64 / 0.55);
-  --glass-bg-strong: rgb(30 22 44);
-  --glass-inset: rgb(255 255 255 / 0.06);
+  --glass-bg: rgb(58 46 82 / 0.5);
+  --glass-bg-strong: #1e162c;
+  --glass-inset: rgb(0 0 0 / 0.24);
   --glass-edge: rgb(255 255 255 / 0.12);
-  --glass-highlight: rgb(255 255 255 / 0.22);
-  --glass-shadow: 0 10px 40px rgb(0 0 0 / 0.45);
-  --glass-hover: rgb(255 255 255 / 0.12);
-  --glass-track: rgb(255 255 255 / 0.12);
+  --glass-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.09),
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 0 0 0.5px rgb(0 0 0 / 0.5),
+    0 8px 24px rgb(0 0 0 / 0.3);
+  --glass-dialog-shadow: 0 0 0 1px var(--ui-line), 0 30px 80px rgb(0 0 0 / 0.55);
+  --glass-hover: rgb(255 255 255 / 0.1);
+  --glass-track: rgb(255 255 255 / 0.14);
   --glass-backdrop: #110d18;
-  --glass-clear-bg: rgb(40 30 58 / 0.3);
-  --glass-clear-edge: rgb(255 255 255 / 0.06);
-  --glass-clear-rim: rgb(255 255 255 / 0.55);
-  --glass-clear-glow: rgb(160 110 230 / 0.08);
   --glass-blobs:
-    radial-gradient(36rem 30rem at 0% 40%, rgb(94 45 145 / 0.45), transparent 70%),
-    radial-gradient(30rem 26rem at 85% 55%, rgb(253 79 0 / 0.12), transparent 70%);
-  --glass-sheen: rgb(255 255 255 / 0.07);
-  --glass-glow: rgb(160 110 230 / 0.1);
-  --glass-rim-shade: rgb(0 0 0 / 0.35);
-  --glass-inner: rgb(255 255 255 / 0.03);
+    radial-gradient(46% 60% at 4% 46%, rgb(112 56 180 / 0.34), transparent 70%),
+    radial-gradient(40% 52% at 96% 62%, rgb(176 36 122 / 0.17), transparent 70%);
+
+  --ui-text: #f3effc;
+  --ui-muted: #b5aac9;
+  --ui-primary: #7a40b8;
+  --ui-link: #cfb0ff;
+  --ui-down: #4fd08a;
+  --ui-up: #cfb0ff;
+  --ui-ok: #4fd08a;
+  --ui-info: #8ab4ff;
+  --ui-warn: #f2b84b;
+  --ui-warn-icon: #f2b84b;
+  --ui-amber: #f2b84b;
+  --ui-error: #ff8c99;
+  --ui-danger: #c73a50;
+  --ui-dialog: #1e162c;
+  --ui-group: #261d38;
+  --ui-field: #2a2040;
+  --ui-line: rgb(255 255 255 / 0.11);
+  --ui-recess: rgb(255 255 255 / 0.1);
+  --ui-knob: #4a3a68;
+  --ui-tint: rgb(255 255 255 / 0.09);
+  --ui-tint-info: rgb(138 180 255 / 0.15);
+  --ui-tint-ok: rgb(79 208 138 / 0.15);
+  --ui-tint-warn: rgb(242 184 75 / 0.15);
+  --ui-tint-error: rgb(255 140 153 / 0.15);
+  --ui-scrim: rgb(5 3 10 / 0.62);
+  --ui-focus: rgb(207 176 255 / 0.5);
+}
+
+/* The tokens above as Tailwind colors: `text-ui-muted`, `bg-ui-tint-ok`… */
+@theme inline {
+  --color-ui-text: var(--ui-text);
+  --color-ui-muted: var(--ui-muted);
+  --color-ui-primary: var(--ui-primary);
+  --color-ui-link: var(--ui-link);
+  --color-ui-down: var(--ui-down);
+  --color-ui-up: var(--ui-up);
+  --color-ui-ok: var(--ui-ok);
+  --color-ui-info: var(--ui-info);
+  --color-ui-warn: var(--ui-warn);
+  --color-ui-warn-icon: var(--ui-warn-icon);
+  --color-ui-amber: var(--ui-amber);
+  --color-ui-error: var(--ui-error);
+  --color-ui-danger: var(--ui-danger);
+  --color-ui-group: var(--ui-group);
+  --color-ui-field: var(--ui-field);
+  --color-ui-line: var(--ui-line);
+  --color-ui-track: var(--glass-track);
+  --color-ui-inset: var(--glass-inset);
+  --color-ui-tint: var(--ui-tint);
+  --color-ui-tint-info: var(--ui-tint-info);
+  --color-ui-tint-ok: var(--ui-tint-ok);
+  --color-ui-tint-warn: var(--ui-tint-warn);
+  --color-ui-tint-error: var(--ui-tint-error);
 }
 
 /* The macOS window paints its title bar with the page's base color, so the
@@ -184,78 +260,34 @@ body::before {
     var(--glass-blobs);
 }
 
+@layer base {
+  :where(button, a, input, select, textarea, summary, label):focus-visible {
+    outline: 3px solid var(--ui-focus);
+    outline-offset: 1px;
+  }
+
+  :where(input, textarea)::placeholder {
+    color: var(--ui-muted);
+    opacity: 1;
+  }
+}
+
 @layer components {
-  /* A floating glass panel: cards, dialogs, the footer. */
-  /* Over a flat page there is nothing to blur, so the glass shows through
-     its own light: a sheen that fades from the top-left corner, a bright rim
-     where light catches the top and left edges, a darker one at the bottom
-     and right, and a soft drop shadow. */
+  /* The glass panel shared by the top bar and the torrent cards: a light
+     fill, a vibrant blur, a bright inner rim and a soft drop shadow. */
   .glass {
     background-color: var(--glass-bg);
-    background-image: linear-gradient(
-      155deg,
-      var(--glass-sheen) 0%,
-      color-mix(in srgb, var(--glass-sheen) 45%, transparent) 22%,
-      transparent 58%,
-      transparent 72%,
-      var(--glass-glow) 100%
-    );
-    border: 1px solid var(--glass-edge);
-    box-shadow:
-      inset 1px 1px 0 var(--glass-highlight),
-      inset -1px -1px 0 var(--glass-rim-shade),
-      inset 0 0 18px var(--glass-inner),
-      var(--glass-shadow);
-    -webkit-backdrop-filter: blur(28px) saturate(180%);
-    backdrop-filter: blur(28px) saturate(180%);
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
   }
 
-  /* Clear glass, closest to macOS Liquid Glass: almost no fill, a light
-     vibrant blur and a thin specular rim that catches light at the top-left
-     and bottom-right corners. Used for the torrent cards. */
-  .glass.glass-clear {
-    position: relative;
-    background-color: var(--glass-clear-bg);
-    background-image: none;
-    border-color: var(--glass-clear-edge);
-    box-shadow:
-      inset 0 1px 0 var(--glass-highlight),
-      inset 0 -10px 18px var(--glass-clear-glow),
-      var(--glass-shadow);
-    -webkit-backdrop-filter: blur(16px) saturate(170%) brightness(1.04);
-    backdrop-filter: blur(16px) saturate(170%) brightness(1.04);
-  }
-
-  .glass.glass-clear::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1.5px;
-    pointer-events: none;
-    background: linear-gradient(
-      135deg,
-      var(--glass-clear-rim) 0%,
-      color-mix(in srgb, var(--glass-clear-rim) 18%, transparent) 28%,
-      transparent 50%,
-      color-mix(in srgb, var(--glass-clear-rim) 18%, transparent) 72%,
-      color-mix(in srgb, var(--glass-clear-rim) 85%, transparent) 100%
-    );
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-  }
-
-  /* Denser glass for dialogs, so text over busy content stays readable. */
-  /* Dialogs: near-opaque and without a backdrop filter of their own. The
-     dim, blurred layer behind them already separates them from the page,
-     and WebKit draws text inside a backdrop-filtered panel soft, which made
-     dialog titles look blurred. */
+  /* Dialogs: opaque and without a backdrop filter of their own. WebKit
+     draws text inside a backdrop-filtered panel soft, which made dialog
+     titles look blurred. */
   .glass.glass-strong {
     background-color: var(--glass-bg-strong);
-    background-image: none;
+    box-shadow: var(--glass-dialog-shadow);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -263,34 +295,93 @@ body::before {
   /* A recessed area inside a glass panel, such as the file list. */
   .glass-inset {
     background-color: var(--glass-inset);
+    box-shadow: inset 0 0 0 1px var(--ui-line);
   }
 
-  /* The primary capsule button, with a glossy top highlight. */
+  /* A group of rows inside a dialog. */
+  .dialog-group {
+    border-radius: 18px;
+    background-color: var(--ui-group);
+    box-shadow: inset 0 0 0 1px var(--ui-line);
+  }
+
+  /* A text field, select or text area inside a dialog. */
+  .dialog-field {
+    border: 1px solid var(--ui-line);
+    background-color: var(--ui-field);
+    color: var(--ui-text);
+    font-size: 13.5px;
+  }
+
+  select.dialog-field {
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  /* Behind a dialog: clear under the native title bar, so it shows no seam
+     there, and full strength from 150px down. */
+  .dialog-scrim {
+    background-image: linear-gradient(transparent 0, transparent 56px, var(--ui-scrim) 150px);
+  }
+
+  /* Capsule button. Primary by default; the modifiers below recolor it. */
   .glass-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.375rem;
+    justify-content: center;
+    gap: 7px;
     height: 2.25rem;
     padding-inline: 1rem;
     border-radius: 9999px;
     border: 0;
-    background:
-      linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 60%),
-      #6a34a3;
-    box-shadow: 0 4px 14px rgb(94 45 145 / 0.3);
+    background-color: var(--ui-primary);
+    box-shadow: 0 3px 10px rgb(94 45 145 / 0.28);
     color: #fff;
-    font-size: 0.875rem;
+    font-size: 13.5px;
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
-    transition: filter 150ms, transform 150ms;
+    transition: filter 150ms, transform 150ms, background-color 150ms;
   }
 
   .glass-pill:hover {
-    filter: brightness(1.1);
+    filter: brightness(1.08);
   }
 
   .glass-pill:active {
     transform: scale(0.97);
+  }
+
+  .glass-pill.glass-pill-secondary {
+    background-color: var(--ui-tint);
+    box-shadow: none;
+    color: var(--ui-link);
+  }
+
+  .glass-pill.glass-pill-secondary:hover {
+    filter: none;
+    background-color: var(--ui-recess);
+  }
+
+  .glass-pill.glass-pill-danger {
+    background-color: var(--ui-tint-error);
+    box-shadow: none;
+    color: var(--ui-error);
+  }
+
+  .glass-pill.glass-pill-destructive {
+    background-color: var(--ui-danger);
+    box-shadow: none;
+    color: #fff;
+  }
+
+  /* The default-app call to action: dark text on amber in both themes, so
+     it stays readable in the light one. */
+  .glass-pill.glass-pill-warning {
+    background-color: #f2b84b;
+    box-shadow: none;
+    color: #2d1a05;
   }
 
   /* Round, borderless icon button that lights up on hover. */
@@ -298,46 +389,53 @@ body::before {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: none;
     border-radius: 9999px;
+    color: var(--ui-muted);
     cursor: pointer;
     transition: background-color 150ms, color 150ms;
   }
 
   .glass-icon:hover {
     background-color: var(--glass-hover);
+    color: var(--ui-text);
+  }
+
+  /* Progress fill of a downloading torrent: violet to magenta, with the
+     leading edge in the accent orange. */
+  .progress-gradient {
+    background-image: linear-gradient(90deg, #6a34a3, #b0249a calc(100% - 22px), #fd4f00);
   }
 
   /* Light / dark switch: a recessed track with the current theme's knob
      raised on it. */
   .theme-switch {
     display: inline-flex;
+    flex: none;
     align-items: center;
-    gap: 0.125rem;
-    padding: 0.1875rem;
+    padding: 3px;
     border-radius: 9999px;
-    background-color: var(--glass-track);
-    color: var(--color-base-content);
+    background-color: var(--ui-recess);
+    color: var(--ui-muted);
     cursor: pointer;
   }
 
   .theme-switch-knob {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.875rem;
-    height: 1.875rem;
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 100%;
     border-radius: 9999px;
-    opacity: 0.6;
-    transition: background-color 150ms, box-shadow 150ms, opacity 150ms;
+    transition: background-color 150ms, box-shadow 150ms, color 150ms;
   }
 
   .theme-switch-knob.is-on {
-    opacity: 1;
-    background-color: var(--glass-bg-strong);
-    box-shadow: 0 1px 4px rgb(0 0 0 / 0.15);
+    color: var(--ui-text);
+    background-color: var(--ui-knob);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.22);
   }
 
   .theme-switch:hover .theme-switch-knob:not(.is-on) {
-    opacity: 0.85;
+    color: var(--ui-text);
   }
 }

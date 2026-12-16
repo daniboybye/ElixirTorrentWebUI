@@ -188,6 +188,86 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLiveComponentsTest do
     refute html =~ "and magnet links so"
   end
 
+  describe "torrent card status" do
+    for {status, icon, tile, bar} <- [
+          {"Downloading", "hero-arrow-down-mini", "bg-ui-tint-info", "progress-gradient"},
+          {"Seeding", "hero-arrow-up-mini", "bg-ui-tint-ok", "bg-ui-ok"},
+          {"Connecting", "hero-signal-mini", "bg-ui-tint-warn", "bg-ui-amber"},
+          {"Idle", "hero-minus-mini", "bg-ui-tint", "bg-ui-muted"}
+        ] do
+      test "#{status} shows its own tile, icon and bar" do
+        torrent = %{torrent_row() | status: unquote(status)}
+        doc = render_card(torrent)
+
+        tile = LazyHTML.query(doc, "#torrent-status-#{torrent.id}")
+        assert LazyHTML.attribute(tile, "class") |> hd() =~ unquote(tile)
+        refute LazyHTML.query(tile, ".#{unquote(icon)}") |> Enum.empty?()
+
+        bar = LazyHTML.query(doc, "#torrent-bar-#{torrent.id}")
+        assert LazyHTML.attribute(bar, "class") |> hd() =~ unquote(bar)
+
+        assert LazyHTML.text(doc) =~ unquote(status)
+        assert LazyHTML.text(LazyHTML.query(doc, "#torrent-percent-#{torrent.id}")) =~ "75.0%"
+      end
+    end
+
+    test "only Connecting pulses, and only when motion is allowed" do
+      connecting = render_card(%{torrent_row() | status: "Connecting"})
+      idle = render_card(%{torrent_row() | status: "Idle"})
+      id = torrent_row().id
+
+      assert connecting
+             |> LazyHTML.query("#torrent-status-#{id}")
+             |> LazyHTML.attribute("class")
+             |> hd() =~ "motion-safe:animate-pulse"
+
+      refute idle
+             |> LazyHTML.query("#torrent-status-#{id}")
+             |> LazyHTML.attribute("class")
+             |> hd() =~ "animate-pulse"
+    end
+
+    test "a seeding card shows size, upload and peers, but no ETA or download speed" do
+      torrent = %{torrent_row() | status: "Seeding", eta_seconds: 125}
+      doc = render_card(torrent)
+
+      assert Enum.empty?(LazyHTML.query(doc, "#torrent-eta-#{torrent.id}"))
+      assert Enum.empty?(LazyHTML.query(doc, "#torrent-down-#{torrent.id}"))
+      refute Enum.empty?(LazyHTML.query(doc, "#torrent-up-#{torrent.id}"))
+      refute LazyHTML.text(doc) =~ "2m 5s"
+      refute LazyHTML.text(doc) =~ "2.93 KB / 3.91 KB"
+      assert LazyHTML.text(doc) =~ "3.91 KB"
+
+      bar = LazyHTML.query(doc, "#torrent-bar-#{torrent.id}")
+      assert LazyHTML.attribute(bar, "style") |> hd() =~ "width: 100.0%"
+    end
+
+    test "a downloading card shows progress, ETA and both speeds" do
+      torrent = %{torrent_row() | status: "Downloading", eta_seconds: 125, down_kbps: 4}
+      doc = render_card(torrent)
+
+      assert LazyHTML.text(LazyHTML.query(doc, "#torrent-eta-#{torrent.id}")) =~ "2m 5s"
+      assert LazyHTML.text(LazyHTML.query(doc, "#torrent-down-#{torrent.id}")) =~ "4 KB/s"
+      assert LazyHTML.text(doc) =~ "2.93 KB / 3.91 KB"
+
+      bar = LazyHTML.query(doc, "#torrent-bar-#{torrent.id}")
+      assert LazyHTML.attribute(bar, "style") |> hd() =~ "width: 75.0%"
+    end
+
+    test "files with nothing to open get a decorative document icon" do
+      doc = render_card(torrent_row(), true)
+      row = LazyHTML.query(doc, "#torrent-file-#{torrent_row().id}-2")
+
+      refute Enum.empty?(LazyHTML.query(row, "[aria-hidden=true] .hero-document-text"))
+    end
+  end
+
+  defp render_card(torrent, expanded \\ false) do
+    &TorrentsLive.torrent_card/1
+    |> render_component(torrent: torrent, expanded: expanded, locale: "en")
+    |> LazyHTML.from_fragment()
+  end
+
   defp torrent_row do
     id = String.duplicate("A", 40)
 
