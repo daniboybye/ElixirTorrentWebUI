@@ -1209,7 +1209,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
         </div>
 
         <div class="glass-inset mt-2.5 mb-0.5 overflow-x-auto rounded-[14px]">
-          <div class="min-w-[520px]">
+          <div class="min-w-[520px] text-[13px]">
             <div class="grid h-7 grid-cols-[58fr_16fr_26fr] items-center text-[11.5px] font-medium text-ui-muted">
               <span class="px-3.5">{gettext("Name")}</span>
               <span class="px-3.5 text-right">{gettext("Size")}</span>
@@ -1238,7 +1238,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
                   </p>
                 </div>
               </div>
-              <span class="px-3.5 text-right tabular-nums text-ui-muted">
+              <span class="px-3.5 text-right whitespace-nowrap tabular-nums text-ui-muted">
                 {format_bytes(file.length)}
               </span>
               <div class="px-3.5">
