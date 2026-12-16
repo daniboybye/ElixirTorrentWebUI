@@ -263,9 +263,14 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLiveComponentsTest do
   end
 
   defp render_card(torrent, expanded \\ false) do
-    &TorrentsLive.torrent_card/1
-    |> render_component(torrent: torrent, expanded: expanded, locale: "en")
-    |> LazyHTML.from_fragment()
+    html =
+      render_component(&TorrentsLive.torrent_card/1,
+        torrent: torrent,
+        expanded: expanded,
+        locale: "en"
+      )
+
+    LazyHTML.from_fragment(html)
   end
 
   defp torrent_row do
