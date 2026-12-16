@@ -1021,9 +1021,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
         </h1>
         <p id="empty-state-hint" class="max-w-[44ch] text-[15px] text-balance text-ui-muted">
           {without_code_ticks(
-            gettext(
-              "No active torrents. Add a `.torrent` file or magnet link to start downloading."
-            )
+            gettext("No active torrents. Add a `.torrent` file or magnet link to start downloading.")
           )}
         </p>
       </div>
@@ -1251,7 +1249,10 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
                   </span>
                 <% else %>
                   <div class="flex items-center gap-3">
-                    <div class="h-1 flex-1 overflow-hidden rounded-full bg-ui-track" aria-hidden="true">
+                    <div
+                      class="h-1 flex-1 overflow-hidden rounded-full bg-ui-track"
+                      aria-hidden="true"
+                    >
                       <div
                         class="progress-gradient h-full rounded-full"
                         style={"width: #{clamp_percent(file.progress)}%"}
@@ -2128,7 +2129,10 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
 
   @spec status_tile_class(String.t()) :: String.t()
   defp status_tile_class("Seeding"), do: "bg-ui-tint-ok text-ui-ok"
-  defp status_tile_class("Connecting"), do: "bg-ui-tint-warn text-ui-warn motion-safe:animate-pulse"
+
+  defp status_tile_class("Connecting"),
+    do: "bg-ui-tint-warn text-ui-warn motion-safe:animate-pulse"
+
   defp status_tile_class("Idle"), do: "bg-ui-tint text-ui-muted"
   defp status_tile_class(_), do: "bg-ui-tint-info text-ui-info"
 
