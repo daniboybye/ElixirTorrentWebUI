@@ -13,8 +13,11 @@
 /* daisyUI Tailwind Plugin. You can update this file by fetching the latest version with:
    curl -sLO https://github.com/saadeghi/daisyui/releases/latest/download/daisyui.js
    Make sure to look at the daisyUI changelog: https://daisyui.com/docs/changelog/ */
+/* `glass` is excluded: daisyUI's own `.glass` utility would override the
+   shared glass panel below with a transparent fill and a diagonal sheen. */
 @plugin "../vendor/daisyui" {
   themes: false;
+  exclude: glass;
 }
 
 /* daisyUI theme plugin. You can update this file by fetching the latest version with:
