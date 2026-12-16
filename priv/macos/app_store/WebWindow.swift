@@ -67,12 +67,14 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
         navigator.clipboard.readText = () => window.webkit.messageHandlers.clipboard.postMessage(null)
         """
         // What makes the page feel like an app: more room below the transparent
-        // title bar, and only fields and `data-selectable` values can be
-        // selected. The browser version gets none of this.
+        // title bar, no app name in the top bar (the title bar shows it), and
+        // only fields and `data-selectable` values can be selected. The
+        // browser version gets none of this.
         let appStyle = """
         const style = document.createElement("style")
         style.textContent = `
             main { padding-top: 2.5rem !important }
+            #app-name { display: none !important }
             html, body { overscroll-behavior: none }
             body { -webkit-user-select: none; user-select: none }
             input, textarea, [contenteditable], [data-selectable], [data-selectable] * {
