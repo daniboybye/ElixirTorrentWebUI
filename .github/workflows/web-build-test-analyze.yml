@@ -83,7 +83,7 @@ jobs:
         run: mix credo --all
 
       - name: Run Sobelow
-        run: mix sobelow --skip --strict --private --exit --threshold medium
+        run: mix sobelow --skip --strict --private --exit medium --threshold medium
 
       - name: Run Dialyzer
         run: mix dialyzer

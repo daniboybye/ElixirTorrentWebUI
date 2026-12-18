@@ -178,7 +178,7 @@ defmodule ElixirTorrentWebUI.MixProject do
         "compile --warnings-as-errors",
         "dialyzer",
         "credo --all",
-        "sobelow --skip --strict --private --exit --threshold medium"
+        "sobelow --skip --strict --private --exit medium --threshold medium"
       ],
       "mac.icon": ["cmd python3 priv/scripts/macos/generate-app-icon.py"],
       "mac.dmg": ["cmd priv/scripts/macos/build-macos-dmg.sh"],
