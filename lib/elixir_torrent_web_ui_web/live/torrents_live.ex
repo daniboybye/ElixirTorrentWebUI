@@ -625,13 +625,20 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
         data-locale={@locale}
         class="flex flex-1 flex-col gap-3"
       >
+        <%!-- Sized for the longest translations: tighter gaps below 1360px and the
+        compact layout below 1180px. If a label still does not fit, the app name
+        drops out first, then the magnet label is cut short. --%>
         <div
           id="top-bar"
-          class="glass sticky top-3 z-30 mb-0.5 flex h-[54px] items-center gap-[22px] rounded-[27px] pr-2.5 pl-[11px] max-[940px]:gap-3.5 max-sm:h-auto max-sm:flex-wrap max-sm:gap-x-4 max-sm:gap-y-2.5 max-sm:px-3 max-sm:py-2.5"
+          class="glass sticky top-3 z-30 mb-0.5 flex h-[54px] items-center gap-[22px] rounded-[27px] pr-2.5 pl-[11px] max-[1360px]:gap-3.5 max-[700px]:gap-2 max-sm:h-auto max-sm:flex-wrap max-sm:gap-x-4 max-sm:gap-y-2.5 max-sm:px-3 max-sm:py-2.5"
         >
-          <div class="flex shrink-0 items-center gap-2.5">
+          <%!-- The name wraps out of this one-line box when there is no room. --%>
+          <div class="flex h-[34px] min-w-[34px] shrink-[999] flex-wrap items-center gap-x-2.5 overflow-hidden">
             <.app_logo id="app-logo" class="size-[34px] shrink-0 rounded-[9px]" />
-            <p id="app-name" class="text-[15px] font-semibold whitespace-nowrap max-[940px]:hidden">
+            <p
+              id="app-name"
+              class="text-[15px] leading-[34px] font-semibold whitespace-nowrap max-[1180px]:hidden"
+            >
               {ElixirTorrentWebUI.AppName.get()}
             </p>
           </div>
@@ -640,17 +647,17 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
 
           <div class="flex-1 max-sm:hidden" />
 
-          <div class="flex items-center gap-2 max-[940px]:gap-[5px] max-sm:flex-wrap">
+          <div class="flex min-w-0 items-center gap-2 *:shrink-0 max-[1360px]:gap-[5px] max-sm:flex-wrap">
             <form id="add-torrent-form" phx-change="validate" phx-submit="validate">
               <.live_file_input upload={@uploads.torrent} class="sr-only" />
               <label
                 for={@uploads.torrent.ref}
-                class="glass-pill glass-pill-secondary max-[940px]:w-9 max-[940px]:px-0!"
+                class="glass-pill glass-pill-secondary max-[1180px]:w-9 max-[1180px]:px-0!"
                 title={gettext("Add torrent")}
                 aria-label={gettext("Add torrent")}
               >
                 <.icon name="hero-plus-mini" class="size-4 shrink-0" />
-                <span class="max-[940px]:hidden">{gettext("Add torrent")}</span>
+                <span class="max-[1180px]:hidden">{gettext("Add torrent")}</span>
               </label>
             </form>
 
@@ -658,14 +665,14 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
               type="button"
               id="paste-magnet-go"
               phx-hook=".PasteMagnet"
-              class="glass-pill max-[940px]:px-3.5"
+              class="glass-pill min-w-0 shrink! max-[1360px]:px-3.5 max-[700px]:px-2.5"
               aria-label={gettext("Paste magnet & Go")}
             >
               <.icon name="hero-link-mini" class="size-4 shrink-0" />
-              {gettext("Paste magnet & Go")}
+              <span class="truncate">{gettext("Paste magnet & Go")}</span>
             </button>
 
-            <span class="w-1.5 max-[940px]:hidden" aria-hidden="true" />
+            <span class="w-1.5 max-[1360px]:hidden" aria-hidden="true" />
 
             <.theme_toggle theme={@theme} locale={@locale} />
 
@@ -959,7 +966,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
     <div
       id="aggregate-stats"
       role="group"
-      class="flex items-center gap-[22px] max-[940px]:gap-3.5"
+      class="flex shrink-0 items-center gap-[22px] max-[1360px]:gap-3.5 max-[700px]:gap-2.5"
       aria-label={gettext("Transfer statistics")}
     >
       <span class="sr-only">{gettext("Speed")}</span>
@@ -972,7 +979,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           {format_speed(@stats.down_kbps)}
         </span>
         <span
-          class="pl-[19px] text-[11.5px] whitespace-nowrap tabular-nums text-ui-muted max-[940px]:hidden"
+          class="pl-[19px] text-[11.5px] whitespace-nowrap tabular-nums text-ui-muted max-[1180px]:hidden"
           title={gettext("All-time bytes downloaded")}
         >
           {gettext("Downloaded")} {format_bytes(@stats.bytes_downloaded)}
@@ -987,7 +994,7 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLive do
           {format_speed(@stats.up_kbps)}
         </span>
         <span
-          class="pl-[19px] text-[11.5px] whitespace-nowrap tabular-nums text-ui-muted max-[940px]:hidden"
+          class="pl-[19px] text-[11.5px] whitespace-nowrap tabular-nums text-ui-muted max-[1180px]:hidden"
           title={gettext("All-time bytes uploaded")}
         >
           {gettext("Uploaded")} {format_bytes(@stats.bytes_uploaded)}

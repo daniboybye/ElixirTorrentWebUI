@@ -451,6 +451,33 @@ defmodule ElixirTorrentWebUIWeb.TorrentsLiveTest do
     assert html =~ "Add torrent"
   end
 
+  test "the top bar can give up its labels instead of overflowing", %{conn: conn} do
+    html =
+      conn
+      |> get(~p"/")
+      |> html_response(200)
+
+    document = LazyHTML.from_document(html)
+    class = &LazyHTML.attribute(LazyHTML.query(document, &1), "class")
+
+    # The magnet label is the last to go: the button shrinks and cuts it short.
+    assert [magnet] = class.("#paste-magnet-go")
+    assert "min-w-0" in String.split(magnet)
+    assert "shrink!" in String.split(magnet)
+
+    assert document
+           |> LazyHTML.query("#paste-magnet-go .truncate")
+           |> LazyHTML.text() == "Paste magnet & Go"
+
+    # The app name, the totals and "Add torrent" switch at the same width.
+    assert ["max-[1180px]:hidden"] = class.("#add-torrent-form label span:last-child")
+
+    for selector <- ["#app-name", "#aggregate-stats [title^='All-time']"],
+        classes <- class.(selector) do
+      assert "max-[1180px]:hidden" in String.split(classes)
+    end
+  end
+
   test "dismissing the default-handler prompt keeps the page alive", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/")
 
