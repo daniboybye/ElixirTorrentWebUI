@@ -13,14 +13,14 @@ final class AppDelegate: NSObject {
     private static let defaultPort = 4000
     #endif
 
+    /// Ports tried after the default one when another program holds it.
+    private static let fallbackPorts = 19
+
     private lazy var appDisplayName = {
         (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String)
             ?? (Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String)
             ?? "ElixirTorrent Web"
     }()
-
-    /// Ports tried after the default one when another program holds it.
-    private static let fallbackPorts = 19
 
     /// Settled by `resolvePort()` before the first request.
     private var port = ProcessInfo.processInfo.environment["PORT"].flatMap(Int.init) ?? defaultPort
@@ -72,7 +72,8 @@ final class AppDelegate: NSObject {
     /// Runs once; callers that arrive meanwhile wait for the same answer.
     private func resolvePort() async {
         if let portResolution {
-            return await portResolution.value
+            await portResolution.value
+            return
         }
 
         let task = Task { @MainActor in
@@ -247,7 +248,12 @@ extension AppDelegate: NSApplicationDelegate {
     }
 
     func applicationShouldHandleReopen(_: NSApplication, hasVisibleWindows _: Bool) -> Bool {
-        openBrowser()
+        // Clicking the Dock icon during launch must not open the default port
+        // while another one is being picked.
+        Task {
+            await resolvePort()
+            openBrowser()
+        }
         return true
     }
 

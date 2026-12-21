@@ -29,7 +29,7 @@
   <key>CFBundleVersion</key>
   <string>0.6.0</string>
   <key>LSMinimumSystemVersion</key>
-  <string>27.2</string>
+  <string>15.0</string>
   <key>NSLocalNetworkUsageDescription</key>
   <string>ElixirTorrent discovers and connects to BitTorrent peers on your local network.</string>
   <key>NSHighResolutionCapable</key>

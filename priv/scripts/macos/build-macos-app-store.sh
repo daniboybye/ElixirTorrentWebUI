@@ -95,8 +95,14 @@ MIX_ENV=dev mix licenses.third_party "$RELEASE/lib" \
 
 REQUIRED_MACOS="$(required_macos "$APP")"
 if [[ "$(printf '%s\n%s\n' "$MIN_MACOS" "$REQUIRED_MACOS" | sort -t. -k1,1n -k2,2n | tail -1)" != "$MIN_MACOS" ]]; then
-  echo "error: a bundled binary needs macOS ${REQUIRED_MACOS}, Info.plist promises ${MIN_MACOS}" >&2
-  exit 1
+  if [[ -n "${MAS_INSTALLER_IDENTITY:-}" ]]; then
+    echo "error: a bundled binary needs macOS ${REQUIRED_MACOS}, Info.plist promises ${MIN_MACOS}" >&2
+    exit 1
+  fi
+  # An Erlang compiled on this Mac runs only on this macOS or newer. Fine for
+  # trying the app here; CI packages an Erlang built for older versions.
+  /usr/libexec/PlistBuddy -c "Set :LSMinimumSystemVersion ${REQUIRED_MACOS}" "$PLIST"
+  echo "==> Minimum macOS of this build: ${REQUIRED_MACOS}"
 fi
 
 APP_ENTITLEMENTS="$STORE/app.entitlements"

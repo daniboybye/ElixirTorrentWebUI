@@ -61,14 +61,20 @@ defmodule ElixirTorrentWebUI.MacOS.LauncherIntegrationTest do
     assert is_boolean(m)
   end
 
-  test "the Mac App Store variant of the launcher compiles" do
+  test "the Mac App Store variant of the launcher compiles for the oldest macOS it promises" do
     sources = Path.wildcard("priv/macos/{src,app_store}/*.swift")
+
+    [_, minimum] =
+      Regex.run(
+        ~r{<key>LSMinimumSystemVersion</key>\s*<string>([\d.]+)</string>},
+        File.read!("priv/macos/app_store/Info.plist")
+      )
 
     {output, status} =
       System.cmd(
         "swiftc",
         ["-typecheck", "-D", "APP_STORE", "-swift-version", "6", "-strict-memory-safety"] ++
-          sources,
+          ["-target", "arm64-apple-macos#{minimum}"] ++ sources,
         env: CommandEnvironment.scrubbed(),
         stderr_to_stdout: true
       )
