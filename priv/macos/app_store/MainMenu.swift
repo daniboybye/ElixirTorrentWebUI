@@ -29,6 +29,10 @@ enum MainMenu {
         let window = NSMenu(title: text("window", "Window"))
         add(text("minimize", "Minimize"), #selector(NSWindow.performMiniaturize(_:)), "m", to: window)
         add(text("close", "Close"), #selector(NSWindow.performClose(_:)), "w", to: window)
+        window.addItem(.separator())
+        // Brings the main window back once it has been closed; macOS lists
+        // only open windows below.
+        add(appName, #selector(WebWindow.showMainWindow), "0", to: window, target: target)
 
         let help = NSMenu(title: text("help", "Help"))
         let report = text("report", "Report a Problem…")
@@ -43,6 +47,7 @@ enum MainMenu {
             main.addItem(item)
         }
         NSApp.helpMenu = help
+        NSApp.windowsMenu = window
         NSApp.mainMenu = main
     }
 

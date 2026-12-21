@@ -77,6 +77,11 @@ for program in "$REL"/erts-*/bin/*; do
   esac
 done
 rm -f "$REL"/lib/crypto-*/priv/lib/otp_test_engine.so
+# Build scripts and launcher sources for both platforms, which the release only
+# carries because they live in priv/.
+for folder in macos scripts windows; do
+  rm -rf "$REL"/lib/elixir_torrent_web_ui-*/priv/"$folder"
+done
 find "$REL" -name '*.bat' -delete
 vendor_dylibs "$REL" "$IDENTITY"
 

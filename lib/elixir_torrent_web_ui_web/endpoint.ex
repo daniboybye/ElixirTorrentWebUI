@@ -15,7 +15,11 @@ defmodule ElixirTorrentWebUIWeb.Endpoint do
     websocket: [connect_info: [session: @session_options]],
     longpoll: [connect_info: [session: @session_options]]
 
-  # First, so that nothing is served to another site's page.
+  # Lets the desktop launchers tell this server from another program that
+  # holds their port. Before LoopbackOnly, so a refused request carries it too.
+  plug :identify
+
+  # First of the checks, so that nothing is served to another site's page.
   plug ElixirTorrentWebUIWeb.Plugs.LoopbackOnly
 
   # Before anything that sends a file.
@@ -79,4 +83,7 @@ defmodule ElixirTorrentWebUIWeb.Endpoint do
   @spec request_log_level(Plug.Conn.t()) :: Logger.level() | false
   def request_log_level(%Plug.Conn{method: "GET", path_info: ["api", "torrents"]}), do: false
   def request_log_level(%Plug.Conn{}), do: :info
+
+  @doc false
+  def identify(conn, _opts), do: Plug.Conn.put_resp_header(conn, "x-elixir-torrent", "1")
 end
