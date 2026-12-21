@@ -53,8 +53,7 @@ jobs:
         with:
           persist-credentials: false
 
-      # The launcher needs a newer SDK than the image's default Xcode has. The
-      # oldest macOS the app runs on is LSMinimumSystemVersion in its Info.plist.
+      # The app targets macOS 27.2, whose SDK is not in the image's default Xcode.
       - name: Select Xcode 27.2
         run: |
           sudo xcode-select -s /Applications/Xcode_27.2.app

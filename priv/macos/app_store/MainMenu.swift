@@ -61,8 +61,6 @@ enum MainMenu {
         let item = menu.addItem(withTitle: title, action: action, keyEquivalent: key)
         item.target = target
         // macOS adds a symbol to some items on its own, such as a gear to Settings.
-        if #available(macOS 27.0, *) {
-            item.preferredImageVisibility = .hidden
-        }
+        item.preferredImageVisibility = .hidden
     }
 }
