@@ -24,6 +24,11 @@ final class WebWindow: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMes
     }
 
     @objc
+    func showMainWindow() {
+        show()
+    }
+
+    @objc
     func showAbout() {
         about.show()
     }

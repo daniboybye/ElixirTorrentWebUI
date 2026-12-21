@@ -19,7 +19,12 @@ final class AppDelegate: NSObject {
             ?? "ElixirTorrent Web"
     }()
 
-    private let port = ProcessInfo.processInfo.environment["PORT"].flatMap(Int.init) ?? defaultPort
+    /// Ports tried after the default one when another program holds it.
+    private static let fallbackPorts = 19
+
+    /// Settled by `resolvePort()` before the first request.
+    private var port = ProcessInfo.processInfo.environment["PORT"].flatMap(Int.init) ?? defaultPort
+    private var portResolution: Task<Void, Never>?
     var dockTorrents: [DockTorrent] = []
     var dockRefreshTask: Task<Void, Never>?
     let sleepPreventer = SleepPreventer()
@@ -34,11 +39,11 @@ final class AppDelegate: NSObject {
             .appendingPathComponent("rel/bin/elixir_torrent_web_ui")
     )
 
-    private lazy var appURL = URL(string: "http://\(Self.loopbackHost):\(port)/")!
+    private var appURL: URL { URL(string: "http://\(Self.loopbackHost):\(port)/")! }
 
-    lazy var torrentsEndpoint = appURL.appendingPathComponent("api/torrents")
+    var torrentsEndpoint: URL { appURL.appendingPathComponent("api/torrents") }
 
-    private lazy var magnetsEndpoint = appURL.appendingPathComponent("api/magnets")
+    private var magnetsEndpoint: URL { appURL.appendingPathComponent("api/magnets") }
 
     private lazy var dataDirectory = {
         let root = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
@@ -62,8 +67,37 @@ final class AppDelegate: NSObject {
         }
     }
 
+    /// Keeps the default port unless another program listens on it: then the
+    /// first port that is free or has our own server (one left running, say).
+    /// Runs once; callers that arrive meanwhile wait for the same answer.
+    private func resolvePort() async {
+        if let portResolution {
+            return await portResolution.value
+        }
+
+        let task = Task { @MainActor in
+            let first = port
+            for candidate in first...(first + Self.fallbackPorts) {
+                let taken = await server.isPortListening(candidate)
+                let usable = taken ? await server.isOwnServer(port: candidate) : true
+                if usable {
+                    if candidate != first {
+                        launcherLog("Port \(first) belongs to another program; using \(candidate)")
+                    }
+                    port = candidate
+                    return
+                }
+            }
+            launcherLog("No free port in \(first)...\(first + Self.fallbackPorts); trying \(first)")
+        }
+        portResolution = task
+        await task.value
+    }
+
     @discardableResult
     private func ensureServerReady() async -> Bool {
+        await resolvePort()
+
         if await !server.isPortListening(port) {
             guard await server.start(port: port) else {
                 showAlert("Could not start \(appDisplayName).")

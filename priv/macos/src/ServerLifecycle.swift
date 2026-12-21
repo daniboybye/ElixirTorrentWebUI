@@ -154,6 +154,20 @@ actor ServerLifecycle {
         }
     }
 
+    /// Whether the server on `port` is this app's and not another program's.
+    func isOwnServer(port: Int) async -> Bool {
+        guard let url = URL(string: "http://127.0.0.1:\(port)/api/torrents") else { return false }
+        var request = URLRequest(url: url)
+        request.timeoutInterval = 2
+
+        do {
+            let (_, response) = try await URLSession.shared.data(for: request)
+            return (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "x-elixir-torrent") == "1"
+        } catch {
+            return false
+        }
+    }
+
     private func isServerReady(url: URL) async -> Bool {
         var request = URLRequest(url: url)
         request.timeoutInterval = 2
