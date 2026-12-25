@@ -36,11 +36,19 @@ defmodule ElixirTorrentWebUI.Application do
     end
   end
 
+  # Runs while the children are still alive.
+  @impl Application
+  def prep_stop(state) do
+    ElixirTorrentWebUI.StatsStore.persist_state()
+    state
+  end
+
+  # Runs after the children have stopped, so nothing here may call one of them: such
+  # a call exits, and the torrents are then never saved. The engine is a dependency
+  # and still runs at this point.
   @impl Application
   def stop(_state) do
-    ElixirTorrentWebUI.StatsStore.persist_state()
-    ElixirTorrentWebUI.TorrentCatalog.persist_state()
-    :ok
+    ElixirTorrent.stop_all_and_serialize()
   end
 
   # Tell Phoenix to update the endpoint configuration
