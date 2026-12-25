@@ -130,11 +130,6 @@ defmodule ElixirTorrentWebUI.TorrentCatalog do
     {:reply, entries, state}
   end
 
-  @impl GenServer
-  def handle_call(:persist, _from, state) do
-    {:reply, :ok, persist(state)}
-  end
-
   @spec restore_torrents() :: :ok
   def restore_torrents do
     File.mkdir_p!(torrents_dir())
@@ -145,12 +140,6 @@ defmodule ElixirTorrentWebUI.TorrentCatalog do
     end
 
     :ok
-  end
-
-  @spec persist_state() :: :ok
-  def persist_state do
-    ElixirTorrent.stop_all_and_serialize()
-    GenServer.call(__MODULE__, :persist)
   end
 
   defp persist(state) do
