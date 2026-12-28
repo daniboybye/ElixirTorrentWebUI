@@ -30,6 +30,10 @@
   <string>0.6.0</string>
   <key>LSMinimumSystemVersion</key>
   <string>27.2</string>
+  <!-- Bundled OpenSSL (TLS to trackers) and BitTorrent's RC4 stream encryption
+       to peers, on top of what macOS offers. -->
+  <key>ITSAppUsesNonExemptEncryption</key>
+  <true/>
   <key>NSLocalNetworkUsageDescription</key>
   <string>ElixirTorrent discovers and connects to BitTorrent peers on your local network.</string>
   <key>NSHighResolutionCapable</key>
