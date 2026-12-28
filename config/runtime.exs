@@ -39,7 +39,11 @@ http_ip =
     {0, 0, 0, 0, 0, 0, 0, 0}
   end
 
-config :elixir_torrent_web_ui, ElixirTorrentWebUIWeb.Endpoint, http: [ip: http_ip, port: port]
+# A browser tab on the long-poll fallback keeps a request open, and the torrents stop
+# only after the HTTP server has. The default 15 s is longer than the desktop launcher
+# waits before it kills the server.
+config :elixir_torrent_web_ui, ElixirTorrentWebUIWeb.Endpoint,
+  http: [ip: http_ip, port: port, thousand_island_options: [shutdown_timeout: 1_000]]
 
 if config_env() == :prod do
   secret_key_base =
