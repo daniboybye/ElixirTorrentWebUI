@@ -30,10 +30,10 @@
   <string>1.0.0</string>
   <key>LSMinimumSystemVersion</key>
   <string>27.2</string>
-  <!-- Bundled OpenSSL (TLS to trackers) and BitTorrent's RC4 stream encryption
-       to peers, on top of what macOS offers. -->
-  <key>ITSAppUsesNonExemptEncryption</key>
-  <true/>
+  <!-- ITSAppUsesNonExemptEncryption is left out on purpose. App Store Connect
+       refuses "true" without a compliance code from Apple (error 90592), and
+       the app does bundle its own encryption (OpenSSL, BitTorrent RC4). Without
+       the key, App Store Connect asks the export questions for each build. -->
   <key>NSLocalNetworkUsageDescription</key>
   <string>ElixirTorrent discovers and connects to BitTorrent peers on your local network.</string>
   <key>NSHighResolutionCapable</key>
